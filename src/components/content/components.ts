@@ -23,7 +23,7 @@ import {
   TextLink,
 } from './Prose';
 import { Shot } from './Shot';
-import { Sprites } from './Sprites';
+import { Sprite, Sprites } from './Sprites';
 import { Tab, Tabs } from './Tabs';
 import { WellRestedLevels } from './WellRestedLevels';
 
@@ -47,6 +47,7 @@ export const components: MDXComponents = {
   Panel,
   Shot,
   SleepingPlayersHud,
+  Sprite,
   Sprites,
   SummaryCard,
   Tab,

@@ -12,10 +12,10 @@ export interface Document {
   headings: Heading[];
 }
 
-const documents = import.meta.glob<Document>('../content/docs/*.mdx');
+const documents = import.meta.glob<Document>('../content/docs/*.md');
 
 export function loadDocument(slug: string): Promise<Document> {
-  const load = documents[`../content/docs/${slug}.mdx`];
-  if (!load) throw new Error(`src/navigation.ts lists "${slug}", but src/content/docs/${slug}.mdx does not exist`);
+  const load = documents[`../content/docs/${slug}.md`];
+  if (!load) throw new Error(`src/navigation.ts lists "${slug}", but src/content/docs/${slug}.md does not exist`);
   return load();
 }

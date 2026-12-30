@@ -44,15 +44,16 @@ function describeCategory(category: Category): string {
 
 interface ComfortTooltipProps {
   theme?: Theme;
-  found: Category[];
+  found: string;
 }
 
 export function ComfortTooltip({ theme = 'classic', found }: ComfortTooltipProps) {
+  const categoriesFound = found.split(' ') as Category[];
   const isShadowed = hasShadow(theme);
   const edge = isShadowed ? 0 : 1;
   const missing = `color-mix(in srgb, currentColor ${MISSING_INK}, ${PAPER[theme]})`;
-  const comfort = found.reduce((sum, category) => sum + weights[category], 0);
-  const categories = CATEGORIES.filter((category) => weights[category] > 0 || found.includes(category));
+  const comfort = categoriesFound.reduce((sum, category) => sum + weights[category], 0);
+  const categories = CATEGORIES.filter((category) => weights[category] > 0 || categoriesFound.includes(category));
   const night = describeNight(comfort);
 
   const texts = [night, ...categories.map(describeCategory)];
@@ -93,7 +94,7 @@ export function ComfortTooltip({ theme = 'classic', found }: ComfortTooltipProps
             text={describeCategory(category)}
             x={INSET}
             y={rowsTop + row * ROW}
-            color={found.includes(category) ? undefined : missing}
+            color={categoriesFound.includes(category) ? undefined : missing}
             hasShadow={isShadowed}
           />
         ))}

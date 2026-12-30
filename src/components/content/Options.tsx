@@ -5,14 +5,14 @@ import { InlineCode } from './Prose';
 
 interface OptionsProps {
   section: string;
-  only?: string[];
+  only?: string;
 }
 
 function findOptions({ section, only }: OptionsProps): Option[] {
   const options = OPTIONS[section];
   if (!options) throw new Error(`src/data/options.ts has no section "${section}"`);
   if (!only) return options;
-  return only.map((key) => {
+  return only.split(' ').map((key) => {
     const option = options.find((candidate) => candidate.key === key);
     if (!option) throw new Error(`src/data/options.ts has no option ${section}.${key}`);
     return option;

@@ -1,14 +1,15 @@
-import { Sprite } from '@/components/ui/Sprite';
+import type { ReactNode } from 'react';
+import { Sprite as Picture } from '@/components/ui/Sprite';
 
-export function Sprites({ items }: { items: Record<string, string> }) {
+export function Sprites({ children }: { children: ReactNode }) {
+  return <ul className="my-12 grid grid-cols-4 gap-y-12 tablet:gap-x-4">{children}</ul>;
+}
+
+export function Sprite({ name, label }: { name: string; label: string }) {
   return (
-    <ul className="my-12 grid grid-cols-4 gap-y-12 tablet:gap-x-4">
-      {Object.entries(items).map(([name, label]) => (
-        <li key={name} className="grid content-start justify-items-center gap-6 text-center text-soft">
-          <Sprite name={name} scale={2} />
-          {label}
-        </li>
-      ))}
-    </ul>
+    <li className="grid content-start justify-items-center gap-6 text-center text-soft">
+      <Picture name={name} scale={2} />
+      {label}
+    </li>
   );
 }

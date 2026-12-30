@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import type { ComponentProps } from 'react';
 import { PageLink } from '@/components/ui/PageLink';
 
+const DOCUMENT_LINK = /^\.\/(?:docs\/)?([\w-]+)\.md/;
 const RULE =
   "before:h-1 before:min-w-8 before:flex-1 before:bg-rule before:content-[''] after:h-1 after:min-w-8 after:flex-1 after:bg-rule after:content-['']";
 
@@ -64,7 +65,7 @@ export function TextLink({ href = '', children, ...props }: ComponentProps<'a'>)
     );
   }
   return (
-    <PageLink className={className} to={href.replace(/^\.\//, '/')} {...props}>
+    <PageLink className={className} to={href.replace(DOCUMENT_LINK, '/$1')} {...props}>
       {children}
     </PageLink>
   );

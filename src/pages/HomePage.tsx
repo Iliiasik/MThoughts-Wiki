@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { HomeHeader } from '@/components/layout/HomeHeader';
 import { Search } from '@/components/search/Search';
 import { PageLink } from '@/components/ui/PageLink';
-import Content from '@/content/home.mdx';
+import Content from '@/content/home.md';
 import { SECTIONS, type Section } from '@/navigation';
 import { CONTENT_ID } from '@/site';
 

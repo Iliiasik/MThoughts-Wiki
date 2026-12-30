@@ -19,7 +19,7 @@ export function ThemePreview({ theme }: { theme: Theme }) {
       <SummaryCard theme={theme} />
       <div className="grid gap-x-12 gap-y-8 tablet:grid-cols-2">
         <Part name="Comfort tooltip">
-          <ComfortTooltip theme={theme} found={['lighting', 'carpet', 'furniture', 'structure']} />
+          <ComfortTooltip theme={theme} found="lighting carpet furniture structure" />
         </Part>
         <Part name="Sleeping players HUD">
           <SleepingPlayersHud theme={theme} />
