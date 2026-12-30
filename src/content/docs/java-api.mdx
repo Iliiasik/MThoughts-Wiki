@@ -22,28 +22,26 @@ Other mods can listen to nine events in the package `mt.api.event`. All of them 
 <Tabs sync="loader">
 <Tab label="NeoForge">
 
+The listener is a static method in a class with `@EventBusSubscriber`.
+
 ```java
-@EventBusSubscriber
-public class SleepListener {
-    @SubscribeEvent
-    public static void onWellRested(WellRestedAppliedEvent event) {
-        ServerPlayer player = event.getPlayer();
-        int level = event.getLevel();
-    }
+@SubscribeEvent
+public static void onWellRested(WellRestedAppliedEvent event) {
+    ServerPlayer player = event.getPlayer();
+    int level = event.getLevel();
 }
 ```
 
 </Tab>
 <Tab label="Forge">
 
+The listener is a static method in a class with `@Mod.EventBusSubscriber`.
+
 ```java
-@Mod.EventBusSubscriber
-public class SleepListener {
-    @SubscribeEvent
-    public static void onWellRested(WellRestedAppliedEvent event) {
-        ServerPlayer player = event.getPlayer();
-        int level = event.getLevel();
-    }
+@SubscribeEvent
+public static void onWellRested(WellRestedAppliedEvent event) {
+    ServerPlayer player = event.getPlayer();
+    int level = event.getLevel();
 }
 ```
 
@@ -68,9 +66,8 @@ The level left after all listeners is the one the mod uses for Well Rested, nigh
 ```java
 @SubscribeEvent
 public static void onComfort(ComfortCalculatedEvent event) {
-    if (event.getPlayer().level().dimension() == Level.NETHER) {
-        event.setLevel(-5);
-    }
+    Level world = event.getPlayer().level();
+    if (world.dimension() == Level.NETHER) event.setLevel(-5);
 }
 ```
 
@@ -80,9 +77,8 @@ public static void onComfort(ComfortCalculatedEvent event) {
 ```java
 @SubscribeEvent
 public static void onComfort(ComfortCalculatedEvent event) {
-    if (event.getPlayer().level().dimension() == Level.NETHER) {
-        event.setLevel(-5);
-    }
+    Level world = event.getPlayer().level();
+    if (world.dimension() == Level.NETHER) event.setLevel(-5);
 }
 ```
 
@@ -111,9 +107,7 @@ The comfort tooltip and `/midnightthoughts comfort` show the level before listen
 ```java
 @SubscribeEvent
 public static void onSleepBlocked(SleepBlockedEvent event) {
-    if (event.getPlayer().isCreative()) {
-        event.setBlocked(false);
-    }
+    if (event.getPlayer().isCreative()) event.setBlocked(false);
 }
 ```
 
@@ -123,9 +117,7 @@ public static void onSleepBlocked(SleepBlockedEvent event) {
 ```java
 @SubscribeEvent
 public static void onSleepBlocked(SleepBlockedEvent event) {
-    if (event.getPlayer().isCreative()) {
-        event.setBlocked(false);
-    }
+    if (event.getPlayer().isCreative()) event.setBlocked(false);
 }
 ```
 
