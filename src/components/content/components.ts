@@ -1,0 +1,57 @@
+import type { MDXComponents } from 'mdx/types';
+import { ComfortTooltip } from '@/components/game/ComfortTooltip';
+import { SleepingPlayersHud } from '@/components/game/SleepingPlayersHud';
+import { SummaryCard } from '@/components/game/SummaryCard';
+import { ThemePreview } from '@/components/game/ThemePreview';
+import { WellRestedHud } from '@/components/game/WellRestedHud';
+import { Blocks } from './Blocks';
+import { CodeBlock } from './CodeBlock';
+import { Note } from './Note';
+import { Options } from './Options';
+import { Panel } from './Panel';
+import {
+  BulletList,
+  Cell,
+  HeaderCell,
+  InlineCode,
+  Paragraph,
+  Row,
+  SectionHeading,
+  SettingName,
+  SubsectionHeading,
+  Table,
+  TextLink,
+} from './Prose';
+import { Shot } from './Shot';
+import { Sprites } from './Sprites';
+import { Tab, Tabs } from './Tabs';
+import { WellRestedLevels } from './WellRestedLevels';
+
+export const components: MDXComponents = {
+  a: TextLink,
+  code: InlineCode,
+  h2: SectionHeading,
+  h3: SubsectionHeading,
+  p: Paragraph,
+  pre: CodeBlock,
+  strong: SettingName,
+  table: Table,
+  td: Cell,
+  th: HeaderCell,
+  tr: Row,
+  ul: BulletList,
+  Blocks,
+  ComfortTooltip,
+  Note,
+  Options,
+  Panel,
+  Shot,
+  SleepingPlayersHud,
+  Sprites,
+  SummaryCard,
+  Tab,
+  Tabs,
+  ThemePreview,
+  WellRestedHud,
+  WellRestedLevels,
+};

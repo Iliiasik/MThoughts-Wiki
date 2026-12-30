@@ -1,0 +1,96 @@
+import { type Card, DAY } from './cards';
+import { measureText, PixelLayer, PixelText } from './PixelText';
+import { center, placeAt, slice } from './textures';
+import { hasShadow, isBook, type Theme } from './themes';
+
+const INFO = { width: 220, height: 160 };
+const PAGE = { left: 119, width: 94 };
+const PLATE = { left: 6, width: 208 };
+const HEADLINE_LINE = 10;
+const HEADLINE_LINES = 2;
+const ROW = 13;
+const DOT_STEP = 3;
+const DOT_ROW = 6;
+const DOT_OPACITY = 0.6;
+
+function BookHeadline({ theme, lines }: { theme: Theme; lines: string[] }) {
+  const width = Math.max(...lines.map(measureText));
+  const box = Math.min(PAGE.width, width + 10);
+  const left = center(PAGE.left, PAGE.width, box);
+  const line = Math.min(PAGE.width, width + 8);
+  return (
+    <>
+      <span
+        className="pixelated absolute border-x-[length:calc(var(--spacing)*8)] border-transparent"
+        style={{ ...placeAt(center(PAGE.left, PAGE.width, line), 55, line, 1), ...slice(`${theme}/underline`, '0 8') }}
+      />
+      <PixelLayer {...INFO}>
+        {lines.map((text, index) => (
+          <PixelText
+            key={text}
+            text={text}
+            x={center(left, box, measureText(text))}
+            y={26 + (HEADLINE_LINES - lines.length + index) * HEADLINE_LINE}
+          />
+        ))}
+      </PixelLayer>
+    </>
+  );
+}
+
+function PlateHeadline({ theme, text }: { theme: Theme; text: string }) {
+  const width = measureText(text);
+  const box = Math.min(PLATE.width, width + 10);
+  const left = center(PLATE.left, PLATE.width, box);
+  return (
+    <>
+      <span className="frame absolute" style={{ ...placeAt(left, 6, box, 14), ...slice(`${theme}/badge`) }} />
+      <PixelLayer {...INFO}>
+        <PixelText text={text} x={center(left, box, width)} y={9} hasShadow />
+      </PixelLayer>
+    </>
+  );
+}
+
+function Leader({ from, to, y }: { from: number; to: number; y: number }) {
+  let dots = '';
+  for (let x = from + 1; x <= to - 3; x += DOT_STEP) dots += `M${x} ${y + DOT_ROW}h1v1h-1z`;
+  return <path d={dots} fillOpacity={DOT_OPACITY} />;
+}
+
+function Statistics({ theme, statistics }: { theme: Theme; statistics: Card['statistics'] }) {
+  const book = isBook(theme);
+  const [left, right, top] = book ? [123, 209, 67] : [86, 204, 38];
+  return Object.entries(statistics).map(([name, value], row) => {
+    const y = top + row * ROW;
+    const valueLeft = right - measureText(value);
+    return (
+      <g key={name}>
+        <PixelText text={name} x={left} y={y} hasShadow={hasShadow(theme)} />
+        {book && <Leader from={left + measureText(name)} to={valueLeft} y={y} />}
+        <PixelText text={value} x={valueLeft} y={y} hasShadow={hasShadow(theme)} />
+      </g>
+    );
+  });
+}
+
+export function CardText({ theme, card }: { theme: Theme; card: Card }) {
+  const book = isBook(theme);
+  const day = measureText(DAY);
+  const headline = card.headline.join(' ');
+  const statistics = Object.entries(card.statistics).map((entry) => entry.join(' '));
+  return (
+    <>
+      {book ? <BookHeadline theme={theme} lines={card.headline} /> : <PlateHeadline theme={theme} text={headline} />}
+      <PixelLayer {...INFO} label={[headline, DAY, ...statistics].join(', ')}>
+        <PixelText
+          text={DAY}
+          x={book ? center(PAGE.left, PAGE.width, day) : center(6, 64, day)}
+          y={book ? 9 : 97}
+          hasShadow={hasShadow(theme)}
+        />
+        <Statistics theme={theme} statistics={card.statistics} />
+      </PixelLayer>
+    </>
+  );
+}

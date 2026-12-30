@@ -1,0 +1,84 @@
+import clsx from 'clsx';
+import { type FocusEvent, type KeyboardEvent, useRef, useState } from 'react';
+import { SearchResults } from './SearchResults';
+import { useSearch } from './use-search';
+
+const ARROW_STEPS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
+
+interface SearchProps {
+  className?: string;
+  isCompact?: boolean;
+}
+
+export function Search({ className, isCompact = false }: SearchProps) {
+  const [query, setQuery] = useState('');
+  const [isActive, setActive] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const search = useSearch(query.trim());
+  const isOpen = isActive && search.status !== 'idle';
+
+  const findLinks = (): HTMLAnchorElement[] => [...(results.current?.querySelectorAll('a') ?? [])];
+
+  function clear(): void {
+    setQuery('');
+    setActive(false);
+  }
+
+  function closeOnLeave({ currentTarget, relatedTarget }: FocusEvent): void {
+    if (!currentTarget.contains(relatedTarget)) setActive(false);
+  }
+
+  function dismiss(event: KeyboardEvent): void {
+    event.preventDefault();
+    input.current?.focus();
+    setActive(false);
+  }
+
+  function moveFocus(event: KeyboardEvent): void {
+    event.preventDefault();
+    const stops = [input.current, ...findLinks()];
+    const next = stops.indexOf(document.activeElement as HTMLAnchorElement) + ARROW_STEPS[event.key];
+    stops[Math.min(Math.max(next, 0), stops.length - 1)]?.focus();
+  }
+
+  function handleKey(event: KeyboardEvent): void {
+    if (!isOpen) return;
+    if (event.key === 'Enter' && event.target === input.current) findLinks()[0]?.click();
+    if (event.key === 'Escape') dismiss(event);
+    if (event.key in ARROW_STEPS) moveFocus(event);
+  }
+
+  return (
+    <search className={clsx('relative', className)} onBlur={closeOnLeave} onKeyDown={handleKey}>
+      <input
+        ref={input}
+        className="frame frame-field focus:frame-field-hover block w-full appearance-none px-4 text-white outline-none placeholder:text-soft"
+        type="search"
+        placeholder="Search"
+        aria-label="Search the wiki"
+        autoComplete="off"
+        spellCheck={false}
+        value={query}
+        onChange={({ target }) => {
+          setQuery(target.value);
+          setActive(true);
+        }}
+        onFocus={() => setActive(true)}
+      />
+      {isOpen && (
+        <div
+          ref={results}
+          className={clsx(
+            'frame frame-window absolute inset-x-0 top-[calc(100%+var(--px)*4)] z-1 grid grid-cols-1 overflow-y-auto overscroll-contain text-soft max-desktop:in-[header]:inset-x-10',
+            isCompact ? 'max-h-200 gap-1 p-1' : 'max-h-[calc(100dvh-var(--header)-var(--px)*16)] gap-3 p-3',
+          )}
+          role="status"
+        >
+          {search.status === 'found' && <SearchResults hits={search.hits} isCompact={isCompact} onSelect={clear} />}
+          {search.status === 'failed' && <p className="px-4">Search is not available</p>}
+        </div>
+      )}
+    </search>
+  );
+}

@@ -1,0 +1,66 @@
+The overlay covers the screen while the player is in bed. It shows an image, a line of text called a slide, and a thin bar with the time the slide has left. The world behind it is dimmed, and the crosshair is hidden.
+
+<Shot name="overlay-night" alt="Sleep overlay with the full moon, planets and a slide" />
+
+## Ordinary night
+
+The image is the moon in its current phase.
+
+<Sprites items={{
+  full_moon: 'Full moon',
+  waning_gibbous: 'Waning gibbous',
+  last_quarter: 'Last quarter',
+  waning_crescent: 'Waning crescent',
+  new_moon: 'New moon',
+  waxing_crescent: 'Waxing crescent',
+  first_quarter: 'First quarter',
+  waxing_gibbous: 'Waxing gibbous',
+}} />
+
+Stardust drifts behind the text and keeps clear of the moon and the slide. Distant planets and stars fade in and out. The larger ones are rarer and slower.
+
+## Nightmare
+
+In a place with low [comfort](./comfort-system#what-comfort-changes) the night turns into a nightmare. A skull replaces the moon, the edges of the screen pulse with a red glow, and the slides come from their own category. Stardust and space objects are not shown.
+
+<Shot name="overlay-nightmare" alt="Sleep overlay during a nightmare with a skull and a red glow" />
+
+## Slides
+
+On an ordinary night the category of each slide is random.
+
+| Category | Chance |
+|---|---|
+| Facts | 40% |
+| Lore | 30% |
+| Surreal | 30% |
+
+Before that, each slide has a 5% chance to come from the rare Special category.
+
+A slide does not repeat until half of its category has been shown, or a third for nightmares.
+
+Slides are shown in the language of the game, see [languages](./languages). A server can add its own, see [custom slides](./custom-facts).
+
+### Time on screen
+
+The longer the text, the longer it stays, within the shortest and the longest slide time from the [options](#options):
+
+- the shortest tenth of the slides gets the shortest time
+- the longest tenth gets the longest time
+- the rest fall in between
+
+The previous slide fades out completely before the next one fades in. Text that does not fit the screen is shrunk.
+
+## Chat and messages
+
+While the overlay is visible, the chat is hidden and does not react to the mouse. Titles and action bar text are hidden as well. Everything comes back when the player gets up.
+
+The vanilla messages about sleeping players are hidden by the server, see [for servers](./for-servers#vanilla-sleep-messages).
+
+## Options
+
+The options are on the Sleep overlay tab of the config menu, with a live preview next to them.
+
+<Shot name="menu-sleep-overlay" alt="Sleep overlay tab of the config menu with two previews" />
+
+<Options section="sleepOverlay" />

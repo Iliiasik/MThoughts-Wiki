@@ -1,0 +1,85 @@
+import clsx from 'clsx';
+import { useState } from 'react';
+import { CardText } from './CardText';
+import { CARDS, type Card, MOON } from './cards';
+import { HoverArea } from './HoverArea';
+import { Texture } from './Texture';
+import { INK, isBook, type Theme } from './themes';
+
+const ACHIEVEMENT = 24;
+const ACHIEVEMENT_STEP = 34;
+
+function CardFace({ theme, card }: { theme: Theme; card: Card }) {
+  const book = isBook(theme);
+  return (
+    <div className={clsx('absolute top-20 left-20 h-160 w-220', INK[theme])}>
+      <Texture name={`${theme}/info`} className="absolute h-160 w-220" />
+      {!book && <Texture name={`${theme}/days`} className="absolute top-94 left-6 h-14 w-64" />}
+      {!book && <Texture name={`${theme}/stats_table`} className="absolute top-26 left-76 h-98 w-138" />}
+      <CardText theme={theme} card={card} />
+      <HoverArea theme={theme} lines={card.rewards} left={book ? 21 : 6} top={book ? 9 : 26} width={64} height={64}>
+        <Texture name={card.head} className="size-64" />
+      </HoverArea>
+      <HoverArea
+        theme={theme}
+        lines={[MOON]}
+        left={book ? 32 : 6}
+        top={book ? 80 : 112}
+        width={book ? 42 : 64}
+        height={42}
+      >
+        <Texture name={`${theme}/clock`} className={clsx('h-42', book ? 'w-42' : 'w-64')} />
+      </HoverArea>
+      {card.achievements.map((lines, index) => (
+        <HoverArea
+          key={lines[0]}
+          theme={theme}
+          lines={lines}
+          left={(book ? 7 : 99) + index * ACHIEVEMENT_STEP}
+          top={130}
+          width={ACHIEVEMENT}
+          height={ACHIEVEMENT}
+        >
+          <Texture name={`${theme}/achievement_badge`} className="size-24" />
+        </HoverArea>
+      ))}
+    </div>
+  );
+}
+
+interface ArrowProps {
+  theme: Theme;
+  side: 'left' | 'right';
+  onClick: () => void;
+}
+
+function Arrow({ theme, side, onClick }: ArrowProps) {
+  return (
+    <button
+      type="button"
+      className="size-16 cursor-pointer brightness-85 hover:brightness-125"
+      aria-label={side === 'left' ? 'Previous card' : 'Next card'}
+      onClick={onClick}
+    >
+      <Texture name={`${theme}/button_${side}`} className="size-16" />
+    </button>
+  );
+}
+
+export function SummaryCard({ theme = 'classic' }: { theme?: Theme }) {
+  const [page, setPage] = useState(0);
+  const turn = (step: number) => setPage(Math.min(Math.max(page + step, 0), CARDS.length - 1));
+
+  return (
+    <figure className="@container -mx-10 my-16 tablet:mx-0" data-pagefind-ignore>
+      <div className="summary-scale relative mx-auto h-218 w-260">
+        <Texture name={`${theme}/frame`} className="absolute h-200 w-260" />
+        <CardFace theme={theme} card={CARDS[page]} />
+        <div className="absolute top-202 left-113 flex gap-2">
+          <Arrow theme={theme} side="left" onClick={() => turn(-1)} />
+          <Arrow theme={theme} side="right" onClick={() => turn(1)} />
+        </div>
+      </div>
+    </figure>
+  );
+}
