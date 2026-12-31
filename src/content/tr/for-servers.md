@@ -28,7 +28,7 @@ Vanilla oyunda geceyi geçmek hayalet sayacını yalnızca uyuyanlar için sıf�
 
 ## Ayarları değiştirme
 
-2. yetki seviyesindeki operatörler sunucunun ayarlarını [ayar menüsünden](./config.md#ayar-menüsü), dosyalarına erişmeden değiştirir. Yeni değerler sunucuya kaydedilir ve bütün oyunculara hemen gönderilir.
+Yetki seviyesi 2 olan operatörler sunucunun ayarlarını [ayar menüsünden](./config.md#ayar-menüsü), dosyalarına erişmeden değiştirir. Yeni değerler sunucuya kaydedilir ve bütün oyunculara hemen gönderilir.
 
 `config/midnightthoughts/midnightthoughts.json` dosyası elle de düzenlenebilir ve `/midnightthoughts reload config` ile uygulanır.
 

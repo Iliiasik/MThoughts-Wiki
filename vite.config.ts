@@ -30,6 +30,7 @@ export default defineConfig({
               theme: codeTheme,
               langs: ['js', 'json', 'java'],
               defaultLanguage: 'text',
+              // noinspection JSUnusedGlobalSymbols
               parseMetaString: (meta: string) => (meta === 'no-copy' ? { 'data-no-copy': true } : {}),
             },
           ],
