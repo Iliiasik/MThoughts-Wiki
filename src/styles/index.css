@@ -1,20 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
-@custom-variant hover {
-  @media (hover: hover) {
-    &:hover {
-      @slot;
-    }
-  }
-
-  @media (hover: none) {
-    &:active {
-      @slot;
-    }
-  }
-}
-
 @custom-variant touch (@media (hover: none));
 
 @theme {
@@ -130,6 +116,16 @@
     }
   }
 
+  @variant touch {
+    * {
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   html {
     background: var(--color-deep);
     -webkit-tap-highlight-color: transparent;
@@ -232,12 +228,6 @@
   @supports not selector(::-webkit-scrollbar) {
     :root {
       scrollbar-color: #425688 var(--color-deep);
-    }
-  }
-
-  @variant touch {
-    :root {
-      scrollbar-color: #425688 transparent;
     }
   }
 

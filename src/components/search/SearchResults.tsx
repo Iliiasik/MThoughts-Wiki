@@ -10,7 +10,11 @@ interface SearchHitProps {
 
 function SearchHit({ hit: { page, section, path, excerpt }, isCompact, onSelect }: SearchHitProps) {
   return (
-    <PageLink className="frame frame-button block px-4 pt-1 pb-3 text-soft outline-none" to={path} onClick={onSelect}>
+    <PageLink
+      className="frame frame-button touch:active:frame-button-pressed block px-4 pt-1 pb-3 text-soft outline-none"
+      to={path}
+      onClick={onSelect}
+    >
       {isCompact ? (
         <>
           <span className="block text-white">{section ?? page}</span>

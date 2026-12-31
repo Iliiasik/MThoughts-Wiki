@@ -55,7 +55,7 @@ export function SettingName(props: ComponentProps<'strong'>) {
 }
 
 export function TextLink({ href = '', children, ...props }: ComponentProps<'a'>) {
-  const className = 'text-accent hover:text-white';
+  const className = 'text-accent hover:text-white touch:active:text-white';
   if (/^https?:/.test(href)) {
     return (
       <a className={className} href={href} {...props}>

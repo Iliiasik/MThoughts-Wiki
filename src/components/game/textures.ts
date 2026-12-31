@@ -23,6 +23,10 @@ export function findTexture(name: string): string {
   return src;
 }
 
+export function preloadTextures(): void {
+  for (const src of Object.values(textures)) new Image().src = src;
+}
+
 export function texels(count: number): string {
   return `calc(var(--spacing) * ${count})`;
 }

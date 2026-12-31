@@ -12,7 +12,7 @@ export function NotFoundPage() {
       <main id={CONTENT_ID} className="grid justify-items-center gap-12 px-10 py-60 text-center">
         <Sprite name="new_moon" scale={5} />
         <h1 className="text-title text-white">{notFound}</h1>
-        <PageLink className="text-accent hover:text-white" to="/">
+        <PageLink className="text-accent hover:text-white touch:active:text-white" to="/">
           {backHome}
         </PageLink>
       </main>

@@ -47,7 +47,7 @@ function MenuSection({ section, index }: { section: Section; index: number }) {
           <li key={slug} className="slide-in leaving:slide-out" style={queue(order + 1)}>
             <PageLink
               className={clsx(
-                'frame frame-button block px-6 py-2 text-white pointer-coarse:py-6',
+                'frame frame-button touch:active:frame-button-pressed block px-6 py-2 text-white pointer-coarse:py-6',
                 isRight && 'text-right',
               )}
               to={`/${slug}`}

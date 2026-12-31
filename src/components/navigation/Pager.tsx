@@ -6,7 +6,10 @@ import { PAGES, type Page } from '@/navigation';
 
 function PagerLink({ page, title, className }: { page: Page; title: string; className?: string }) {
   return (
-    <PageLink className={clsx('frame frame-button px-8 py-4', className)} to={`/${page.slug}`}>
+    <PageLink
+      className={clsx('frame frame-button touch:active:frame-button-pressed px-8 py-4', className)}
+      to={`/${page.slug}`}
+    >
       <span className="block text-soft">{title}</span>
       <span className="text-white">
         <PageName slug={page.slug} />

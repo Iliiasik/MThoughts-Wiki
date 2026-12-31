@@ -4,7 +4,7 @@ import { REPOSITORY } from '@/site';
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className="text-soft hover:text-white" href={href}>
+    <a className="text-soft hover:text-white touch:active:text-white" href={href}>
       {children}
     </a>
   );

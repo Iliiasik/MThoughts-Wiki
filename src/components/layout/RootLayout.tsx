@@ -3,6 +3,7 @@ import { type Location, Outlet, ScrollRestoration, useLoaderData, useLocation } 
 import { type Translation, TranslationContext } from '@/i18n/translation';
 import { describePath } from '@/lib/head';
 import { usePageTransition } from '@/lib/page-transition';
+import { preloadPages } from '@/lib/preload';
 import { CONTENT_ID } from '@/site';
 import { AnchorScroll } from './AnchorScroll';
 
@@ -22,7 +23,13 @@ function getScrollKey({ key, pathname, hash }: Location): string {
 export function RootLayout() {
   const translation = useLoaderData<Translation>();
   const { leaving, leaveTime, turn } = usePageTransition();
+  const { language } = translation;
   useHead(useLocation().pathname, translation);
+
+  useEffect(() => {
+    preloadPages(language);
+  }, [language]);
+
   return (
     <TranslationContext value={translation}>
       <a

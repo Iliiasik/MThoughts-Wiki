@@ -3,6 +3,8 @@ export interface Picture {
   img: { src: string; w: number; h: number };
 }
 
+export const PICTURE_SIZES = '(width >= 3400px) 1680px, (width >= 2200px) 1260px, (width >= 900px) 840px, 100vw';
+
 const sprites = import.meta.glob<string>('../assets/pixel/*.png', { eager: true, import: 'default' });
 const spriteSizes = import.meta.glob<{ width: number; height: number }>('../assets/pixel/*.png', {
   eager: true,
@@ -42,4 +44,21 @@ export function findShot(name: string): Picture {
   const shot = shots[`../assets/shots/${name}.png`];
   if (!shot) throw new Error(`There is no screenshot src/assets/shots/${name}.png`);
   return shot;
+}
+
+function preloadPicture({ sources, img }: Picture): Promise<unknown> {
+  const image = new Image();
+  const settled = new Promise((resolve) => {
+    image.onload = resolve;
+    image.onerror = resolve;
+  });
+  image.fetchPriority = 'low';
+  image.sizes = PICTURE_SIZES;
+  [image.srcset] = Object.values(sources);
+  image.src = img.src;
+  return settled;
+}
+
+export async function preloadShots(): Promise<void> {
+  for (const shot of Object.values(shots)) await preloadPicture(shot);
 }
