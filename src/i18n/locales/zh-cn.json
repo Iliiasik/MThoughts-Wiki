@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "舒适度提示",
     "sleepingPlayersHud": "睡眠玩家 HUD",
+    "regularHud": "普通",
     "newBlocks": "仅限 Minecraft 1.21 及更高版本：",
     "summary": {
       "ownHeadline": "自上次睡眠以来",

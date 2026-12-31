@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Dica de conforto",
     "sleepingPlayersHud": "HUD de jogadores dormindo",
+    "regularHud": "Normal",
     "newBlocks": "Só no Minecraft 1.21 e mais recentes:",
     "summary": {
       "ownHeadline": "Desde o último sono",

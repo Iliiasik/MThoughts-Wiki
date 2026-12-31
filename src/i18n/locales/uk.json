@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Підказка комфорту",
     "sleepingPlayersHud": "Лічильник сплячих",
+    "regularHud": "Звичайний",
     "newBlocks": "Лише в Minecraft 1.21 і новіших:",
     "summary": {
       "ownHeadline": "З останнього сну ти",

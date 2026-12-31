@@ -1,8 +1,9 @@
 import { fitText, measureText } from '@/lib/pixel-font';
-import type { CardDescription } from './cards';
+import { type CardDescription, formatNumber } from './cards';
 import { NineSlice } from './NineSlice';
 import { PixelLayer, PixelText } from './PixelText';
 import { hasShadow, isBook, type Theme } from './themes';
+import { useCountUp } from './use-count-up';
 
 const INFO = { width: 220, height: 160 };
 const PAGE = { left: 119, width: 94 };
@@ -69,36 +70,53 @@ function Leader({ from, to, y }: { from: number; to: number; y: number }) {
   return <path d={dots} fillOpacity={DOT_OPACITY} />;
 }
 
-function Statistics({ theme, statistics }: { theme: Theme; statistics: CardDescription['statistics'] }) {
+interface StatisticsProps {
+  theme: Theme;
+  statistics: CardDescription['statistics'];
+  isSeen: boolean;
+}
+
+function Statistics({ theme, statistics, isSeen }: StatisticsProps) {
   const book = isBook(theme);
   const [left, right, top] = book ? [123, 209, 67] : [86, 204, 38];
-  return statistics.map(([name, value], row) => {
+  const counted = useCountUp(
+    statistics.map(([, value]) => value),
+    isSeen,
+  );
+  return statistics.map(([name, total], row) => {
     const y = top + row * ROW;
-    const valueLeft = right - measureText(value);
-    const [label] = fitText(name, valueLeft - left - ROW_GAP);
+    const value = formatNumber(counted[row]);
+    const room = Math.max(measureText(value), measureText(formatNumber(total)));
+    const [label] = fitText(name, right - room - left - ROW_GAP);
     return (
       <g key={name}>
         <PixelText text={label} x={left} y={y} hasShadow={hasShadow(theme)} />
-        {book && <Leader from={left + measureText(label)} to={valueLeft} y={y} />}
-        <PixelText text={value} x={valueLeft} y={y} hasShadow={hasShadow(theme)} />
+        {book && <Leader from={left + measureText(label)} to={right - room} y={y} />}
+        <PixelText text={value} x={right - measureText(value)} y={y} hasShadow={hasShadow(theme)} />
       </g>
     );
   });
 }
 
-export function CardText({ theme, card }: { theme: Theme; card: CardDescription }) {
+interface CardTextProps {
+  theme: Theme;
+  card: CardDescription;
+  isSeen: boolean;
+}
+
+export function CardText({ theme, card, isSeen }: CardTextProps) {
   const book = isBook(theme);
   const { headline, statistics } = card;
   const [left, width, top] = book ? [PAGE.left, PAGE.width, 9] : [6, 64, 96.5];
   const [day] = fitText(card.day, width - DAY_PADDING * 2);
-  const label = [headline, card.day, ...statistics.map((entry) => entry.join(' '))].join(', ');
+  const label = [headline, card.day, ...statistics.map(([name, value]) => `${name} ${formatNumber(value)}`)].join(', ');
   const Headline = book ? BookHeadline : PlateHeadline;
   return (
     <>
       <Headline theme={theme} text={headline} />
       <PixelLayer {...INFO} label={label}>
         <PixelText text={day} x={center(left, width, measureText(day))} y={top} hasShadow={hasShadow(theme)} />
-        <Statistics theme={theme} statistics={statistics} />
+        <Statistics key={card.head} theme={theme} statistics={statistics} isSeen={isSeen} />
       </PixelLayer>
     </>
   );

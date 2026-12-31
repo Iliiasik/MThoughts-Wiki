@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Подсказка комфорта",
     "sleepingPlayersHud": "Счётчик спящих",
+    "regularHud": "Обычный",
     "newBlocks": "Только в Minecraft 1.21 и новее:",
     "summary": {
       "ownHeadline": "С прошлого сна ты",

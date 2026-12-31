@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Komfort-Hinweis",
     "sleepingPlayersHud": "Anzeige schlafender Spieler",
+    "regularHud": "Normal",
     "newBlocks": "Nur in Minecraft 1.21 und neuer:",
     "summary": {
       "ownHeadline": "Seit dem Schlaf hast du",

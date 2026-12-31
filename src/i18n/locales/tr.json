@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Konfor ipucu",
     "sleepingPlayersHud": "Uyuyan oyuncular HUD'u",
+    "regularHud": "Normal",
     "newBlocks": "Yalnızca Minecraft 1.21 ve daha yeni sürümlerde:",
     "summary": {
       "ownHeadline": "Son uykudan beri",

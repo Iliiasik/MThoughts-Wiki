@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Cuadro de comodidad",
     "sleepingPlayersHud": "HUD de jugadores dormidos",
+    "regularHud": "Normal",
     "newBlocks": "Solo en Minecraft 1.21 y posteriores:",
     "summary": {
       "ownHeadline": "Desde que dormiste",

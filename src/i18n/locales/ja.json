@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "快適さのツールチップ",
     "sleepingPlayersHud": "就寝中プレイヤーHUD",
+    "regularHud": "通常",
     "newBlocks": "Minecraft 1.21以降のみ：",
     "summary": {
       "ownHeadline": "前回の睡眠から",

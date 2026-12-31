@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Comfort tooltip",
     "sleepingPlayersHud": "Sleeping players HUD",
+    "regularHud": "Regular",
     "newBlocks": "Only in Minecraft 1.21 and newer:",
     "summary": {
       "ownHeadline": "Since you last slept, you have",

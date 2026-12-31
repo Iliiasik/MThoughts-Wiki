@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Riquadro del comfort",
     "sleepingPlayersHud": "HUD dei dormienti",
+    "regularHud": "Normale",
     "newBlocks": "Solo in Minecraft 1.21 e versioni successive:",
     "summary": {
       "ownHeadline": "Dall'ultimo sonno",

@@ -32,6 +32,7 @@
   "game": {
     "comfortTooltip": "Infobulle de confort",
     "sleepingPlayersHud": "Compteur de dormeurs",
+    "regularHud": "Normal",
     "newBlocks": "Seulement dans Minecraft 1.21 et plus récent :",
     "summary": {
       "ownHeadline": "Depuis ton sommeil",
