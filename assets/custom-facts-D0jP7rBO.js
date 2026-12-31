@@ -1,0 +1,36 @@
+import{t as e}from"./jsx-runtime-D5cxsdgm.js";var t=e(),n=[{id:`编辑器`,text:`编辑器`,depth:2},{id:`与内置幻灯片混合`,text:`与内置幻灯片混合`,depth:2},{id:`选项`,text:`选项`,depth:2},{id:`文件`,text:`文件`,depth:2},{id:`限制`,text:`限制`,depth:2}];function r(e){let n={a:`a`,code:`code`,h2:`h2`,p:`p`,pre:`pre`,span:`span`,strong:`strong`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,...e.components},{Options:r,Shot:i}=n;return r||a(`Options`,!0),i||a(`Shot`,!0),t.jsxs(t.Fragment,{children:[t.jsxs(n.p,{children:[`自定义幻灯片与内置幻灯片一起显示在`,t.jsx(n.a,{href:`./sleep-overlay.md`,children:`睡眠覆盖层`}),`上。可以在编辑器中编写，也可以直接写在文件里。服务器会把自己的幻灯片发送给每位玩家。`]}),`
+`,t.jsx(n.h2,{id:`编辑器`,children:`编辑器`}),`
+`,t.jsxs(n.p,{children:[`编辑器位于`,t.jsx(n.a,{href:`./config.md#%E9%85%8D%E7%BD%AE%E8%8F%9C%E5%8D%95`,children:`配置菜单`}),`的“编辑器”和“幻灯片”中。每张幻灯片都有文本、权重、语言和类别。`]}),`
+`,t.jsx(i,{name:`menu-slides`,alt:`配置菜单中的幻灯片编辑器`}),`
+`,t.jsx(n.p,{children:`同一张幻灯片在游戏中的样子：`}),`
+`,t.jsx(i,{name:`overlay-custom-slide`,alt:`睡眠覆盖层上的自定义幻灯片`}),`
+`,t.jsx(n.h2,{id:`与内置幻灯片混合`,children:`与内置幻灯片混合`}),`
+`,t.jsx(n.p,{children:`类别中有自定义幻灯片时，该类别的每张幻灯片以相同概率取自自定义或内置内容。没有自定义幻灯片的类别始终使用内置内容。`}),`
+`,t.jsxs(n.p,{children:[`开启`,t.jsx(n.strong,{children:`自定义幻灯片替换内置内容`}),`后，这样的类别只显示自定义幻灯片。`]}),`
+`,t.jsx(n.p,{children:`每种语言都有自己的幻灯片。如果玩家的语言没有自定义幻灯片，就会看到内置的。`}),`
+`,t.jsx(n.h2,{id:`选项`,children:`选项`}),`
+`,t.jsx(r,{section:`sleepOverlay`,only:`userContentReplaces specialSlideChance`}),`
+`,t.jsx(n.h2,{id:`文件`,children:`文件`}),`
+`,t.jsxs(n.p,{children:[`首次启动时，模组会为 13 种`,t.jsx(n.a,{href:`./languages.md`,children:`语言`}),`各创建一个文件夹，每个类别一个文件：`]}),`
+`,t.jsx(n.pre,{className:`shiki midnight`,style:{backgroundColor:`var(--code-background)`,color:`var(--code-foreground)`},tabIndex:`0`,"data-no-copy":!0,children:t.jsxs(n.code,{children:[t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`config/midnightthoughts/dreams/`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`├── en_us/`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`│   ├── facts.json`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`│   ├── lore.json`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`│   ├── nightmares.json`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`│   ├── special.json`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`│   └── surreal.json`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`├── de_de/`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`└── ...`})})]})}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`类别`}),t.jsx(n.th,{children:`文件`}),t.jsx(n.th,{children:`显示时机`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`知识`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`facts.json`})}),t.jsx(n.td,{children:`普通夜晚`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`传说`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`lore.json`})}),t.jsx(n.td,{children:`普通夜晚`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`超现实`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`surreal.json`})}),t.jsx(n.td,{children:`普通夜晚`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`特殊`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`special.json`})}),t.jsx(n.td,{children:`普通夜晚，很少出现`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`噩梦`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`nightmares.json`})}),t.jsx(n.td,{children:`噩梦期间`})]})]})]}),`
+`,t.jsx(n.p,{children:`文件是一份幻灯片列表：`}),`
+`,t.jsx(n.pre,{className:`shiki midnight`,style:{backgroundColor:`var(--code-background)`,color:`var(--code-foreground)`},tabIndex:`0`,children:t.jsxs(n.code,{children:[t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`{`})}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`  "entries"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:` [`})]}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`    { `}),t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`"text"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-string-expression)`},children:` "The moon has never seen your ceiling."`}),t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:` }`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`,`})]}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`    { `}),t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`"text"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-string-expression)`},children:` "A rare slide."`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`,`}),t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:` "rarity"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-constant)`},children:` 0.2`}),t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:` }`})]}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`  ]`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`}`})})]})}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`编辑器中`}),t.jsx(n.th,{children:`文件中的名称`}),t.jsx(n.th,{children:`取值`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`幻灯片文本`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`text`})}),t.jsx(n.td,{children:`最多 300 个字符。颜色和格式代码会被移除`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`权重`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`rarity`})}),t.jsxs(n.td,{children:[`0.01 到 1.0。与同类别其他幻灯片相比被选中的频率，`,t.jsx(n.code,{children:`0.5`}),` 表示一半。省略时为 `,t.jsx(n.code,{children:`1.0`})]})]})]})]}),`
+`,t.jsxs(n.p,{children:[`文件的更改用 `,t.jsx(n.code,{children:`/midnightthoughts reload content`}),` 应用。`]}),`
+`,t.jsx(n.h2,{id:`限制`,children:`限制`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`上限`}),t.jsx(n.th,{children:`超出时的处理`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`每张幻灯片 300 个字符`}),t.jsx(n.td,{children:`跳过该幻灯片。日志会显示跳过了多少张、在哪个文件中`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`所有自定义幻灯片共 512 KB`}),t.jsx(n.td,{children:`其余部分不会发送给玩家。日志会显示在哪种语言和类别达到了上限`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`幻灯片、成就和设置合计 1 MB`}),t.jsx(n.td,{children:`幻灯片和成就编辑器会关闭。文件仍然有效，其他设置仍可在菜单中修改`})]})]})]}),`
+`,t.jsx(n.p,{children:`JSON 有错误的文件会被跳过，并记录在日志中。其他文件照常加载。`})]})}function i(e={}){let{wrapper:n}=e.components||{};return n?t.jsx(n,{...e,children:t.jsx(r,{...e})}):r(e)}function a(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{i as default,n as headings};

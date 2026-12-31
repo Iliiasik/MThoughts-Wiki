@@ -1,0 +1,46 @@
+import{t as e}from"./jsx-runtime-D5cxsdgm.js";var t=e(),n=[{id:`kart`,text:`Kart`,depth:2},{id:`kontroller`,text:`Kontroller`,depth:2},{id:`özet-ne-zaman-gelir`,text:`Özet ne zaman gelir`,depth:2},{id:`overworld`,text:`Overworld`,depth:3},{id:`fırtınada-uyuma`,text:`Fırtınada uyuma`,depth:3},{id:`yataktan-erken-kalkma`,text:`Yataktan erken kalkma`,depth:3},{id:`diğer-boyutlar`,text:`Diğer boyutlar`,depth:3},{id:`entegrasyonlar`,text:`Entegrasyonlar`,depth:2},{id:`seçenekler`,text:`Seçenekler`,depth:2},{id:`özet-boyutu`,text:`Özet boyutu`,depth:3}];function r(e){let n={a:`a`,code:`code`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,strong:`strong`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...e.components},{Options:r,Shot:i,SummaryCard:o}=n;return r||a(`Options`,!0),i||a(`Shot`,!0),o||a(`SummaryCard`,!0),t.jsxs(t.Fragment,{children:[t.jsx(n.p,{children:`Sabah, geceyi uyuyarak geçiren her oyuncu özeti görür: bu oyuncuların her biri için, son uykusundan bu yana yaptıklarını gösteren bir kart.`}),`
+`,t.jsx(o,{}),`
+`,t.jsx(n.p,{children:`Yukarıdaki kart oyundaki gibi çalışır. Oklar iki oyuncu arasında geçiş yapar, kafa, saat ve başarımların ipuçları vardır.`}),`
+`,t.jsx(n.h2,{id:`kart`,children:`Kart`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Bölüm`}),t.jsx(n.th,{children:`Ne gösterir`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Başlık`}),t.jsx(n.td,{children:`Kartın kime ait olduğu ve bu oyuncunun MVP olup olmadığı`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Kafa`}),t.jsx(n.td,{children:`Oyuncunun kafası. İpucu gecenin ödüllerini listeler, ödülü olmayan oyuncunun ipucu olmaz`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Gün`}),t.jsx(n.td,{children:`Dünyanın günü`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Saat`}),t.jsxs(n.td,{children:[`İpucu, gecenin ay evresini ve `,t.jsx(n.a,{href:`#entegrasyonlar`,children:`mevsim modlarından`}),` gelen mevsimi gösterir`]})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`İstatistikler`}),t.jsxs(n.td,{children:[`Altı `,t.jsx(n.a,{href:`./player-statistics.md`,children:`istatistik`}),`. Kart açılırken sayılar yükselir`]})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Başarımlar`}),t.jsx(n.td,{children:`Gecenin en fazla üç başarımı. İpucunda ad ve açıklama vardır`})]})]})]}),`
+`,t.jsx(n.p,{children:`Önce MVP, sonra oyuncunun kendi kartı, sonra diğer herkes gelir.`}),`
+`,t.jsxs(n.p,{children:[`Kartın görünümü `,t.jsx(n.a,{href:`./themes.md`,children:`temaya`}),` bağlıdır.`]}),`
+`,t.jsx(n.h2,{id:`kontroller`,children:`Kontroller`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Eylem`}),t.jsx(n.th,{children:`Fare`}),t.jsx(n.th,{children:`Klavye`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Önceki kart`}),t.jsx(n.td,{children:`Sol ok düğmesi`}),t.jsxs(n.td,{children:[`Sola hareket, varsayılan `,t.jsx(n.code,{children:`A`})]})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Sonraki kart`}),t.jsx(n.td,{children:`Sağ ok düğmesi`}),t.jsxs(n.td,{children:[`Sağa hareket, varsayılan `,t.jsx(n.code,{children:`D`})]})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Kapatma`}),t.jsx(n.td,{}),t.jsxs(n.td,{children:[`Envanter, varsayılan `,t.jsx(n.code,{children:`E`}),`, ya da `,t.jsx(n.code,{children:`Esc`})]})]})]})]}),`
+`,t.jsx(n.p,{children:`Özet oyunu duraklatmaz. Sabah sohbet ya da başka bir ekran açıksa kapanmasını bekler.`}),`
+`,t.jsx(n.h2,{id:`özet-ne-zaman-gelir`,children:`Özet ne zaman gelir`}),`
+`,t.jsx(n.p,{children:`Özet, gecesi bitene kadar uyuyan oyunculara verilir. Dinlenmişlik, deneyim ve MVP aynı anda gelir.`}),`
+`,t.jsx(n.h3,{id:`overworld`,children:`Overworld`}),`
+`,t.jsx(n.p,{children:`Özet, iki koşul birden sağlandığında gelir:`}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsx(n.li,{children:`Overworld'de sabah olduğunda`}),`
+`,t.jsx(n.li,{children:`uyuyan her oyuncu yataktan kalktığında`}),`
+`]}),`
+`,t.jsx(n.p,{children:`Vanilla uykuda bu, herkes uyandığında olur. Better Days, Seamless Sleep ve benzeri modlar oyuncular yataktayken geceyi geçirir, bu yüzden özet onların kalkmasını bekler.`}),`
+`,t.jsx(n.p,{children:`Sabah, oyunun oyuncuları kendisinin uyandırdığı zamandır. İki durum onu değiştirir:`}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsx(n.li,{children:`Gök gürültülü fırtına gece sayılır. Fırtınada uyanıldığında özet, fırtına bitince gelir.`}),`
+`,t.jsx(n.li,{children:`Gün döngüsü kapalıysa sabah, zaman gündüze ayarlandığında gelir.`}),`
+`]}),`
+`,t.jsx(n.h3,{id:`fırtınada-uyuma`,children:`Fırtınada uyuma`}),`
+`,t.jsx(n.p,{children:`Gök gürültülü fırtınada oyuncu gündüz de uyuyabilir.`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Ne olur`}),t.jsx(n.th,{children:`Özet`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Fırtına uyuyarak geçilir`}),t.jsx(n.td,{children:`Evet, herkes kalktığında`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Oyuncu fırtına bitene kadar yatakta kalır`}),t.jsx(n.td,{children:`Evet, fırtına bittiğinde`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Oyuncu fırtına sırasında kalkar`}),t.jsx(n.td,{children:`Hayır`})]})]})]}),`
+`,t.jsx(n.h3,{id:`yataktan-erken-kalkma`,children:`Yataktan erken kalkma`}),`
+`,t.jsx(n.p,{children:`Sabahtan önce yataktan kalkan oyuncu özet de ödül de almaz. Nedeni önemli değildir: kalkmak, kırılan yatak, hasar, ölüm ve ışınlanma aynı sayılır.`}),`
+`,t.jsx(n.p,{children:`Oyuncu yeniden yatıp sabaha kadar uyursa her şey her zamanki gibi verilir.`}),`
+`,t.jsx(n.h3,{id:`diğer-boyutlar`,children:`Diğer boyutlar`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Boyut`}),t.jsx(n.th,{children:`Özet ne zaman gelir`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Zamanı durmuş, örneğin Twilight Forest`}),t.jsx(n.td,{children:`Boyut oyuncuyu uyandırır uyandırmaz, Overworld sabahını beklemeden`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Zamanı Overworld ile aynı`}),t.jsx(n.td,{children:`Overworld sabahıyla birlikte. Boyut oyuncuları daha erken uyandırırsa o anda kendi özetlerini alırlar`})]})]})]}),`
+`,t.jsx(n.p,{children:`Zamanı durmuş bir boyuttaki oyuncular Overworld özetini hiçbir zaman geciktirmez. Birlikte uyananlar tek bir özeti ve tek bir MVP'yi paylaşır.`}),`
+`,t.jsx(n.h2,{id:`entegrasyonlar`,children:`Entegrasyonlar`}),`
+`,t.jsx(n.p,{children:`Bu modların hepsi isteğe bağlıdır.`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Mod`}),t.jsx(n.th,{children:`Ne ekler`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:t.jsx(n.a,{href:`https://modrinth.com/mod/minecraft-comes-alive-reborn`,children:`MCA Reborn`})}),t.jsx(n.td,{children:`MCA görünümünü kullanan oyuncuların kartında MCA kafası yer alır`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:t.jsx(n.a,{href:`https://modrinth.com/mod/serene-seasons`,children:`Serene Seasons`})}),t.jsx(n.td,{children:`Saat ipucunda mevsim ve mevsimin günü. Tropikal biyomlarda tropikal mevsim gösterilir`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:t.jsx(n.a,{href:`https://modrinth.com/mod/ecliptic-seasons`,children:`Ecliptic Seasons`})}),t.jsx(n.td,{children:`Saat ipucunda güneş dönemi ve dönemin günü`})]})]})]}),`
+`,t.jsx(n.p,{children:`İki mevsim modu da yüklüyse Serene Seasons gösterilir. Mevsim, modun kendisinden gelir, bu yüzden uyandıktan hemen sonra kısa bir an önceki günü gösterebilir.`}),`
+`,t.jsx(i,{name:`menu-integrations`,alt:`Ayar menüsünün “Entegrasyonlar” sekmesi`}),`
+`,t.jsx(n.h2,{id:`seçenekler`,children:`Seçenekler`}),`
+`,t.jsx(r,{section:`ui`,only:`showSummary`}),`
+`,t.jsx(r,{section:`personal`,only:`summaryScale`}),`
+`,t.jsx(r,{section:`integrations`}),`
+`,t.jsx(n.h3,{id:`özet-boyutu`,children:`Özet boyutu`}),`
+`,t.jsxs(n.p,{children:[t.jsx(n.strong,{children:`Özet boyutu`}),` kişisel bir ayardır. Her oyuncu kendininkini seçer, sunucularda da.`]}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Menüde`}),t.jsx(n.th,{children:`Dosyada`}),t.jsx(n.th,{children:`Boyut`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Otomatik`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`0`})}),t.jsx(n.td,{children:`Ekrana sığan en büyük boyut`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`1x`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`1`})}),t.jsx(n.td,{children:`Vanilla ekranları gibi oyunun arayüz ölçeğini izler`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`2x ile 4x arası`}),t.jsxs(n.td,{children:[t.jsx(n.code,{children:`2`}),` ile `,t.jsx(n.code,{children:`4`}),` arası`]}),t.jsx(n.td,{children:`1x boyutunun iki, üç ve dört katı`})]})]})]}),`
+`,t.jsx(n.p,{children:`Seçilen boyut ekrana sığmazsa sığan en büyük boyut kullanılır.`})]})}function i(e={}){let{wrapper:n}=e.components||{};return n?t.jsx(n,{...e,children:t.jsx(r,{...e})}):r(e)}function a(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{i as default,n as headings};

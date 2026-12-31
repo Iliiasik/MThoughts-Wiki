@@ -1,0 +1,61 @@
+import{t as e}from"./jsx-runtime-D5cxsdgm.js";var t=e(),n=[{id:`checking-a-bed`,text:`Checking a bed`,depth:2},{id:`categories`,text:`Categories`,depth:2},{id:`what-comfort-changes`,text:`What comfort changes`,depth:2},{id:`blocked-sleep`,text:`Blocked sleep`,depth:3},{id:`options`,text:`Options`,depth:2},{id:`weights`,text:`Weights`,depth:3},{id:`adding-blocks`,text:`Adding blocks`,depth:2},{id:`block-lists`,text:`Block lists`,depth:2}];function r(e){let n={a:`a`,code:`code`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,pre:`pre`,span:`span`,strong:`strong`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...e.components},{Blocks:r,ComfortTooltip:i,Options:o,Shot:s,Tab:c,Tabs:l}=n;return r||a(`Blocks`,!0),i||a(`ComfortTooltip`,!0),o||a(`Options`,!0),s||a(`Shot`,!0),c||a(`Tab`,!0),l||a(`Tabs`,!0),t.jsxs(t.Fragment,{children:[t.jsx(n.p,{children:`Comfort is a score for the place where the player sleeps. When the player goes to bed, the mod scans the blocks within 5 blocks of the head of the bed and adds up the score. It decides three things:`}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsxs(n.li,{children:[`the level of `,t.jsx(n.a,{href:`./well-rested.md`,children:`Well Rested`}),` in the morning`]}),`
+`,t.jsx(n.li,{children:`whether the night brings a nightmare`}),`
+`,t.jsx(n.li,{children:t.jsx(n.a,{href:`#blocked-sleep`,children:`whether the player can sleep there at all`})}),`
+`]}),`
+`,t.jsx(n.p,{children:`Comfort is measured once, when the player lies down, and stays the same for the whole night.`}),`
+`,t.jsx(n.h2,{id:`checking-a-bed`,children:`Checking a bed`}),`
+`,t.jsx(n.p,{children:`Sneaking while looking at a bed opens the comfort tooltip.`}),`
+`,t.jsx(i,{found:`lighting carpet furniture structure`}),`
+`,t.jsx(i,{found:`macabre`}),`
+`,t.jsx(n.p,{children:`The tooltip shows:`}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsx(n.li,{children:`the level as five pips`}),`
+`,t.jsx(n.li,{children:`every category that raises comfort, dimmed if it is missing`}),`
+`,t.jsx(n.li,{children:`the categories that lower comfort, if there are any near the bed`}),`
+`,t.jsx(n.li,{children:`the result: calm sleep, nightmares or a blocked bed`}),`
+`]}),`
+`,t.jsx(n.h2,{id:`categories`,children:`Categories`}),`
+`,t.jsx(n.p,{children:`Blocks belong to eight categories. Each category found near the bed adds its weight once, so a room with one lantern has the same comfort as a room with twenty.`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Category`}),t.jsx(n.th,{children:`Blocks`}),t.jsx(n.th,{children:`Weight`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Lighting`}),t.jsx(n.td,{children:`Torches, lanterns, candles and other light sources`}),t.jsx(n.td,{children:`+1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Carpets`}),t.jsx(n.td,{children:`Carpets in every color, moss carpet`}),t.jsx(n.td,{children:`+1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Furniture`}),t.jsx(n.td,{children:`Bookshelves, chests, workstations, cauldrons`}),t.jsx(n.td,{children:`+1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Decoration`}),t.jsx(n.td,{children:`Flower pots with and without plants`}),t.jsx(n.td,{children:`+1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Walls and roof`}),t.jsx(n.td,{children:`Glass, doors, trapdoors`}),t.jsx(n.td,{children:`+1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Macabre decor`}),t.jsx(n.td,{children:`Skulls, bone blocks, cobwebs, wither roses`}),t.jsx(n.td,{children:`-1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Hostile blocks`}),t.jsx(n.td,{children:`Spawners, soul sand, netherrack`}),t.jsx(n.td,{children:`-1`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Dark stone`}),t.jsx(n.td,{children:`Deepslate, obsidian, sculk`}),t.jsx(n.td,{children:`-1`})]})]})]}),`
+`,t.jsxs(n.p,{children:[`With these weights comfort ranges from -3 to +5. All blocks of every category are in the `,t.jsx(n.a,{href:`#block-lists`,children:`block lists`}),`.`]}),`
+`,t.jsx(n.h2,{id:`what-comfort-changes`,children:`What comfort changes`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Comfort`}),t.jsx(n.th,{children:`Night`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`1 to 5`}),t.jsx(n.td,{children:`Ordinary night, then Well Rested of the same level`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`0`}),t.jsx(n.td,{children:`Ordinary night without Well Rested`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`-1`}),t.jsx(n.td,{children:`Nightmare`})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`-2 and lower`}),t.jsx(n.td,{children:`The player cannot sleep`})]})]})]}),`
+`,t.jsx(n.p,{children:`If the weights push comfort above 5, Well Rested still stops at level 5.`}),`
+`,t.jsx(n.h3,{id:`blocked-sleep`,children:`Blocked sleep`}),`
+`,t.jsx(n.p,{children:`When sleep is refused, the player sees the message "You cannot sleep in such a dreadful place...". The comfort tooltip warns about it in advance:`}),`
+`,t.jsx(i,{found:`macabre hostile`}),`
+`,t.jsx(n.p,{children:`Sleep is checked before nightmares, so a place that reaches both limits only refuses sleep.`}),`
+`,t.jsx(n.h2,{id:`options`,children:`Options`}),`
+`,t.jsx(n.p,{children:`The options are on the Comfort tab of the config menu.`}),`
+`,t.jsx(s,{name:`menu-comfort`,alt:`Comfort tab of the config menu`}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsxs(n.li,{children:[`With `,t.jsx(n.strong,{children:`Block sleep in awful places`}),` OFF, the player can sleep anywhere, and the worst places give a nightmare instead.`]}),`
+`,t.jsxs(n.li,{children:[`With `,t.jsx(n.strong,{children:`Nightmares`}),` OFF, a night at low comfort is an ordinary one without Well Rested.`]}),`
+`,t.jsxs(n.li,{children:[`With `,t.jsx(n.strong,{children:`Comfort scoring`}),` OFF, comfort is always 0. There are no nightmares and no blocked beds, and only the `,t.jsx(n.a,{href:`./player-statistics.md#mvp`,children:`MVP`}),` receives Well Rested.`]}),`
+`]}),`
+`,t.jsx(o,{section:`comfort`}),`
+`,t.jsx(o,{section:`personal`,only:`showComfortTooltip`}),`
+`,t.jsx(n.h3,{id:`weights`,children:`Weights`}),`
+`,t.jsx(n.p,{children:`A weight can be negative or positive. A category with weight 0 changes nothing.`}),`
+`,t.jsx(o,{section:`comfort.weights`}),`
+`,t.jsx(n.h2,{id:`adding-blocks`,children:`Adding blocks`}),`
+`,t.jsx(n.p,{children:`Each category is a block tag, so a data pack can add blocks from the game or from other mods.`}),`
+`,t.jsxs(n.table,{children:[t.jsx(n.thead,{children:t.jsxs(n.tr,{children:[t.jsx(n.th,{children:`Category`}),t.jsx(n.th,{children:`Tag`})]})}),t.jsxs(n.tbody,{children:[t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Lighting`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_lighting`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Carpets`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_carpet`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Furniture`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_furniture`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Decoration`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_decoration`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Walls and roof`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_structure`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Macabre decor`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_macabre`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Hostile blocks`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_hostile`})})]}),t.jsxs(n.tr,{children:[t.jsx(n.td,{children:`Dark stone`}),t.jsx(n.td,{children:t.jsx(n.code,{children:`midnightthoughts:comfort_dark`})})]})]})]}),`
+`,t.jsx(n.p,{children:`The folder name depends on the Minecraft version:`}),`
+`,t.jsxs(l,{sync:`version`,children:[t.jsx(c,{label:`1.21.1`,children:t.jsx(n.pre,{className:`shiki midnight`,style:{backgroundColor:`var(--code-background)`,color:`var(--code-foreground)`},tabIndex:`0`,children:t.jsx(n.code,{children:t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`data/midnightthoughts/tags/block/comfort_furniture.json`})})})})}),t.jsx(c,{label:`1.20.1`,children:t.jsx(n.pre,{className:`shiki midnight`,style:{backgroundColor:`var(--code-background)`,color:`var(--code-foreground)`},tabIndex:`0`,children:t.jsx(n.code,{children:t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{children:`data/midnightthoughts/tags/blocks/comfort_furniture.json`})})})})})]}),`
+`,t.jsx(n.pre,{className:`shiki midnight`,style:{backgroundColor:`var(--code-background)`,color:`var(--code-foreground)`},tabIndex:`0`,children:t.jsxs(n.code,{children:[t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`{`})}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`  "replace"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-constant)`},children:` false`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`,`})]}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`  "values"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:` [`})]}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-token-string-expression)`},children:`    "minecraft:composter"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`,`})]}),`
+`,t.jsxs(n.span,{className:`line`,children:[t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`    { `}),t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:`"id"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-string-expression)`},children:` "examplemod:oak_chair"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`,`}),t.jsx(n.span,{style:{color:`var(--code-token-keyword)`},children:` "required"`}),t.jsx(n.span,{style:{color:`var(--code-token-punctuation)`},children:`:`}),t.jsx(n.span,{style:{color:`var(--code-token-constant)`},children:` false`}),t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:` }`})]}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`  ]`})}),`
+`,t.jsx(n.span,{className:`line`,children:t.jsx(n.span,{style:{color:`var(--code-foreground)`},children:`}`})})]})}),`
+`,t.jsxs(n.ul,{children:[`
+`,t.jsxs(n.li,{children:[`With `,t.jsx(n.code,{children:`"replace": false`}),` the blocks are added to the default list. With `,t.jsx(n.code,{children:`true`}),` they replace it.`]}),`
+`,t.jsxs(n.li,{children:[`An entry with `,t.jsx(n.code,{children:`"required": false`}),` is skipped when its mod is not installed. Without it the whole tag fails to load.`]}),`
+`]}),`
+`,t.jsxs(n.p,{children:[`The command `,t.jsx(n.a,{href:`./commands.md#comfort`,children:t.jsx(n.code,{children:`/midnightthoughts comfort`})}),` shows operators the result in the game.`]}),`
+`,t.jsx(n.h2,{id:`block-lists`,children:`Block lists`}),`
+`,t.jsxs(l,{children:[t.jsx(c,{label:`Lighting`,children:t.jsx(r,{category:`lighting`})}),t.jsx(c,{label:`Carpets`,children:t.jsx(r,{category:`carpet`})}),t.jsx(c,{label:`Furniture`,children:t.jsx(r,{category:`furniture`})}),t.jsx(c,{label:`Decoration`,children:t.jsx(r,{category:`decoration`})}),t.jsx(c,{label:`Walls and roof`,children:t.jsx(r,{category:`structure`})}),t.jsx(c,{label:`Macabre`,children:t.jsx(r,{category:`macabre`})}),t.jsx(c,{label:`Hostile`,children:t.jsx(r,{category:`hostile`})}),t.jsx(c,{label:`Dark`,children:t.jsx(r,{category:`dark`})})]})]})}function i(e={}){let{wrapper:n}=e.components||{};return n?t.jsx(n,{...e,children:t.jsx(r,{...e})}):r(e)}function a(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{i as default,n as headings};
