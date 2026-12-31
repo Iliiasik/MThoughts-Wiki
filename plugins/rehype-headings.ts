@@ -4,6 +4,7 @@ import { toString as readText } from 'hast-util-to-string';
 import type { MdxjsEsm } from 'mdast-util-mdx';
 import { visit } from 'unist-util-visit';
 
+const COMBINING_DOT = '\u0307';
 const DEPTHS: Record<string, number> = { h2: 2, h3: 3 };
 
 interface Heading {
@@ -17,7 +18,10 @@ export function rehypeHeadings() {
     const headings: Heading[] = [];
     visit(tree, 'element', (node: Element) => {
       const depth = DEPTHS[node.tagName];
-      if (depth) headings.push({ id: String(node.properties.id), text: readText(node), depth });
+      if (!depth) return;
+      const id = String(node.properties.id).replaceAll(COMBINING_DOT, '');
+      node.properties.id = id;
+      headings.push({ id, text: readText(node), depth });
     });
     tree.children.unshift(createExport('headings', headings));
   };

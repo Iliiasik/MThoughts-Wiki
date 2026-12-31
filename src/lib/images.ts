@@ -7,7 +7,7 @@ const sprites = import.meta.glob<string>('../assets/pixel/*.png', { eager: true,
 const spriteSizes = import.meta.glob<{ width: number; height: number }>('../assets/pixel/*.png', {
   eager: true,
   import: 'default',
-  query: { as: 'metadata' },
+  query: { as: 'metadata:width;height' },
 });
 const banners = import.meta.glob<Picture>('../assets/banners/*.{png,jpg,jpeg,webp}', {
   eager: true,
@@ -20,7 +20,7 @@ const shots = import.meta.glob<Picture>('../assets/shots/*.png', {
   query: { as: 'picture', format: 'webp', w: '840;1320;1680;2560', withoutEnlargement: '', lossless: '' },
 });
 
-export interface SpriteImage {
+interface SpriteImage {
   src: string;
   width: number;
   height: number;

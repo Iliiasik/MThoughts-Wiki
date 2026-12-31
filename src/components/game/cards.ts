@@ -1,31 +1,63 @@
-export interface Card {
+import type { Locale } from '@/i18n/translation';
+
+type SummaryText = Locale['game']['summary'];
+
+interface Card {
   head: string;
-  headline: string[];
-  statistics: Record<string, string>;
-  achievements: string[][];
-  rewards: string[];
+  mvp?: string;
+  statistics: Record<keyof SummaryText['statistics'], string>;
+  records: (keyof SummaryText['records'])[];
+  experience: number;
+  wellRestedLevel: number;
 }
 
-const DISTANCE_RECORD = ['Distance record!', 'Beat your personal distance', 'record'];
-const MINING_RECORD = ['Mining record!', 'Beat your personal mining', 'record'];
-const KILL_RECORD = ['Kill record!', 'Beat your personal mob kill', 'record'];
+export interface CardDescription {
+  head: string;
+  headline: string;
+  day: string;
+  statistics: [name: string, value: string][];
+  achievements: string[][];
+  rewards: string[];
+  moon: string;
+}
 
-export const DAY = 'Day 42';
-export const MOON = 'Waning Gibbous';
+const DAY = 42;
 
 export const CARDS: Card[] = [
   {
     head: 'mock/tima',
-    headline: ['Tima became MVP'],
-    statistics: { Mined: '412', Walked: '3.2K', Killed: '27', Died: '0', Jumped: '946', Dealt: '684' },
-    achievements: [DISTANCE_RECORD, MINING_RECORD, KILL_RECORD],
-    rewards: ['Rewards', '+53 experience', 'Well Rested for the MVP'],
+    mvp: 'Tima',
+    statistics: { mined: '412', walked: '3.2K', killed: '27', died: '0', jumped: '946', dealt: '684' },
+    records: ['distance', 'mining', 'kills'],
+    experience: 53,
+    wellRestedLevel: 5,
   },
   {
     head: 'mock/player',
-    headline: ['Since you last', 'slept, you have'],
-    statistics: { Mined: '236', Walked: '1.9K', Killed: '9', Died: '1', Jumped: '512', Dealt: '203' },
-    achievements: [DISTANCE_RECORD],
-    rewards: ['Rewards', '+27 experience', 'Well Rested, level 3'],
+    statistics: { mined: '236', walked: '1.9K', killed: '9', died: '1', jumped: '512', dealt: '203' },
+    records: ['distance'],
+    experience: 27,
+    wellRestedLevel: 3,
   },
 ];
+
+function fill(template: string, value: string | number): string {
+  return template.replace('{}', String(value));
+}
+
+export function describeCard(card: Card, text: SummaryText): CardDescription {
+  const names = Object.keys(card.statistics) as (keyof Card['statistics'])[];
+  return {
+    head: card.head,
+    headline: card.mvp ? fill(text.mvpHeadline, card.mvp) : text.ownHeadline,
+    day: fill(text.day, DAY),
+    statistics: names.map((name) => [text.statistics[name], card.statistics[name]]),
+    achievements: card.records.map((record) => [text.records[record].name, text.records[record].text]),
+    rewards: [
+      text.rewards,
+      fill(text.experience, card.experience),
+      card.mvp ? text.mvpWellRested : fill(text.wellRested, card.wellRestedLevel),
+    ],
+    moon: text.moon,
+  };
+}

@@ -60,9 +60,13 @@ export class NightSkyRenderer {
 
   private readonly tick = (now: number): void => {
     this.request = requestAnimationFrame(this.tick);
-    if (this.still.matches || now - this.lastFrame < FRAME_MS) return;
-    this.rise(Math.min(MAX_ELAPSED_SECONDS, (now - this.lastFrame) / 1000));
-    this.draw(now / 1000);
+    if (now - this.lastFrame < FRAME_MS) return;
+    if (this.still.matches) {
+      this.draw(0);
+    } else {
+      this.rise(Math.min(MAX_ELAPSED_SECONDS, (now - this.lastFrame) / 1000));
+      this.draw(now / 1000);
+    }
     this.lastFrame = now;
   };
 

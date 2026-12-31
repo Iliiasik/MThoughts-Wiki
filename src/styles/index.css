@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/lexend/wght.css";
-@import "@fontsource/monocraft/latin-400.css";
+@import "./fonts.css";
 
 @theme {
   --color-*: initial;
@@ -14,16 +13,18 @@
   --breakpoint-desktop: 79rem;
   --breakpoint-wide: 90rem;
 
-  --font-sans: "Lexend Variable", sans-serif;
+  --font-sans: "LINE Seed", sans-serif;
   --font-mono: "Monocraft", monospace;
   --text-base: max(1rem, calc(var(--px) * 8.5));
   --text-base--line-height: 1.6;
-  --text-heading: calc(var(--text-base) * 1.45);
+  --text-small: max(0.8125rem, calc(var(--px) * 6.5));
+  --text-small--line-height: 1.6;
+  --text-heading: min(calc(var(--text-base) * 1.45), 6.5vw);
   --text-heading--line-height: 1.3;
-  --text-heading--font-weight: 500;
-  --text-title: calc(var(--text-base) * 2);
+  --text-heading--font-weight: 700;
+  --text-title: min(calc(var(--text-base) * 2), 9.5vw);
   --text-title--line-height: 1.2;
-  --text-title--font-weight: 600;
+  --text-title--font-weight: 700;
 
   --color-white: #ffffff;
   --color-main: #e3e8ff;
@@ -41,7 +42,22 @@
   --color-line: rgb(255 255 255 / 0.1);
   --color-rule: rgb(255 255 255 / 0.25);
 
-  --ease-menu: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-arrive: cubic-bezier(0.39, 0.575, 0.565, 1);
+  --ease-depart: cubic-bezier(0.47, 0, 0.745, 0.715);
+}
+
+@property --bar {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --cover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer base {
@@ -51,10 +67,18 @@
     --texel: max(var(--dot), round(var(--px), var(--dot)));
     --scrollbar: 0px;
     --leave-time: 0ms;
-    --away: 0 0;
+    --fade: 300ms;
+    --sheet: 420ms;
+    --turn: 0;
+    --out: 0 0;
+    --side: calc((100vw - min(100vw, var(--px) * 800)) / 2 + var(--px) * 16);
     --place: 0;
     --places-after: 0;
+    --letters: 1;
+    --image-width: 1;
+    --image-height: 1;
     --header: calc(var(--px) * 30);
+    --anchor: calc(var(--header) + var(--px) * 40);
     --gutter: calc(var(--px) * 10);
     color-scheme: dark;
   }
@@ -80,6 +104,7 @@
   @variant desktop {
     :root {
       --gutter: calc(var(--px) * 8);
+      --anchor: calc(var(--header) + var(--px) * 12);
     }
   }
 
@@ -90,29 +115,67 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--header) + var(--px) * 12);
     background: var(--color-deep);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     html {
       transition:
-        overflow 300ms step-end allow-discrete,
-        padding-right 300ms step-end;
+        overflow var(--sheet) step-end allow-discrete,
+        padding-right var(--sheet) step-end;
     }
   }
 
   html:has(dialog[open]) {
     overflow: hidden;
     padding-right: var(--scrollbar);
+  }
+
+  html:has(.drawer[open]) {
     transition: none;
   }
 
+  :lang(ja) {
+    --font-sans: "LINE Seed", "LINE Seed Japanese", sans-serif;
+  }
+
+  :lang(ko) {
+    --font-sans: "LINE Seed", "LINE Seed Korean", sans-serif;
+    word-break: keep-all;
+  }
+
+  :lang(zh) {
+    --font-sans: "LINE Seed", "Noto Sans Chinese", sans-serif;
+  }
+
+  [id] {
+    scroll-margin-top: var(--anchor);
+  }
+
   body {
+    transition:
+      --bar 400ms ease-in-out var(--sheet),
+      --cover var(--sheet) ease-in-out;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
-    font-weight: 350;
     color: var(--color-main);
+  }
+
+  body > * {
+    --bar: 1;
+    --cover: 0;
+  }
+
+  html:has(dialog[open]) body {
+    --bar: 0;
+    transition: none;
+  }
+
+  html:has(.viewer[open]) body {
+    --cover: 0.85;
+    transition:
+      --bar var(--sheet) ease-in-out,
+      --cover var(--sheet) ease-in-out;
   }
 
   code,
@@ -137,22 +200,22 @@
 
   ::-webkit-scrollbar-track,
   ::-webkit-scrollbar-corner {
-    background: var(--color-deep);
+    background:
+      linear-gradient(rgb(5 10 26 / var(--cover)) 0 0), linear-gradient(rgb(7 14 38 / var(--bar)) 0 0),
+      linear-gradient(var(--color-sky), var(--color-deep));
   }
 
   ::-webkit-scrollbar-thumb {
     min-width: calc(var(--px) * 32);
     min-height: calc(var(--px) * 32);
-    border: var(--px) solid transparent;
-    border-image: url("../assets/ui/page_slider.png") 1 fill;
+    border: var(--px) solid rgb(14 26 44 / var(--bar));
+    background: rgb(66 86 136 / var(--bar)) padding-box;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    border-image: url("../assets/ui/page_slider_hover.png") 1 fill;
-  }
-
+  ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
-    border-image: url("../assets/ui/page_slider_hover.png") 1 fill;
+    border-color: rgb(29 53 86 / var(--bar));
+    background-color: rgb(255 255 255 / var(--bar));
   }
 
   @supports not selector(::-webkit-scrollbar) {
@@ -166,13 +229,13 @@
     width: calc(var(--px) * 7);
     height: calc(var(--px) * 7);
     margin-left: calc(var(--px) * 4);
-    background: url("../assets/ui/delete.png") 0 0 / 100% 100%;
+    background: url("../assets/ui/clear.png") 0 0 / 100% 100%;
     image-rendering: pixelated;
     cursor: pointer;
   }
 
   ::-webkit-search-cancel-button:hover {
-    background-image: url("../assets/ui/delete_hover.png");
+    background-image: url("../assets/ui/clear_hover.png");
   }
 }
 
@@ -180,37 +243,96 @@
   image-rendering: pixelated;
 }
 
+@utility pixel-bullet {
+  --size: calc(var(--texel) * 6);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: round((1lh - var(--size)) / 2, var(--dot));
+    left: calc(var(--px) * -10);
+    width: var(--size);
+    height: var(--size);
+    background: url("../assets/pixel/bullet.png") 0 0 / 100% 100%;
+    image-rendering: pixelated;
+  }
+}
+
+@utility long-words {
+  hyphens: auto;
+  hyphenate-limit-chars: 13;
+  overflow-wrap: anywhere;
+}
+
 @utility frame {
-  border: calc(var(--spacing) * 2) solid transparent;
+  border-width: calc(var(--spacing) * 2);
+  border-style: solid;
+  border-color: transparent;
   image-rendering: pixelated;
 }
 
-@utility frame-window {
-  border-image: url("../assets/ui/tooltip.png") 2 fill;
+@utility frame-card {
+  border-image: url("../assets/ui/card.png") 2 fill;
 }
 
-@utility frame-panel {
-  border-image: url("../assets/ui/slide_area.png") 2 fill;
+@utility frame-listing {
+  border-image: url("../assets/ui/listing.png") 2 fill;
 }
 
 @utility frame-button {
   border-image: url("../assets/ui/button.png") 2 fill;
+
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    border-image-source: url("../assets/ui/button_hover.png");
+  }
+
+  @variant hover {
+    border-image-source: url("../assets/ui/button_hover.png");
+  }
 }
 
-@utility frame-button-hover {
-  border-image: url("../assets/ui/button_hover.png") 2 fill;
+@utility frame-button-pressed {
+  border-image: url("../assets/ui/button_pressed.png") 2 fill;
 }
 
-@utility frame-button-active {
-  border-image: url("../assets/ui/control_button.png") 2 fill;
+@utility frame-choice {
+  border-image: url("../assets/ui/button.png") 2 fill;
+}
+
+@utility frame-tab-selected {
+  border-image: url("../assets/ui/tab_selected.png") 2 fill;
+}
+
+@utility frame-page-current {
+  border-image: url("../assets/ui/page_current.png") 2 fill;
+}
+
+@utility frame-label {
+  border-image: url("../assets/ui/label.png") 2 fill;
+}
+
+@utility frame-value {
+  border-image: url("../assets/ui/value.png") 2 fill;
 }
 
 @utility frame-field {
   border-image: url("../assets/ui/field.png") 2 fill;
+
+  &:focus {
+    border-image-source: url("../assets/ui/field_focused.png");
+  }
 }
 
-@utility frame-field-hover {
-  border-image: url("../assets/ui/field_hover.png") 2 fill;
+@utility block-grid {
+  --column: minmax(min(100%, var(--letters) * 0.57em + var(--px) * 10), 1fr);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--column));
+
+  @variant tablet {
+    grid-template-columns: repeat(auto-fill, var(--column) var(--column));
+  }
 }
 
 @utility page-width {
@@ -229,19 +351,20 @@
 }
 
 @utility page-grid {
+  --gap: minmax(calc(var(--px) * 8), 1fr);
+  --contents: calc(var(--px) * 120);
+
   @variant desktop {
     display: grid;
-    grid-template:
-      "side left main right contents" auto
-      / calc(var(--px) * 128) minmax(calc(var(--px) * 16), 1fr) minmax(0, calc(var(--px) * 420))
-      minmax(calc(var(--px) * 16), 1fr) calc(var(--px) * 120);
+    grid-template-areas: "side before left main right after contents";
+    grid-template-columns:
+      calc(var(--px) * 128) var(--gap) var(--gap) minmax(0, calc(var(--px) * 420))
+      var(--gap) var(--gap) var(--contents);
   }
 
   @variant wide {
-    grid-template:
-      "side left main right contents" auto
-      / calc(var(--px) * 128) minmax(calc(var(--px) * 24), 1fr) minmax(0, calc(var(--px) * 420))
-      minmax(calc(var(--px) * 24), 1fr) calc(var(--px) * 132);
+    --gap: minmax(calc(var(--px) * 12), 1fr);
+    --contents: calc(var(--px) * 132);
   }
 }
 
@@ -253,7 +376,7 @@
   border-top: var(--px) solid var(--color-line);
 }
 
-@custom-variant leaving ([data-leaving] &);
+@custom-variant leaving ([data-leaving="home"] &);
 
 @utility summary-scale {
   --spacing: min(var(--texel), max(var(--dot), round(down, 100cqw / 260 + 0.001px, var(--dot))));
@@ -263,34 +386,15 @@
   --spacing: max(var(--dot) * 2, round(var(--px), var(--dot) * 2));
 }
 
-@utility viewer {
-  max-width: 100vw;
-  max-height: 100dvh;
-  margin: auto;
-  overflow: hidden;
-  cursor: zoom-out;
-
-  &::backdrop {
-    background: rgb(5 10 26 / 0.85);
-  }
-}
-
-@utility drawer {
-  width: min(calc(var(--px) * 170), 100vw - var(--px) * 30);
-  height: 100dvh;
-  max-height: none;
-  margin: 0 0 0 auto;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: linear-gradient(var(--color-sky), var(--color-deep));
-  border-left: var(--px) solid var(--color-line);
-  translate: 100% 0;
+@utility sheet {
+  outline: none;
+  translate: var(--to);
 
   &[open] {
     translate: 0 0;
 
     @starting-style {
-      translate: 100% 0;
+      translate: var(--from);
     }
   }
 
@@ -300,7 +404,7 @@
   }
 
   &[open]::backdrop {
-    opacity: 0.7;
+    opacity: var(--shade);
 
     @starting-style {
       opacity: 0;
@@ -309,22 +413,88 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      translate 300ms var(--ease-menu),
-      display 300ms allow-discrete,
-      overlay 300ms allow-discrete;
+      translate var(--sheet) var(--ease-depart),
+      display var(--sheet) allow-discrete,
+      overlay var(--sheet) allow-discrete;
+
+    &[open] {
+      transition-timing-function: var(--ease-arrive);
+    }
 
     &::backdrop {
       transition:
-        opacity 300ms ease-in-out,
-        display 300ms allow-discrete,
-        overlay 300ms allow-discrete;
+        opacity var(--sheet) ease-in-out,
+        display var(--sheet) allow-discrete,
+        overlay var(--sheet) allow-discrete;
+    }
+  }
+}
+
+@utility viewer {
+  --from: 0 100dvh;
+  --to: 0 -100dvh;
+  --shade: 0.85;
+  --edge: calc(var(--px) * 7);
+  --space: calc(var(--px) * 24 + var(--edge) * 2);
+  --widest: calc(100vw - var(--space));
+  --tallest: calc((100dvh - var(--space)) * var(--image-width) / var(--image-height));
+  --image: min(var(--image-width) * 1px, var(--widest), var(--tallest));
+  box-sizing: content-box;
+  width: var(--image);
+  max-width: none;
+  height: calc(var(--image) * var(--image-height) / var(--image-width));
+  max-height: none;
+  right: calc(100% - 100vw + var(--scrollbar));
+  margin: auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: var(--edge) solid transparent;
+  border-image: url("../assets/ui/picture.png") 7 fill;
+  image-rendering: pixelated;
+  cursor: zoom-out;
+  user-select: none;
+}
+
+@utility drawer {
+  --from: 100% 0;
+  --to: var(--from);
+  --shade: 0.7;
+  width: min(calc(var(--px) * 170), 100vw - var(--px) * 30);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(var(--color-sky), var(--color-deep));
+  border-left: var(--px) solid var(--color-line);
+}
+
+@utility turn-page {
+  --way: calc((50vw + 50%) * var(--turn));
+
+  @variant desktop {
+    --way: calc((100% + var(--px) * 24) * var(--turn));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 400ms var(--ease-arrive);
+
+    [data-turn] & {
+      @starting-style {
+        translate: var(--way);
+      }
+    }
+
+    [data-leaving="page"] & {
+      translate: calc(var(--way) * -1);
+      transition: translate var(--leave-time) var(--ease-depart);
     }
   }
 }
 
 @utility fade {
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 300ms ease-in-out;
+    transition: opacity var(--fade) ease-in-out;
 
     @starting-style {
       opacity: 0;
@@ -341,31 +511,23 @@
 
 @utility slide-in {
   @media (prefers-reduced-motion: no-preference) {
-    transition:
-      opacity 450ms var(--ease-menu),
-      translate 450ms var(--ease-menu);
-    transition-delay: calc(var(--place) * 45ms);
+    transition: translate 300ms var(--ease-out) calc(var(--place) * 30ms);
 
     @starting-style {
-      opacity: 0;
-      translate: var(--away);
+      translate: var(--out);
     }
   }
 }
 
 @utility slide-out {
   @media (prefers-reduced-motion: no-preference) {
-    opacity: 0;
-    translate: var(--away);
-    transition:
-      opacity var(--leave-time) ease-in-out,
-      translate 300ms cubic-bezier(0.32, 0, 0.67, 0) calc(var(--places-after) * 30ms);
+    translate: var(--out);
+    transition: translate 300ms var(--ease-in) calc(var(--places-after) * 30ms);
   }
 }
 
 @layer base {
   :root {
-    --link-offset: calc(var(--px) * 2);
     --code-foreground: #cfd8ff;
     --code-background: var(--color-dim);
     --code-token-constant: #ffb86b;

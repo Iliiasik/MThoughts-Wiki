@@ -1,27 +1,31 @@
 import { type MouseEvent, useRef } from 'react';
+import { LanguageMenu } from '@/components/navigation/LanguageMenu';
 import { SideNav } from '@/components/navigation/SideNav';
+import { useTranslation } from '@/i18n/translation';
 import { openDialog } from '@/lib/dialog';
 import { ExternalLinks } from './ExternalLinks';
 
-function closeOnChoice({ target, currentTarget }: MouseEvent<HTMLDialogElement>): void {
-  if (target === currentTarget || (target as Element).closest('a')) currentTarget.close();
+function closeOutside({ target, currentTarget }: MouseEvent<HTMLDialogElement>): void {
+  if (target === currentTarget) currentTarget.close();
 }
 
 export function MobileMenu() {
+  const { menu } = useTranslation().locale.interface;
   const drawer = useRef<HTMLDialogElement>(null);
 
   return (
     <div className="desktop:hidden">
       <button
         type="button"
-        className="frame frame-button hover:frame-button-hover block cursor-pointer px-7 text-white"
+        className="frame frame-button block cursor-pointer px-7 text-white"
         onClick={() => openDialog(drawer.current)}
       >
-        Menu
+        {menu}
       </button>
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes a dialog */}
-      <dialog ref={drawer} className="drawer text-main" aria-label="Menu" onClick={closeOnChoice}>
-        <ExternalLinks className="divider-b box-content h-(--header) justify-between px-(--gutter)" />
+      <dialog ref={drawer} className="sheet drawer text-main" aria-label={menu} onClick={closeOutside}>
+        <ExternalLinks className="divider-b gap-12 h-(--header) px-(--gutter)" />
+        <LanguageMenu className="mx-(--gutter) mt-(--gutter)" />
         <SideNav className="p-(--gutter)" />
       </dialog>
     </div>

@@ -1,0 +1,465 @@
+{
+  "interface": {
+    "description": "Uyku, konfor ve rüyalar hakkında bir Minecraft modu olan Midnight Thoughts belgeleri.",
+    "skip": "İçeriğe geç",
+    "menu": "Menü",
+    "links": "Bağlantılar",
+    "issues": "Buglar",
+    "pages": "Sayfalar",
+    "language": "Dil",
+    "search": "Ara",
+    "searchLabel": "Wikide ara",
+    "nothingFound": "Hiçbir şey bulunamadı",
+    "searchFailed": "Arama kullanılamıyor",
+    "contents": "Bu sayfada",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pager": "Önceki ve sonraki sayfa",
+    "copy": "Kopyala",
+    "openImage": "tam boyutta aç",
+    "previousCard": "Önceki kart",
+    "nextCard": "Sonraki kart",
+    "note": "Not",
+    "warning": "Uyarı",
+    "notFound": "Sayfa bulunamadı",
+    "notFoundDescription": "Bu sayfa yok.",
+    "backHome": "Ana menüye dön",
+    "license": "MIT Lisansı",
+    "trademark": "{}, Mojang Synergies AB şirketinin ticari markasıdır.",
+    "disclaimer": "Midnight Thoughts resmî bir Minecraft ürünü değildir. Mojang ya da Microsoft tarafından onaylanmamıştır ve onlarla ilişkili değildir.",
+    "themeCredits": "“Teknoloji” ve “Büyü” temaları Final Fantasy VII ve Black Clover'dan esinlenmiştir. Modun bu eserlerin hak sahipleriyle bir ilişkisi yoktur."
+  },
+  "game": {
+    "comfortTooltip": "Konfor ipucu",
+    "sleepingPlayersHud": "Uyuyan oyuncular HUD'u",
+    "newBlocks": "Yalnızca Minecraft 1.21 ve daha yeni sürümlerde:",
+    "summary": {
+      "ownHeadline": "Son uykudan beri",
+      "mvpHeadline": "{} MVP oldu",
+      "day": "Gün {}",
+      "statistics": {
+        "mined": "Kazıldı",
+        "walked": "Yüründü",
+        "killed": "Öldürüldü",
+        "died": "Ölündü",
+        "jumped": "Zıplandı",
+        "dealt": "Verildi"
+      },
+      "moon": "Küçülen şişkin ay",
+      "rewards": "Ödüller",
+      "experience": "+{} deneyim",
+      "wellRested": "Dinlenmişlik, seviye {}",
+      "mvpWellRested": "MVP için dinlenmişlik",
+      "records": {
+        "distance": {
+          "name": "Mesafe rekoru!",
+          "text": "Kişisel mesafe rekorunu kır"
+        },
+        "mining": {
+          "name": "Kazı rekoru!",
+          "text": "Kişisel kazı rekorunu kır"
+        },
+        "kills": {
+          "name": "Öldürme rekoru!",
+          "text": "Kişisel öldürme rekorunu kır"
+        }
+      }
+    },
+    "comfort": {
+      "title": "Konfor",
+      "categories": {
+        "lighting": "Aydınlatma",
+        "carpet": "Halılar",
+        "furniture": "Mobilya",
+        "decoration": "Dekorasyon",
+        "structure": "Duvarlar ve çatı",
+        "macabre": "Ürkütücü dekor",
+        "hostile": "Düşman bloklar",
+        "dark": "Karanlık taş"
+      },
+      "calm": "Huzurlu uyku",
+      "nightmare": "Burada kâbus görülür",
+      "blocked": "Uyumak için fazla rahatsız"
+    },
+    "sleeping": "Uyuyor",
+    "textures": {
+      "frame": "Kartın çerçevesi",
+      "info": "Kartın içi",
+      "stats_table": "İstatistik tablosu",
+      "clock": "Saat",
+      "days": "Gün levhası",
+      "badge": "Başlık levhası",
+      "achievement_badge": "Başarım",
+      "button_left": "Önceki kart",
+      "button_right": "Sonraki kart",
+      "tooltip": "İpucu",
+      "comfort_achieved": "Ulaşılan konfor seviyesi",
+      "comfort_locked": "Eksik konfor seviyesi",
+      "sleeping_hud": "Uyuyan oyuncular HUD'u",
+      "underline": "Başlığın altındaki çizgi"
+    }
+  },
+  "levels": {
+    "level": "Seviye",
+    "length": "Süre",
+    "health": "Can",
+    "regeneration": "Yenilenme",
+    "hearts": "İki can puanı bir kalp eder. Aşağıdaki değerler 1, 2 ve 3. evreler içindir.",
+    "speed": "Hız, %",
+    "damage": "Hasar",
+    "attackSpeed": "Saldırı hızı, %",
+    "miningSpeed": "Kazma hızı, %",
+    "noMiningSpeed": "Kazma hızı bonusu 1.20.1 sürümünde yoktur."
+  },
+  "sections": {
+    "gameplay": "Oynanış",
+    "customization": "Kişiselleştirme",
+    "administration": "Yönetim",
+    "developers": "Geliştiriciler"
+  },
+  "pages": {
+    "comfort-system": {
+      "title": "Konfor",
+      "description": "Yatağın çevresindeki bloklar Dinlenmişlik seviyesini belirler, kâbus getirir ya da uykuyu engeller."
+    },
+    "well-rested": {
+      "title": "Dinlenmişlik",
+      "description": "Oyuncunun konforlu bir geceden sonra uyandığı, beş seviyeli ve üç evreli bir efekt."
+    },
+    "sleep-overlay": {
+      "title": "Uyku katmanı",
+      "description": "Oyuncunun uyurken gördüğü ay, slaytlar ve kâbuslar."
+    },
+    "player-statistics": {
+      "title": "Oyuncu istatistikleri",
+      "label": "İstatistikler",
+      "description": "Her oyuncunun son uykusundan bu yana yaptıkları, gecenin MVP'si ve günün deneyimi."
+    },
+    "summary-screen": {
+      "title": "Günlük özet ekranı",
+      "label": "Günlük özet",
+      "description": "Günün istatistikleri, ödülleri ve başarımlarıyla sabah kartı."
+    },
+    "themes": {
+      "title": "Temalar",
+      "description": "Özet ekranı, konfor ipucu ve uyuyan oyuncular HUD'u için dört görünüm."
+    },
+    "custom-facts": {
+      "title": "Özel slaytlar",
+      "description": "Ayar menüsünde ya da JSON dosyalarında yazılan, her dil ve kategori için slaytlar."
+    },
+    "custom-achievements": {
+      "title": "Özel başarımlar",
+      "description": "Koşulları günün istatistiklerine bağlı olan ve özet kartında gösterilen başarımlar."
+    },
+    "languages": {
+      "title": "Diller",
+      "description": "Arayüzün ve slaytların 13 dili ve bir oyuncunun dilinin nasıl seçildiği."
+    },
+    "config": {
+      "title": "Ayarlar",
+      "description": "Ayar menüsü, bütün seçeneklerin bulunduğu ayar dosyası ve dosyanın okunma kuralları."
+    },
+    "commands": {
+      "title": "Komutlar",
+      "description": "Dosyaları yeniden yükleme, ayar dosyasını yeniden oluşturma, konforu kontrol etme ve Dinlenmişliği yönetme."
+    },
+    "for-servers": {
+      "title": "Sunucular için",
+      "label": "Sunucular",
+      "description": "Kurulum, bütün oyuncular için ayarlar, hayaletler, vanilla mesajları ve uyuyan oyuncular HUD'u."
+    },
+    "compatibility": {
+      "title": "Uyumluluk",
+      "description": "Yükleyiciler, uyku modları, boyutlar ve desteklenen entegrasyonlar."
+    },
+    "kubejs": {
+      "title": "KubeJS",
+      "description": "KubeJS betikleri için işlevler ve olaylar."
+    },
+    "java-api": {
+      "title": "Java API",
+      "description": "Forge, NeoForge ve Fabric üzerindeki diğer modlar için olaylar."
+    },
+    "creating-a-theme": {
+      "title": "Tema oluşturma",
+      "description": "Yeni bir temanın ihtiyaç duyduğu dokular ve kod."
+    }
+  },
+  "values": {
+    "on": "AÇIK",
+    "off": "KAPALI",
+    "range": "{min} ile {max} arası",
+    "percent": "%{}",
+    "seconds": "{} sn",
+    "milliseconds": "{} ms",
+    "minutes": "{} dk",
+    "blocks": "{} blok",
+    "scale": "{}x",
+    "auto": "Otomatik",
+    "noLimit": "Sınır yok"
+  },
+  "choices": {
+    "ui.theme": {
+      "classic": "Klasik",
+      "vanilla": "Vanilla",
+      "tech": "Teknoloji",
+      "magic": "Büyü"
+    },
+    "ui.wellRestedHudPosition": {
+      "left": "Solda",
+      "bar": "Çubuğun üstünde",
+      "right": "Sağda"
+    },
+    "ui.wellRestedHudStyle": {
+      "moonlight": "Ay ışığı",
+      "amber": "Kehribar"
+    },
+    "ui.sleepingPlayersHudPosition": {
+      "left": "Sol üst",
+      "right": "Sağ üst"
+    }
+  },
+  "options": {
+    "sleepOverlay.enabled": {
+      "name": "Uyku katmanı",
+      "text": "Uyku katmanını tamamen kapatır ve orijinal ekranı bırakır."
+    },
+    "sleepOverlay.minSlideDisplayTimeMs": {
+      "name": "En kısa slayt süresi",
+      "text": "Bir slaydın ekranda kalabileceği en kısa süre."
+    },
+    "sleepOverlay.maxSlideDisplayTimeMs": {
+      "name": "En uzun slayt süresi",
+      "text": "Bir slaydın en uzun süresi. Uzun slaytlar bu değere, kısa slaytlar en kısa süreye yakın kalır."
+    },
+    "sleepOverlay.fadeInDurationMs": {
+      "name": "Slayt beliriş süresi",
+      "text": "Yeni bir slaydın belirmesi ne kadar sürer."
+    },
+    "sleepOverlay.fadeOutDurationMs": {
+      "name": "Slayt kayboluş süresi",
+      "text": "Önceki slaydın kaybolması ne kadar sürer."
+    },
+    "sleepOverlay.overlayFadeInMs": {
+      "name": "Katman beliriş süresi",
+      "text": "Yattığında tüm katmanın belirmesi ne kadar sürer."
+    },
+    "sleepOverlay.overlayFadeOutMs": {
+      "name": "Katman kayboluş süresi",
+      "text": "Kalktığında tüm katmanın kaybolması ne kadar sürer."
+    },
+    "sleepOverlay.overlayOpacity": {
+      "name": "Karartma yoğunluğu",
+      "text": "Katmanın arkasındaki dünyanın ne kadar karartılacağı."
+    },
+    "sleepOverlay.textOpacity": {
+      "name": "Metin saydamsızlığı",
+      "text": "Slayt metninin ne kadar belirgin göründüğü."
+    },
+    "sleepOverlay.imageOpacity": {
+      "name": "Görsel saydamsızlığı",
+      "text": "Metnin üstündeki ayın ya da kafatasının ne kadar belirgin göründüğü."
+    },
+    "sleepOverlay.specialSlideChance": {
+      "name": "Nadir slayt şansı",
+      "text": "Sıradan bir slayt yerine ne sıklıkla nadir bir slayt çıkar."
+    },
+    "sleepOverlay.enableStarDust": {
+      "name": "Yıldız tozu",
+      "text": "Metnin arkasında süzülen küçük ışık benekleri. Ay ve metinden uzak durur."
+    },
+    "sleepOverlay.enableNightmareGlow": {
+      "name": "Atan kâbus parıltısı",
+      "text": "Kâbus sırasında ekran kenarlarında atan kırmızı parıltı."
+    },
+    "sleepOverlay.enableSpaceObjects": {
+      "name": "Gök cisimleri",
+      "text": "Metnin arkasında uzak gezegenler ve yıldızlar. Büyük olanlar daha nadirdir ve daha yavaş söner."
+    },
+    "sleepOverlay.showSlideProgress": {
+      "name": "İlerleme çubuğu",
+      "text": "Metnin üstündeki ince çubuk, slaytın ne kadar kalacağını gösterir."
+    },
+    "sleepOverlay.enableImage": {
+      "name": "Görseli göster",
+      "text": "Metnin üstünde güncel ay evresini, kâbusta ise kafatasını gösterir."
+    },
+    "sleepOverlay.userContentReplaces": {
+      "name": "Özel slaytlar yerleşik olanların yerine geçer",
+      "text": "Açıkken yalnızca kendi slaytlarınız görünür. Kapalıyken yerleşik olanlarla karışır."
+    },
+    "sleepOverlay.hideChatWhenSleeping": {
+      "name": "Uyurken sohbeti gizle",
+      "text": "Katman görünürken sohbet penceresini gizler."
+    },
+    "sleepOverlay.hideHudMessagesWhenSleeping": {
+      "name": "Uyurken HUD mesajlarını gizle",
+      "text": "Slaydın üstünü kapatmasın diye başlıkları ve eylem çubuğunu gizler."
+    },
+    "sleepOverlay.textScale": {
+      "name": "Metin boyutu",
+      "text": "Slayt metnini ölçekler. Uzun metinler yine de sığacak şekilde küçültülür. Harfler keskin kalsın diye boyut adım adım değişir, bu yüzden yakın değerler aynı görünebilir."
+    },
+    "sleepOverlay.imageScale": {
+      "name": "Görsel boyutu",
+      "text": "Ayı ya da kafatasını ilerleme çubuğuyla birlikte ölçekler. Altındaki metin de birlikte kayar. Pikseller keskin kalsın diye boyut adım adım değişir, bu yüzden yakın değerler aynı görünebilir."
+    },
+    "wellRested.enabled": {
+      "name": "Dinlenmişlik açık",
+      "text": "Efektin tamamı. KAPALI olduğunda kimse almaz ve süren efektler biter."
+    },
+    "scoring.pointsPerDistance100": {
+      "name": "Yürünen her 100 blok için puan",
+      "text": "Kat edilen her 100 blok için kazanılan puan."
+    },
+    "scoring.pointsPerBlock": {
+      "name": "Kazılan blok başına puan",
+      "text": "Kazılan her blok için kazanılan puan."
+    },
+    "scoring.pointsPerMob": {
+      "name": "Öldürülen yaratık başına puan",
+      "text": "Yenilen her yaratık için kazanılan puan."
+    },
+    "scoring.pointsPerJump10": {
+      "name": "Her 10 zıplama için puan",
+      "text": "Her 10 zıplama için kazanılan puan."
+    },
+    "scoring.penaltyPerDeath": {
+      "name": "Ölüm başına ceza",
+      "text": "Gün içindeki her ölüm için kaybedilen puan."
+    },
+    "scoring.mvp.enabled": {
+      "name": "Gecenin MVP'si",
+      "text": "Her gece en yüksek puanlı oyuncuyu seçer ve ona daha uzun dinlenmişlik verir."
+    },
+    "scoring.mvp.minScoreRequired": {
+      "name": "MVP için gereken puan",
+      "text": "Bu puanın altında kimse MVP olmaz, yani sakin bir günün kazananı olmaz."
+    },
+    "scoring.mvp.wellRestedDurationMinutes": {
+      "name": "MVP için dinlenmişlik süresi",
+      "text": "MVP'nin dinlenmişlik etkisini ne kadar koruyacağı. Diğerleri kendi seviyesinin süresini kullanır."
+    },
+    "scoring.experience.enabled": {
+      "name": "Günün deneyimi",
+      "text": "Uykudan sonra her oyuncu, son uykusundan beri yaptıkları için deneyim kazanır. MVP ile aynı şekilde Puanlar bölümündeki puanları kullanır."
+    },
+    "scoring.experience.experiencePerPoint": {
+      "name": "Puan başına deneyim",
+      "text": "Bir puanın kaç deneyim ettiğini belirler. 0.03 iken 500 blok kazmak 45 deneyim verir."
+    },
+    "scoring.experience.maxExperiencePerSleep": {
+      "name": "Uyku başına deneyim sınırı",
+      "text": "Bir oyuncunun tek uykudan alabileceği en fazla deneyim. 0 sınır yok demektir."
+    },
+    "comfort.enabled": {
+      "name": "Konfor değerlendirmesi",
+      "text": "Yatağın çevresindeki odayı puanlar ve bunu dinlenmişlik, kâbuslar ve uyku engeli için kullanır."
+    },
+    "comfort.scanRadius": {
+      "name": "Konfor tarama yarıçapı",
+      "text": "Yatağın çevresinde blokların ne kadar uzağa kadar sayılacağı. Büyük değerler sunucuyu yorar."
+    },
+    "comfort.nightmareEnabled": {
+      "name": "Kâbuslar",
+      "text": "Rahatsız bir odanın katmanı sakin bir gece yerine kâbusa çevirmesine izin verir."
+    },
+    "comfort.nightmareThreshold": {
+      "name": "Bunun altındaki konfor kâbus getirir",
+      "text": "Bu değere eşit ya da altındaki konfor, sıradan gece yerine kâbus verir."
+    },
+    "comfort.sleepBlockEnabled": {
+      "name": "Korkunç yerlerde uykuyu engelle",
+      "text": "Oda yeterince kötü puan alırsa uykuyu tamamen reddeder."
+    },
+    "comfort.sleepBlockThreshold": {
+      "name": "Bunun altındaki konfor uykuyu engeller",
+      "text": "Bu değere eşit ya da altındaki konfor, yatağa girmeyi tamamen engeller."
+    },
+    "comfort.weights.lighting": {
+      "name": "Aydınlatma ağırlığı",
+      "text": "Fenerler, mumlar ve diğer ışık kaynakları yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.carpet": {
+      "name": "Halı ağırlığı",
+      "text": "Zemindeki halılar yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.furniture": {
+      "name": "Mobilya ağırlığı",
+      "text": "Sandalye, masa ve diğer mobilyalar yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.decoration": {
+      "name": "Dekorasyon ağırlığı",
+      "text": "Çiçekler, tablolar ve küçük süsler yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.structure": {
+      "name": "Yapı ağırlığı",
+      "text": "Duvarlar, zeminler ve düzgün bir çatı yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.macabre": {
+      "name": "Ürkütücü öğe ağırlığı",
+      "text": "Kafatasları, örümcek ağları ve diğer ürkütücü süsler yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.hostile": {
+      "name": "Düşman blok ağırlığı",
+      "text": "Canavar yaratıcıları ve Nether kayası, ruh kumu gibi Nether blokları yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "comfort.weights.dark": {
+      "name": "Karanlık ağırlığı",
+      "text": "Derin kayrak, obsidyen ve sculk gibi koyu taşlar yatak odasının konfor puanını ne kadar değiştirir."
+    },
+    "server.resetPhantomTimerForNonSleepers": {
+      "name": "Uyumayanlar için hayalet sayacını sıfırla",
+      "text": "Gece atlandığında, uyanık kalanlar da artık hayalet çekmez."
+    },
+    "server.suppressVanillaSleepMessages": {
+      "name": "Orijinal uyku mesajlarını gizle",
+      "text": "Uyuyanlar ve gecenin atlanması hakkındaki orijinal mesajları gizler, mod kendi mesajlarını gösterir."
+    },
+    "ui.theme": {
+      "name": "Tema",
+      "text": "Özetin ve uyuyan oyuncular HUD'unun görünümü. Sunucuda sunucunun teması kullanılır."
+    },
+    "ui.showSummary": {
+      "name": "Günlük özet ekranı",
+      "text": "Gece atlandıktan sonra istatistik ekranını açar. Kapalıyken rekorlar ve başarımlar da sayılmaz."
+    },
+    "ui.wellRestedHudPosition": {
+      "name": "Dinlenmişlik HUD konumu",
+      "text": "Dinlenmişlik göstergesinin ekranda nerede duracağı."
+    },
+    "ui.wellRestedHudStyle": {
+      "name": "Dinlenmişlik HUD stili",
+      "text": "Dinlenmişlik göstergesinin renkleri. Sunucuda sunucunun stili kullanılır."
+    },
+    "ui.hideWellRestedHud": {
+      "name": "Dinlenmişlik HUD'unu gizle",
+      "text": "Dinlenmişlik göstergesini tamamen kaldırır. Etki çalışmaya devam eder."
+    },
+    "ui.hideSleepingPlayersHud": {
+      "name": "Uyuyan oyuncular HUD'unu gizle",
+      "text": "Şu an yatakta olan oyuncuların sayacını kaldırır."
+    },
+    "ui.sleepingPlayersHudPosition": {
+      "name": "Uyuyan oyuncular HUD konumu",
+      "text": "Uyuyan oyuncu sayacının hangi üst köşede duracağı."
+    },
+    "personal.summaryScale": {
+      "name": "Özet boyutu",
+      "text": "Otomatik, özeti ekranın izin verdiği kadar büyük yapar. 1x, vanilla ekranlar gibi oyunun arayüz ölçeğini izler, daha yüksek değerler onu büyütür. Bu ayar kişiseldir ve asla sunucudan alınmaz."
+    },
+    "personal.showComfortTooltip": {
+      "name": "Yatak konforu ipucu",
+      "text": "Bir yatağa bakarken eğilerek konforunu ve onu neyin etkilediğini gör."
+    },
+    "integrations.sereneSeasons": {
+      "name": "Serene Seasons entegrasyonu",
+      "text": "Özetteki saatin üzerine gelince Serene Seasons takvimini gösterir."
+    },
+    "integrations.eclipticSeasons": {
+      "name": "Ecliptic Seasons entegrasyonu",
+      "text": "Özetteki saatin üzerine gelince Ecliptic Seasons güneş dönemini gösterir."
+    }
+  }
+}

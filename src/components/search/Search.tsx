@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { type FocusEvent, type KeyboardEvent, useRef, useState } from 'react';
+import { useTranslation } from '@/i18n/translation';
 import { SearchResults } from './SearchResults';
 import { useSearch } from './use-search';
 
@@ -11,6 +12,7 @@ interface SearchProps {
 }
 
 export function Search({ className, isCompact = false }: SearchProps) {
+  const text = useTranslation().locale.interface;
   const [query, setQuery] = useState('');
   const [isActive, setActive] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -53,10 +55,10 @@ export function Search({ className, isCompact = false }: SearchProps) {
     <search className={clsx('relative', className)} onBlur={closeOnLeave} onKeyDown={handleKey}>
       <input
         ref={input}
-        className="frame frame-field focus:frame-field-hover block w-full appearance-none px-4 text-white outline-none placeholder:text-soft"
+        className="frame frame-field block w-full appearance-none px-4 text-white outline-none placeholder:text-soft"
         type="search"
-        placeholder="Search"
-        aria-label="Search the wiki"
+        placeholder={text.search}
+        aria-label={text.searchLabel}
         autoComplete="off"
         spellCheck={false}
         value={query}
@@ -70,13 +72,13 @@ export function Search({ className, isCompact = false }: SearchProps) {
         <div
           ref={results}
           className={clsx(
-            'frame frame-window absolute inset-x-0 top-[calc(100%+var(--px)*4)] z-1 grid grid-cols-1 overflow-y-auto overscroll-contain text-soft max-desktop:in-[header]:inset-x-10',
+            'frame frame-card absolute inset-x-0 top-[calc(100%+var(--px)*4)] z-1 grid grid-cols-1 overflow-y-auto overscroll-contain text-soft max-desktop:in-[header]:inset-x-10',
             isCompact ? 'max-h-200 gap-1 p-1' : 'max-h-[calc(100dvh-var(--header)-var(--px)*16)] gap-3 p-3',
           )}
           role="status"
         >
           {search.status === 'found' && <SearchResults hits={search.hits} isCompact={isCompact} onSelect={clear} />}
-          {search.status === 'failed' && <p className="px-4">Search is not available</p>}
+          {search.status === 'failed' && <p className="px-4">{text.searchFailed}</p>}
         </div>
       )}
     </search>

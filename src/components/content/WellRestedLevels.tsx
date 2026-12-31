@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { Sprite } from '@/components/ui/Sprite';
 import config from '@/data/config-1.21.1.json';
+import { useTranslation } from '@/i18n/translation';
 import { Cell, HeaderCell, Paragraph, Row, Table } from './Prose';
 
 type Level = (typeof config.wellRested.levels)['level1'];
 
-const NUMERALS = ['first', 'second', 'third', 'fourth', 'fifth'];
-const LEVELS = Object.values(config.wellRested.levels);
+const LEVELS = Object.entries(config.wellRested.levels);
 
 function readPhases(level: Level, attribute: string): number[] {
   const found = level.attributes.find(({ id }) => id.endsWith(attribute));
@@ -21,20 +21,21 @@ function formatPercents(level: Level, attribute: string): string {
 }
 
 function LevelTable({ columns, readCells }: { columns: string[]; readCells: (level: Level) => ReactNode[] }) {
+  const { level: levelName } = useTranslation().locale.levels;
   return (
     <Table>
       <thead>
         <Row>
-          {['Level', ...columns].map((column) => (
+          {[levelName, ...columns].map((column) => (
             <HeaderCell key={column}>{column}</HeaderCell>
           ))}
         </Row>
       </thead>
       <tbody>
-        {LEVELS.map((level, index) => (
-          <Row key={NUMERALS[index]}>
+        {LEVELS.map(([id, level], index) => (
+          <Row key={id}>
             <Cell>
-              <Sprite name={`moonlight_wr_${NUMERALS[index]}_level`} scale={1.5} alt={`Level ${index + 1}`} />
+              <Sprite name={id} scale={1.5} alt={`${levelName} ${index + 1}`} />
             </Cell>
             {readCells(level).map((cell, column) => (
               <Cell key={columns[column]}>{cell}</Cell>
@@ -47,19 +48,20 @@ function LevelTable({ columns, readCells }: { columns: string[]; readCells: (lev
 }
 
 export function WellRestedLevels() {
+  const { levels: text, values } = useTranslation().locale;
   return (
     <>
       <LevelTable
-        columns={['Length', 'Health', 'Regeneration']}
+        columns={[text.length, text.health, text.regeneration]}
         readCells={(level) => [
-          `${level.durationMinutes} min`,
+          values.minutes.replace('{}', String(level.durationMinutes)),
           `+${readPhases(level, 'max_health')[0]}`,
           level.regenBonus,
         ]}
       />
-      <Paragraph>Two points of health are one heart. The values below are for phases 1, 2 and 3.</Paragraph>
+      <Paragraph>{text.hearts}</Paragraph>
       <LevelTable
-        columns={['Speed, %', 'Damage', 'Attack speed, %', 'Mining speed, %']}
+        columns={[text.speed, text.damage, text.attackSpeed, text.miningSpeed]}
         readCells={(level) => [
           formatPercents(level, 'movement_speed'),
           readPhases(level, 'attack_damage').join('/'),
@@ -67,7 +69,7 @@ export function WellRestedLevels() {
           formatPercents(level, 'block_break_speed'),
         ]}
       />
-      <Paragraph>The mining speed bonus does not exist on 1.20.1.</Paragraph>
+      <Paragraph>{text.noMiningSpeed}</Paragraph>
     </>
   );
 }

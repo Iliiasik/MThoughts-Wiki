@@ -1,17 +1,19 @@
 import { type CSSProperties, useEffect } from 'react';
-import { type Location, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { type Location, Outlet, ScrollRestoration, useLoaderData, useLocation } from 'react-router';
+import { type Translation, TranslationContext } from '@/i18n/translation';
 import { describePath } from '@/lib/head';
-import { useLeaveTime } from '@/lib/page-transition';
+import { usePageTransition } from '@/lib/page-transition';
 import { CONTENT_ID } from '@/site';
 import { AnchorScroll } from './AnchorScroll';
 import { NightSky } from './NightSky';
 
-function useHead(path: string): void {
+function useHead(path: string, { language, locale }: Translation): void {
   useEffect(() => {
-    const { title, description } = describePath(path);
+    const { title, description } = describePath(path, locale);
     document.title = title;
+    document.documentElement.lang = language.tag;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [path]);
+  }, [path, language, locale]);
 }
 
 function getScrollKey({ key, pathname, hash }: Location): string {
@@ -19,22 +21,27 @@ function getScrollKey({ key, pathname, hash }: Location): string {
 }
 
 export function RootLayout() {
-  const leaveTime = useLeaveTime();
-  useHead(useLocation().pathname);
+  const translation = useLoaderData<Translation>();
+  const { leaving, leaveTime, turn } = usePageTransition();
+  useHead(useLocation().pathname, translation);
   return (
-    <>
+    <TranslationContext value={translation}>
       <a
         className="fixed top-4 left-4 z-30 -translate-y-60 bg-white px-8 py-4 text-dim focus:translate-y-0"
         href={`#${CONTENT_ID}`}
       >
-        Skip to content
+        {translation.locale.interface.skip}
       </a>
       <NightSky />
-      <div data-leaving={leaveTime > 0 || undefined} style={{ '--leave-time': `${leaveTime}ms` } as CSSProperties}>
+      <div
+        data-leaving={leaving}
+        data-turn={turn || undefined}
+        style={{ '--leave-time': `${leaveTime}ms`, '--turn': turn } as CSSProperties}
+      >
         <Outlet />
       </div>
       <ScrollRestoration getKey={getScrollKey} />
       <AnchorScroll />
-    </>
+    </TranslationContext>
   );
 }

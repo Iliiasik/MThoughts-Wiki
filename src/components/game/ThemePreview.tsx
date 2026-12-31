@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from '@/i18n/translation';
 import { ComfortTooltip } from './ComfortTooltip';
 import { SleepingPlayersHud } from './SleepingPlayersHud';
 import { SummaryCard } from './SummaryCard';
@@ -14,14 +15,15 @@ function Part({ name, children }: { name: string; children: ReactNode }) {
 }
 
 export function ThemePreview({ theme }: { theme: Theme }) {
+  const { comfortTooltip, sleepingPlayersHud } = useTranslation().locale.game;
   return (
     <>
       <SummaryCard theme={theme} />
-      <div className="grid gap-x-12 gap-y-8 tablet:grid-cols-2">
-        <Part name="Comfort tooltip">
+      <div className="grid grid-cols-1 gap-8">
+        <Part name={comfortTooltip}>
           <ComfortTooltip theme={theme} found="lighting carpet furniture structure" />
         </Part>
-        <Part name="Sleeping players HUD">
+        <Part name={sleepingPlayersHud}>
           <SleepingPlayersHud theme={theme} />
         </Part>
       </div>

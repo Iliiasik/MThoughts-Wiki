@@ -55,7 +55,7 @@ export function Tabs({ sync, children }: TabsProps) {
             type="button"
             role="tab"
             id={`${id}-tab-${index}`}
-            className="frame frame-button hover:frame-button-hover aria-selected:frame-button-active cursor-pointer px-7 py-1 text-soft hover:text-white aria-selected:text-white"
+            className="frame frame-button aria-selected:frame-tab-selected cursor-pointer px-7 py-1 text-soft hover:text-white aria-selected:text-white"
             aria-selected={label === choice}
             aria-controls={`${id}-panel-${index}`}
             tabIndex={label === choice ? 0 : -1}

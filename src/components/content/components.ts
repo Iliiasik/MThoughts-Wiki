@@ -3,9 +3,11 @@ import { ComfortTooltip } from '@/components/game/ComfortTooltip';
 import { SleepingPlayersHud } from '@/components/game/SleepingPlayersHud';
 import { SummaryCard } from '@/components/game/SummaryCard';
 import { ThemePreview } from '@/components/game/ThemePreview';
+import { ThemeTextures } from '@/components/game/ThemeTextures';
 import { WellRestedHud } from '@/components/game/WellRestedHud';
 import { Blocks } from './Blocks';
 import { CodeBlock } from './CodeBlock';
+import { DownloadLinks } from './DownloadLinks';
 import { Note } from './Note';
 import { Options } from './Options';
 import { Panel } from './Panel';
@@ -42,6 +44,7 @@ export const components: MDXComponents = {
   ul: BulletList,
   Blocks,
   ComfortTooltip,
+  DownloadLinks,
   Note,
   Options,
   Panel,
@@ -53,6 +56,7 @@ export const components: MDXComponents = {
   Tab,
   Tabs,
   ThemePreview,
+  ThemeTextures,
   WellRestedHud,
   WellRestedLevels,
 };

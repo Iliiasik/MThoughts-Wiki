@@ -1,23 +1,8 @@
 import clsx from 'clsx';
 import { Fragment } from 'react';
-import { OPTIONS, type Option, readDefault, SWITCH } from '@/data/options';
+import { findOptions, type Option, readDefault, SWITCH } from '@/data/options';
+import { useTranslation } from '@/i18n/translation';
 import { InlineCode } from './Prose';
-
-interface OptionsProps {
-  section: string;
-  only?: string;
-}
-
-function findOptions({ section, only }: OptionsProps): Option[] {
-  const options = OPTIONS[section];
-  if (!options) throw new Error(`src/data/options.ts has no section "${section}"`);
-  if (!only) return options;
-  return only.split(' ').map((key) => {
-    const option = options.find((candidate) => candidate.key === key);
-    if (!option) throw new Error(`src/data/options.ts has no option ${section}.${key}`);
-    return option;
-  });
-}
 
 function OptionText({ text }: { text: string }) {
   return text.split('`').map((part, index) => (index % 2 ? <InlineCode key={part}>{part}</InlineCode> : part));
@@ -38,55 +23,58 @@ function OptionNames({ names }: { names: Record<string, string> }) {
   ));
 }
 
-function OptionValue({ value, isChosen = true }: { value: string; isChosen?: boolean }) {
+function SwitchSide({ label, isOn }: { label: string; isOn: boolean }) {
   return (
-    <span className={clsx('frame block text-center', isChosen ? 'frame-button text-white' : 'frame-field text-quiet')}>
-      {value}
+    <span className={clsx('frame text-center', isOn ? 'frame-choice text-white' : 'frame-field text-quiet')}>
+      {label}
     </span>
   );
 }
 
-function OptionRow({ section, option }: { section: string; option: Option }) {
-  const { key, menu, format, text } = option;
-  const value = readDefault(section, option);
+function OptionRow({ option }: { option: Option }) {
+  const { options, choices, values } = useTranslation().locale;
+  const { id, format } = option;
+  const { name, text } = options[id];
+  const { value, file } = readDefault(option);
+  const names: Record<string, string> | undefined = format.choices && choices[format.choices];
   return (
-    <li className="grid gap-5 border-line border-b-[length:var(--px)] py-7 tablet:grid-cols-[minmax(0,1fr)_calc(var(--px)*100)] tablet:gap-12">
+    <li className="grid gap-5 border-line border-b-[length:var(--px)] py-7 tablet:items-center tablet:grid-cols-[minmax(0,1fr)_calc(var(--px)*100)] tablet:gap-12">
       <div>
-        <p className="text-white">{menu}</p>
+        <p className="text-white">{name}</p>
         <p className="text-soft">
           <OptionText text={text} />
         </p>
-        {format.names && (
+        {names && (
           <p className="text-soft">
-            <OptionNames names={format.names} />
+            <OptionNames names={names} />
           </p>
         )}
         <p className="text-quiet wrap-anywhere">
-          {section}.{key}: {value.file}
+          {id}: {file}
         </p>
       </div>
       <div className="max-w-112 text-quiet tablet:text-center" data-pagefind-ignore>
         {format === SWITCH ? (
           <p className="grid grid-cols-2">
-            <OptionValue value="OFF" isChosen={value.menu === 'OFF'} />
-            <OptionValue value="ON" isChosen={value.menu === 'ON'} />
+            <SwitchSide label={values.off} isOn={!value} />
+            <SwitchSide label={values.on} isOn={Boolean(value)} />
           </p>
         ) : (
-          <p>
-            <OptionValue value={value.menu} />
+          <p className={clsx('frame text-center text-white', names ? 'frame-choice' : 'frame-value')}>
+            {names?.[String(value)] ?? format.show(value, values)}
           </p>
         )}
-        {format.range && <p>{format.range}</p>}
+        {format.range && <p>{format.range(values)}</p>}
       </div>
     </li>
   );
 }
 
-export function Options(props: OptionsProps) {
+export function Options({ section, only }: { section: string; only?: string }) {
   return (
     <ul className="mb-16">
-      {findOptions(props).map((option) => (
-        <OptionRow key={option.key} section={props.section} option={option} />
+      {findOptions(section, only).map((option) => (
+        <OptionRow key={option.id} option={option} />
       ))}
     </ul>
   );

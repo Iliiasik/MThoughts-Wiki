@@ -1,0 +1,100 @@
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/latin-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/latin-ext-400.woff2") format("woff2");
+  unicode-range: U+100-24F;
+}
+
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/latin-ext-700.woff2") format("woff2");
+  unicode-range: U+100-24F;
+}
+
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/cyrillic-400.woff2") format("woff2");
+  unicode-range: U+400-52F;
+}
+
+@font-face {
+  font-family: "LINE Seed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/cyrillic-700.woff2") format("woff2");
+  unicode-range: U+400-52F;
+}
+
+@font-face {
+  font-family: "LINE Seed Japanese";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/ja-400.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "LINE Seed Japanese";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/ja-700.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "LINE Seed Korean";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/ko-400.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "LINE Seed Korean";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/ko-700.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "Noto Sans Chinese";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/zh-cn-400.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "Noto Sans Chinese";
+  font-weight: 700;
+  font-display: swap;
+  src: url("@/assets/fonts/zh-cn-700.woff2") format("woff2");
+  unicode-range: U+2000-FFFF;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/fonts/code.woff2") format("woff2");
+}

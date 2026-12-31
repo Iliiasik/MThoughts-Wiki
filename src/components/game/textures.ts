@@ -2,6 +2,21 @@ import type { CSSProperties } from 'react';
 
 const textures = import.meta.glob<string>('../../assets/game/**/*.png', { eager: true, import: 'default' });
 
+interface TextureSize {
+  width: number;
+  height: number;
+}
+
+const sizes = import.meta.glob<TextureSize>('../../assets/game/{classic,tech,vanilla,magic}/*.png', {
+  eager: true,
+  import: 'default',
+  query: { as: 'metadata:width;height' },
+});
+
+export function measureTexture(name: string): TextureSize | undefined {
+  return sizes[`../../assets/game/${name}.png`];
+}
+
 export function findTexture(name: string): string {
   const src = textures[`../../assets/game/${name}.png`];
   if (!src) throw new Error(`There is no texture src/assets/game/${name}.png`);

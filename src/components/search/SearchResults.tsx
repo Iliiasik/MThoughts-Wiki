@@ -1,4 +1,5 @@
 import { PageLink } from '@/components/ui/PageLink';
+import { useTranslation } from '@/i18n/translation';
 import type { Hit } from '@/lib/pagefind';
 
 interface SearchHitProps {
@@ -9,11 +10,7 @@ interface SearchHitProps {
 
 function SearchHit({ hit: { page, section, path, excerpt }, isCompact, onSelect }: SearchHitProps) {
   return (
-    <PageLink
-      className="frame frame-button hover:frame-button-hover focus-visible:frame-button-hover block px-4 pt-1 pb-3 text-soft outline-none"
-      to={path}
-      onClick={onSelect}
-    >
+    <PageLink className="frame frame-button block px-4 pt-1 pb-3 text-soft outline-none" to={path} onClick={onSelect}>
       {isCompact ? (
         <>
           <span className="block text-white">{section ?? page}</span>
@@ -40,6 +37,7 @@ interface SearchResultsProps {
 }
 
 export function SearchResults({ hits, isCompact, onSelect }: SearchResultsProps) {
-  if (hits.length === 0) return <p className="px-4">Nothing found</p>;
+  const { nothingFound } = useTranslation().locale.interface;
+  if (hits.length === 0) return <p className="px-4">{nothingFound}</p>;
   return hits.map((hit) => <SearchHit key={hit.path} hit={hit} isCompact={isCompact} onSelect={onSelect} />);
 }

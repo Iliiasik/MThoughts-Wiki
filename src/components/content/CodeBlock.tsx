@@ -1,40 +1,33 @@
-import { type ComponentProps, useRef, useState } from 'react';
-
-const COPIED_MS = 1500;
+import { type ComponentProps, useRef } from 'react';
+import { useTranslation } from '@/i18n/translation';
 
 function Listing({ children, ...props }: ComponentProps<'pre'>) {
   return (
-    <pre {...props} className="code-block frame frame-panel mb-12 overflow-auto px-9 py-7">
+    <pre {...props} className="code-block frame frame-listing mb-12 overflow-auto px-9 py-7">
       {children}
     </pre>
   );
 }
 
 function CopyableCode({ children, ...props }: ComponentProps<'pre'>) {
+  const { copy } = useTranslation().locale.interface;
   const code = useRef<HTMLPreElement>(null);
-  const [isCopied, setCopied] = useState(false);
-
-  async function copy(): Promise<void> {
-    await navigator.clipboard.writeText(code.current?.textContent ?? '');
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_MS);
-  }
 
   return (
-    <div className="group relative mb-12">
+    <div className="group mb-12 grid max-h-320 overflow-auto border-[length:var(--px)] border-edge bg-dim">
       <pre
         {...props}
         ref={code}
-        className="code-block max-h-320 overflow-auto border-[length:var(--px)] border-edge bg-dim px-10 py-8"
+        className="code-block px-10 py-8 [grid-area:1/1] pointer-coarse:[grid-area:2/1] pointer-coarse:pt-4"
       >
         {children}
       </pre>
       <button
         type="button"
-        className="frame frame-button hover:frame-button-hover absolute top-4 right-10 cursor-pointer px-5 text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
-        onClick={copy}
+        className="frame frame-button active:frame-button-pressed sticky top-4 right-4 cursor-pointer self-start justify-self-end [grid-area:1/1] px-5 text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:mt-4 pointer-coarse:opacity-100"
+        onClick={() => navigator.clipboard.writeText(code.current?.textContent ?? '')}
       >
-        {isCopied ? 'Copied' : 'Copy'}
+        {copy}
       </button>
     </div>
   );

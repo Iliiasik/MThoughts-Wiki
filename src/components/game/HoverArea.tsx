@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { measureText, PixelLayer, PixelText } from './PixelText';
+import { fitText, measureText } from '@/lib/pixel-font';
+import { PixelLayer, PixelText } from './PixelText';
 import { placeAt, slice, texels } from './textures';
 import { hasShadow, INK, type Theme } from './themes';
 
@@ -8,9 +9,12 @@ const INFO_INSET = 20;
 const CURSOR_OFFSET = 4;
 const PADDING = 4;
 const LINE = 10;
+const LINE_WIDTH = 160;
 const DESCRIPTION_OPACITY = 0.8;
 
-function Tooltip({ theme, lines }: { theme: Theme; lines: string[] }) {
+function Tooltip({ theme, texts }: { theme: Theme; texts: string[] }) {
+  const [title, ...descriptions] = texts.map((text) => fitText(text, LINE_WIDTH, Number.POSITIVE_INFINITY));
+  const lines = [title, ...descriptions].flat();
   const edge = hasShadow(theme) ? 0 : 1;
   const width = Math.max(...lines.map(measureText)) - edge + PADDING * 2;
   const height = lines.length * LINE - 1 - edge + PADDING * 2;
@@ -24,7 +28,7 @@ function Tooltip({ theme, lines }: { theme: Theme; lines: string[] }) {
             text={line}
             x={PADDING}
             y={PADDING + index * LINE}
-            opacity={index ? DESCRIPTION_OPACITY : 1}
+            opacity={index < title.length ? 1 : DESCRIPTION_OPACITY}
             hasShadow={hasShadow(theme)}
           />
         ))}
@@ -35,7 +39,7 @@ function Tooltip({ theme, lines }: { theme: Theme; lines: string[] }) {
 
 interface HoverAreaProps {
   theme: Theme;
-  lines: string[];
+  texts: string[];
   left: number;
   top: number;
   width: number;
@@ -43,13 +47,13 @@ interface HoverAreaProps {
   children: ReactNode;
 }
 
-export function HoverArea({ theme, lines, left, top, width, height, children }: HoverAreaProps) {
+export function HoverArea({ theme, texts, left, top, width, height, children }: HoverAreaProps) {
   return (
     <button
       type="button"
       className="group absolute cursor-help hover:z-1 focus-visible:z-1"
       style={placeAt(left, top, width, height)}
-      aria-label={lines.join(' ')}
+      aria-label={texts.join('. ')}
     >
       {children}
       <span
@@ -57,7 +61,7 @@ export function HoverArea({ theme, lines, left, top, width, height, children }: 
         style={{ left: texels(-INFO_INSET - left) }}
       >
         <span style={{ flexBasis: texels(INFO_INSET + left + width / 2 + CURSOR_OFFSET) }} />
-        <Tooltip theme={theme} lines={lines} />
+        <Tooltip theme={theme} texts={texts} />
       </span>
     </button>
   );

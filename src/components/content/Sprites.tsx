@@ -7,7 +7,7 @@ export function Sprites({ children }: { children: ReactNode }) {
 
 export function Sprite({ name, label }: { name: string; label: string }) {
   return (
-    <li className="grid content-start justify-items-center gap-6 text-center text-soft">
+    <li className="grid content-start justify-items-center gap-6 text-center text-soft long-words">
       <Picture name={name} scale={2} />
       {label}
     </li>

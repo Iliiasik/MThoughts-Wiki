@@ -1,0 +1,465 @@
+{
+  "interface": {
+    "description": "Documentación de Midnight Thoughts, un mod de Minecraft sobre el sueño, la comodidad y los sueños.",
+    "skip": "Ir al contenido",
+    "menu": "Menú",
+    "links": "Enlaces",
+    "issues": "Errores",
+    "pages": "Páginas",
+    "language": "Idioma",
+    "search": "Buscar",
+    "searchLabel": "Buscar en la wiki",
+    "nothingFound": "No se encontró nada",
+    "searchFailed": "La búsqueda no está disponible",
+    "contents": "En esta página",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pager": "Página anterior y siguiente",
+    "copy": "Copiar",
+    "openImage": "abrir a tamaño completo",
+    "previousCard": "Tarjeta anterior",
+    "nextCard": "Tarjeta siguiente",
+    "note": "Nota",
+    "warning": "Atención",
+    "notFound": "Página no encontrada",
+    "notFoundDescription": "Esta página no existe.",
+    "backHome": "Volver al menú principal",
+    "license": "Licencia MIT",
+    "trademark": "{} es una marca de Mojang Synergies AB.",
+    "disclaimer": "Midnight Thoughts no es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft ni asociado con ellos.",
+    "themeCredits": "Los temas «Tecno» y «Mágico» se inspiran en Final Fantasy VII y Black Clover. El mod no está asociado con los titulares de sus derechos."
+  },
+  "game": {
+    "comfortTooltip": "Cuadro de comodidad",
+    "sleepingPlayersHud": "HUD de jugadores dormidos",
+    "newBlocks": "Solo en Minecraft 1.21 y posteriores:",
+    "summary": {
+      "ownHeadline": "Desde que dormiste",
+      "mvpHeadline": "{} es el MVP",
+      "day": "Día {}",
+      "statistics": {
+        "mined": "Minaste",
+        "walked": "Viajaste",
+        "killed": "Mataste",
+        "died": "Moriste",
+        "jumped": "Saltaste",
+        "dealt": "Causaste"
+      },
+      "moon": "Gibosa menguante",
+      "rewards": "Recompensas",
+      "experience": "+{} de experiencia",
+      "wellRested": "Descanso, nivel {}",
+      "mvpWellRested": "Descanso para el MVP",
+      "records": {
+        "distance": {
+          "name": "¡Récord de distancia!",
+          "text": "Rompe tu récord personal de distancia"
+        },
+        "mining": {
+          "name": "¡Récord de minería!",
+          "text": "Rompe tu récord personal de minería"
+        },
+        "kills": {
+          "name": "¡Récord de muertes!",
+          "text": "Rompe tu récord personal de muertes"
+        }
+      }
+    },
+    "comfort": {
+      "title": "Comodidad",
+      "categories": {
+        "lighting": "Iluminación",
+        "carpet": "Alfombras",
+        "furniture": "Muebles",
+        "decoration": "Decoración",
+        "structure": "Paredes y techo",
+        "macabre": "Decoración macabra",
+        "hostile": "Bloques hostiles",
+        "dark": "Piedra oscura"
+      },
+      "calm": "Sueño tranquilo",
+      "nightmare": "Aquí hay pesadillas",
+      "blocked": "Demasiado incómodo para dormir"
+    },
+    "sleeping": "Duermen",
+    "textures": {
+      "frame": "Marco de la tarjeta",
+      "info": "Interior de la tarjeta",
+      "stats_table": "Tabla de estadísticas",
+      "clock": "Reloj",
+      "days": "Placa del día",
+      "badge": "Placa del titular",
+      "achievement_badge": "Logro",
+      "button_left": "Tarjeta anterior",
+      "button_right": "Tarjeta siguiente",
+      "tooltip": "Cuadro de información",
+      "comfort_achieved": "Nivel de comodidad alcanzado",
+      "comfort_locked": "Nivel de comodidad que falta",
+      "sleeping_hud": "HUD de jugadores dormidos",
+      "underline": "Línea bajo el titular"
+    }
+  },
+  "levels": {
+    "level": "Nivel",
+    "length": "Duración",
+    "health": "Salud",
+    "regeneration": "Regeneración",
+    "hearts": "Dos puntos de salud son un corazón. Los valores de abajo son de las fases 1, 2 y 3.",
+    "speed": "Velocidad, %",
+    "damage": "Daño",
+    "attackSpeed": "Velocidad de ataque, %",
+    "miningSpeed": "Velocidad de minado, %",
+    "noMiningSpeed": "La bonificación de velocidad de minado no existe en la 1.20.1."
+  },
+  "sections": {
+    "gameplay": "Juego",
+    "customization": "Personalización",
+    "administration": "Administración",
+    "developers": "Desarrolladores"
+  },
+  "pages": {
+    "comfort-system": {
+      "title": "Comodidad",
+      "description": "Los bloques alrededor de la cama deciden el nivel de Descanso, traen pesadillas o impiden dormir."
+    },
+    "well-rested": {
+      "title": "Descanso",
+      "description": "Un efecto con cinco niveles y tres fases con el que el jugador se despierta tras una noche cómoda."
+    },
+    "sleep-overlay": {
+      "title": "Superposición de sueño",
+      "description": "La luna, las diapositivas y las pesadillas que el jugador ve mientras duerme."
+    },
+    "player-statistics": {
+      "title": "Estadísticas de los jugadores",
+      "label": "Estadísticas",
+      "description": "Lo que hizo cada jugador desde su último sueño, el MVP de la noche y la experiencia del día."
+    },
+    "summary-screen": {
+      "title": "Pantalla de resumen",
+      "label": "Resumen",
+      "description": "La tarjeta de la mañana con las estadísticas del día, sus recompensas y sus logros."
+    },
+    "themes": {
+      "title": "Temas",
+      "description": "Cuatro aspectos para la pantalla de resumen, el cuadro de comodidad y el HUD de jugadores dormidos."
+    },
+    "custom-facts": {
+      "title": "Diapositivas propias",
+      "description": "Diapositivas para cualquier idioma y categoría, escritas en el menú de configuración o en archivos JSON."
+    },
+    "custom-achievements": {
+      "title": "Logros propios",
+      "description": "Logros con condiciones sobre las estadísticas del día, que aparecen en la tarjeta del resumen."
+    },
+    "languages": {
+      "title": "Idiomas",
+      "description": "Los 13 idiomas de la interfaz y las diapositivas, y cómo se elige el idioma de cada jugador."
+    },
+    "config": {
+      "title": "Configuración",
+      "description": "El menú de configuración, el archivo con todas las opciones y las reglas para leerlo."
+    },
+    "commands": {
+      "title": "Comandos",
+      "description": "Recargar archivos, crear de nuevo la configuración, comprobar la comodidad y controlar el Descanso."
+    },
+    "for-servers": {
+      "title": "Para servidores",
+      "label": "Servidores",
+      "description": "Instalación, ajustes para todos los jugadores, fantasmas, mensajes vanilla y el HUD de jugadores dormidos."
+    },
+    "compatibility": {
+      "title": "Compatibilidad",
+      "description": "Cargadores, mods de sueño, dimensiones e integraciones compatibles."
+    },
+    "kubejs": {
+      "title": "KubeJS",
+      "description": "Funciones y eventos para scripts de KubeJS."
+    },
+    "java-api": {
+      "title": "Java API",
+      "description": "Eventos para otros mods en Forge, NeoForge y Fabric."
+    },
+    "creating-a-theme": {
+      "title": "Crear un tema",
+      "description": "Las texturas y el código que necesita un tema nuevo."
+    }
+  },
+  "values": {
+    "on": "SÍ",
+    "off": "NO",
+    "range": "{min} a {max}",
+    "percent": "{}%",
+    "seconds": "{} s",
+    "milliseconds": "{} ms",
+    "minutes": "{} min",
+    "blocks": "{} bloques",
+    "scale": "{}x",
+    "auto": "Automático",
+    "noLimit": "Sin límite"
+  },
+  "choices": {
+    "ui.theme": {
+      "classic": "Clásico",
+      "vanilla": "Vanilla",
+      "tech": "Tecno",
+      "magic": "Mágico"
+    },
+    "ui.wellRestedHudPosition": {
+      "left": "Izquierda",
+      "bar": "Sobre la barra",
+      "right": "Derecha"
+    },
+    "ui.wellRestedHudStyle": {
+      "moonlight": "Luz de luna",
+      "amber": "Ámbar"
+    },
+    "ui.sleepingPlayersHudPosition": {
+      "left": "Izquierda",
+      "right": "Derecha"
+    }
+  },
+  "options": {
+    "sleepOverlay.enabled": {
+      "name": "Superposición",
+      "text": "Desactiva toda la superposición de sueño y deja la pantalla original."
+    },
+    "sleepOverlay.minSlideDisplayTimeMs": {
+      "name": "Duración mínima",
+      "text": "El tiempo mínimo que permanece una diapositiva."
+    },
+    "sleepOverlay.maxSlideDisplayTimeMs": {
+      "name": "Duración máxima",
+      "text": "El tiempo máximo de una diapositiva. Las largas se acercan a este valor y las cortas al mínimo."
+    },
+    "sleepOverlay.fadeInDurationMs": {
+      "name": "Entrada de diapositiva",
+      "text": "Cuánto tarda en aparecer una diapositiva nueva."
+    },
+    "sleepOverlay.fadeOutDurationMs": {
+      "name": "Salida de diapositiva",
+      "text": "Cuánto tarda en desaparecer la diapositiva anterior."
+    },
+    "sleepOverlay.overlayFadeInMs": {
+      "name": "Entrada del overlay",
+      "text": "Cuánto tarda todo el overlay en aparecer al acostarte."
+    },
+    "sleepOverlay.overlayFadeOutMs": {
+      "name": "Salida del overlay",
+      "text": "Cuánto tarda todo el overlay en desaparecer al levantarte."
+    },
+    "sleepOverlay.overlayOpacity": {
+      "name": "Oscurecimiento",
+      "text": "Cuánto se oscurece el mundo detrás de la superposición."
+    },
+    "sleepOverlay.textOpacity": {
+      "name": "Opacidad del texto",
+      "text": "Cuán sólido se ve el texto de la diapositiva."
+    },
+    "sleepOverlay.imageOpacity": {
+      "name": "Opacidad de la imagen",
+      "text": "Cuán sólida se ve la luna o la calavera sobre el texto."
+    },
+    "sleepOverlay.specialSlideChance": {
+      "name": "Probabilidad de diapositiva rara",
+      "text": "Con qué frecuencia sale una diapositiva rara en vez de una normal."
+    },
+    "sleepOverlay.enableStarDust": {
+      "name": "Polvo estelar",
+      "text": "Pequeñas motas de luz a la deriva tras el texto. Evitan la luna y el texto."
+    },
+    "sleepOverlay.enableNightmareGlow": {
+      "name": "Brillo pulsante de pesadilla",
+      "text": "El brillo rojo pulsante en los bordes de la pantalla durante una pesadilla."
+    },
+    "sleepOverlay.enableSpaceObjects": {
+      "name": "Cuerpos celestes",
+      "text": "Planetas y estrellas lejanos tras el texto. Los grandes son más raros y se desvanecen más despacio."
+    },
+    "sleepOverlay.showSlideProgress": {
+      "name": "Barra de progreso",
+      "text": "Una barra fina sobre el texto indica cuánto dura la diapositiva actual."
+    },
+    "sleepOverlay.enableImage": {
+      "name": "Mostrar imagen",
+      "text": "Muestra la fase lunar actual sobre el texto, o la calavera en una pesadilla."
+    },
+    "sleepOverlay.userContentReplaces": {
+      "name": "Las diapositivas propias sustituyen a las incluidas",
+      "text": "Activado, solo se muestran tus diapositivas. Desactivado, se mezclan con las incluidas."
+    },
+    "sleepOverlay.hideChatWhenSleeping": {
+      "name": "Ocultar el chat al dormir",
+      "text": "Oculta la ventana de chat mientras se muestra la superposición."
+    },
+    "sleepOverlay.hideHudMessagesWhenSleeping": {
+      "name": "Ocultar los mensajes del HUD al dormir",
+      "text": "Oculta los títulos y el texto de la barra de acción para no tapar la diapositiva."
+    },
+    "sleepOverlay.textScale": {
+      "name": "Tamaño del texto",
+      "text": "Escala el texto de la diapositiva. Los textos largos se reducen igualmente. El tamaño cambia por pasos para que las letras se vean nítidas, así que valores cercanos pueden verse iguales."
+    },
+    "sleepOverlay.imageScale": {
+      "name": "Tamaño de la imagen",
+      "text": "Escala la luna o la calavera junto con la barra de progreso. El texto de abajo se mueve con ellas. El tamaño cambia por pasos para que los píxeles se vean nítidos, así que valores cercanos pueden verse iguales."
+    },
+    "wellRested.enabled": {
+      "name": "Descanso activado",
+      "text": "Todo el efecto. En NO, nadie lo recibe y los efectos en curso terminan."
+    },
+    "scoring.pointsPerDistance100": {
+      "name": "Puntos por cada 100 bloques recorridos",
+      "text": "Puntos por cada 100 bloques recorridos."
+    },
+    "scoring.pointsPerBlock": {
+      "name": "Puntos por bloque minado",
+      "text": "Puntos por cada bloque minado."
+    },
+    "scoring.pointsPerMob": {
+      "name": "Puntos por criatura derrotada",
+      "text": "Puntos por cada criatura derrotada."
+    },
+    "scoring.pointsPerJump10": {
+      "name": "Puntos por cada 10 saltos",
+      "text": "Puntos por cada 10 saltos."
+    },
+    "scoring.penaltyPerDeath": {
+      "name": "Penalización por muerte",
+      "text": "Puntos perdidos por cada muerte durante el día."
+    },
+    "scoring.mvp.enabled": {
+      "name": "MVP de la noche",
+      "text": "Elige cada noche al jugador con más puntos y le da un descanso más largo."
+    },
+    "scoring.mvp.minScoreRequired": {
+      "name": "Puntos necesarios para MVP",
+      "text": "Por debajo de esta puntuación nadie es MVP, así que un día tranquilo no tiene ganador."
+    },
+    "scoring.mvp.wellRestedDurationMinutes": {
+      "name": "Duración del descanso para el MVP",
+      "text": "Cuánto conserva el MVP el efecto de descanso. Los demás usan la duración de su nivel."
+    },
+    "scoring.experience.enabled": {
+      "name": "Experiencia por el día",
+      "text": "Después de dormir, cada jugador recibe experiencia por lo que hizo desde la última vez que durmió. Usa los puntos de la sección Puntos, los mismos que el MVP."
+    },
+    "scoring.experience.experiencePerPoint": {
+      "name": "Experiencia por punto",
+      "text": "Cuánta experiencia vale un punto. Con 0.03, minar 500 bloques da 45 de experiencia."
+    },
+    "scoring.experience.maxExperiencePerSleep": {
+      "name": "Límite de experiencia por sueño",
+      "text": "La experiencia máxima que un jugador puede recibir por dormir una vez. 0 significa sin límite."
+    },
+    "comfort.enabled": {
+      "name": "Evaluación de comodidad",
+      "text": "Evalúa la habitación alrededor de la cama y la usa para el descanso, las pesadillas y el bloqueo del sueño."
+    },
+    "comfort.scanRadius": {
+      "name": "Radio de análisis de comodidad",
+      "text": "Hasta dónde se cuentan los bloques alrededor de la cama. Valores altos cargan más el servidor."
+    },
+    "comfort.nightmareEnabled": {
+      "name": "Pesadillas",
+      "text": "Permite que una habitación incómoda convierta la superposición en una pesadilla."
+    },
+    "comfort.nightmareThreshold": {
+      "name": "Comodidad por debajo de esto provoca pesadillas",
+      "text": "Una comodidad igual o inferior a este valor produce una pesadilla."
+    },
+    "comfort.sleepBlockEnabled": {
+      "name": "Impedir dormir en lugares horribles",
+      "text": "Impide dormir del todo cuando la habitación puntúa lo bastante mal."
+    },
+    "comfort.sleepBlockThreshold": {
+      "name": "Comodidad por debajo de esto impide dormir",
+      "text": "Una comodidad igual o inferior a este valor impide meterse en la cama."
+    },
+    "comfort.weights.lighting": {
+      "name": "Peso de la iluminación",
+      "text": "Cuánto cambian las linternas, velas y otras fuentes de luz la comodidad del dormitorio."
+    },
+    "comfort.weights.carpet": {
+      "name": "Peso de las alfombras",
+      "text": "Cuánto cambian las alfombras del suelo la comodidad del dormitorio."
+    },
+    "comfort.weights.furniture": {
+      "name": "Peso de los muebles",
+      "text": "Cuánto cambian las sillas, mesas y otros muebles la comodidad del dormitorio."
+    },
+    "comfort.weights.decoration": {
+      "name": "Peso de la decoración",
+      "text": "Cuánto cambian las flores, cuadros y adornos pequeños la comodidad del dormitorio."
+    },
+    "comfort.weights.structure": {
+      "name": "Peso de la estructura",
+      "text": "Cuánto cambian las paredes, suelos y un techo en condiciones la comodidad del dormitorio."
+    },
+    "comfort.weights.macabre": {
+      "name": "Peso de lo macabro",
+      "text": "Cuánto cambian las calaveras, telarañas y otros adornos lúgubres la comodidad del dormitorio."
+    },
+    "comfort.weights.hostile": {
+      "name": "Peso de los bloques hostiles",
+      "text": "Cuánto cambian los generadores y los bloques del Nether como la netherrack y la arena de almas la comodidad del dormitorio."
+    },
+    "comfort.weights.dark": {
+      "name": "Peso de la oscuridad",
+      "text": "Cuánto cambia la piedra oscura como la pizarra profunda, la obsidiana y el sculk la comodidad del dormitorio."
+    },
+    "server.resetPhantomTimerForNonSleepers": {
+      "name": "Reiniciar el temporizador de fantasmas a quien no durmió",
+      "text": "Al pasar la noche, quienes no durmieron también dejan de atraer fantasmas."
+    },
+    "server.suppressVanillaSleepMessages": {
+      "name": "Ocultar los mensajes de sueño originales",
+      "text": "Oculta los mensajes originales de jugadores durmiendo y de pasar la noche; el mod muestra los suyos."
+    },
+    "ui.theme": {
+      "name": "Tema",
+      "text": "El aspecto del resumen y del HUD de jugadores dormidos. En un servidor se usa el tema del servidor."
+    },
+    "ui.showSummary": {
+      "name": "Pantalla de resumen",
+      "text": "Abre la pantalla de estadísticas al pasar la noche. Si está desactivada, tampoco se cuentan récords ni logros."
+    },
+    "ui.wellRestedHudPosition": {
+      "name": "Posición del HUD de descanso",
+      "text": "Dónde se sitúa el indicador de descanso en la pantalla."
+    },
+    "ui.wellRestedHudStyle": {
+      "name": "Estilo del HUD de descanso",
+      "text": "Los colores del indicador de descanso. En un servidor se usa el estilo del servidor."
+    },
+    "ui.hideWellRestedHud": {
+      "name": "Ocultar el HUD de descanso",
+      "text": "Quita por completo el indicador de descanso. El efecto sigue funcionando."
+    },
+    "ui.hideSleepingPlayersHud": {
+      "name": "Ocultar el HUD de jugadores dormidos",
+      "text": "Quita el contador de jugadores que están en la cama."
+    },
+    "ui.sleepingPlayersHudPosition": {
+      "name": "Posición del HUD de jugadores dormidos",
+      "text": "En qué esquina superior se muestra el contador de jugadores dormidos."
+    },
+    "personal.summaryScale": {
+      "name": "Tamaño del resumen",
+      "text": "Automático hace el resumen tan grande como permita la pantalla. 1x sigue la escala de interfaz del juego como las pantallas vanilla, los valores mayores lo agrandan. Este ajuste es personal y nunca se toma del servidor."
+    },
+    "personal.showComfortTooltip": {
+      "name": "Comodidad de la cama",
+      "text": "Agáchate mirando una cama para ver su comodidad y qué le afecta."
+    },
+    "integrations.sereneSeasons": {
+      "name": "Integración con Serene Seasons",
+      "text": "Muestra el calendario de Serene Seasons al pasar el ratón por el reloj en el resumen."
+    },
+    "integrations.eclipticSeasons": {
+      "name": "Integración con Ecliptic Seasons",
+      "text": "Muestra el término solar de Ecliptic Seasons al pasar el ratón por el reloj en el resumen."
+    }
+  }
+}

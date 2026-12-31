@@ -15,20 +15,22 @@ export function DocumentPage({ page }: { page: Page }) {
 
   return (
     <>
-      <main
-        id={CONTENT_ID}
-        className="mx-auto flex max-w-420 flex-col py-(--gutter) [grid-area:main] desktop:mx-0"
-        data-clear-sky
-      >
-        <div className="mb-36" data-pagefind-body>
-          <PageTitle page={page} />
-          <ContentsMenu headings={headings} current={current} />
-          <article>
-            <Content components={components} />
-          </article>
-        </div>
-        <Pager page={page} />
-      </main>
+      <div className="overflow-x-clip border-line max-desktop:-mx-10 max-desktop:px-10 desktop:grid desktop:grid-cols-subgrid desktop:border-x-[length:var(--px)] desktop:[grid-area:1/left-start/auto/right-end]">
+        <main
+          id={CONTENT_ID}
+          className="turn-page mx-auto flex w-full max-w-420 flex-col py-(--gutter) desktop:col-[main]"
+          data-clear-sky
+        >
+          <div className="mb-36" data-pagefind-body>
+            <PageTitle page={page} />
+            <ContentsMenu headings={headings} current={current} />
+            <article>
+              <Content components={components} />
+            </article>
+          </div>
+          <Pager page={page} />
+        </main>
+      </div>
       <ContentsColumn headings={headings} current={current} />
     </>
   );

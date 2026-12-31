@@ -3,6 +3,8 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { readLanguage } from '@/i18n/languages';
+import { removeBase } from '@/lib/page-transition';
 import { routes } from './routes';
 
 type Router = ReturnType<typeof createBrowserRouter>;
@@ -27,5 +29,6 @@ const app = (
 );
 
 await waitForFirstPage(router);
-if (container.firstElementChild) hydrateRoot(container, app);
+const { tag } = readLanguage(removeBase(location.pathname));
+if (container.firstElementChild && document.documentElement.lang === tag) hydrateRoot(container, app);
 else createRoot(container).render(app);

@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentType } from 'react';
+import type { Language } from '@/i18n/languages';
 
 export interface Heading {
   id: string;
@@ -12,10 +13,12 @@ export interface Document {
   headings: Heading[];
 }
 
-const documents = import.meta.glob<Document>('../content/docs/*.md');
+export const HOME = 'home';
 
-export function loadDocument(slug: string): Promise<Document> {
-  const load = documents[`../content/docs/${slug}.md`];
-  if (!load) throw new Error(`src/navigation.ts lists "${slug}", but src/content/docs/${slug}.md does not exist`);
+const documents = import.meta.glob<Document>('../content/*/*.md');
+
+export function loadDocument({ code }: Language, slug: string): Promise<Document> {
+  const load = documents[`../content/${code}/${slug}.md`];
+  if (!load) throw new Error(`There is no page src/content/${code}/${slug}.md`);
   return load();
 }

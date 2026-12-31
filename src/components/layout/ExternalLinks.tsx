@@ -1,32 +1,17 @@
 import clsx from 'clsx';
-import { Sprite } from '@/components/ui/Sprite';
-
-const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/Iliiasik/MThoughts' },
-  { label: 'Issues', href: 'https://github.com/Iliiasik/MThoughts/issues' },
-  { label: 'CurseForge', icon: 'curseforge', href: 'https://www.curseforge.com/minecraft/mc-mods/midnight-thoughts' },
-  { label: 'Modrinth', icon: 'modrinth', href: 'https://modrinth.com/mod/midnight-thoughts' },
-];
+import { useTranslation } from '@/i18n/translation';
+import { REPOSITORY } from '@/site';
 
 export function ExternalLinks({ className }: { className?: string }) {
+  const { links, issues } = useTranslation().locale.interface;
   return (
-    <nav className={clsx('flex items-center gap-6', className)} aria-label="Links">
-      {LINKS.map(({ label, icon, href }) =>
-        icon ? (
-          <a
-            key={label}
-            className="flex-none opacity-75 transition hover:-translate-y-1 hover:opacity-100 focus-visible:-translate-y-1 focus-visible:opacity-100"
-            href={href}
-            title={label}
-          >
-            <Sprite name={icon} alt={label} />
-          </a>
-        ) : (
-          <a key={label} className="text-soft hover:text-white" href={href}>
-            {label}
-          </a>
-        ),
-      )}
+    <nav className={clsx('flex items-center gap-6 whitespace-nowrap', className)} aria-label={links}>
+      <a className="text-soft hover:text-white" href={REPOSITORY}>
+        GitHub
+      </a>
+      <a className="text-soft hover:text-white" href={`${REPOSITORY}/issues`}>
+        {issues}
+      </a>
     </nav>
   );
 }

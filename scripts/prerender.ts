@@ -1,5 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { RenderedPage } from '@/app/entry-server';
 
@@ -20,24 +20,28 @@ export async function prerender(directory: string, serverEntry: string): Promise
   return Promise.all(
     paths.map(async (path) => {
       const html = fillTemplate(template, await render(path));
-      await writeFile(join(directory, path === '/' ? 'index.html' : `${path}.html`), html);
+      const file = join(directory, path.endsWith('/') ? `${path}index.html` : `${path}.html`);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, html);
       return { address: `${base}${path}`, html };
     }),
   );
 }
 
-function fillTemplate(template: string, { html, head, url }: RenderedPage): string {
+function fillTemplate(template: string, { html, head, tag, url, alternates }: RenderedPage): string {
   const title = escapeHtml(head.title);
   const description = escapeHtml(head.description);
   const tags = [
     `<meta name="description" content="${description}" />`,
     `<link rel="canonical" href="${url}" />`,
+    ...alternates.map((other) => `<link rel="alternate" hreflang="${other.tag}" href="${other.url}" />`),
     '<meta property="og:type" content="website" />',
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${url}" />`,
   ];
   return template
+    .replace('<html lang="en">', `<html lang="${tag}">`)
     .replace(/<title>.*<\/title>/, () => `<title>${title}</title>`)
     .replace('<!--head-->', () => tags.join('\n    '))
     .replace('<!--app-->', () => html);

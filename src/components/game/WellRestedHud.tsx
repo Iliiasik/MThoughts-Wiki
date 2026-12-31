@@ -1,6 +1,6 @@
+import { useTranslation } from '@/i18n/translation';
 import { Texture } from './Texture';
 
-const STYLES = { moonlight: 'Moonlight', amber: 'Amber' };
 const TIME_LEFT = 0.7;
 
 function Hud({ style, isMvp = false }: { style: string; isMvp?: boolean }) {
@@ -22,15 +22,16 @@ function Hud({ style, isMvp = false }: { style: string; isMvp?: boolean }) {
 }
 
 export function WellRestedHud() {
+  const { choices, levels } = useTranslation().locale;
   return (
     <div className="mb-16 grid gap-x-24 gap-y-12 tablet:grid-cols-2" data-pagefind-ignore>
-      {Object.entries(STYLES).map(([style, name]) => (
+      {Object.entries(choices['ui.wellRestedHudStyle']).map(([style, name]) => (
         <figure key={style} className="grid content-start gap-8">
           <figcaption className="text-soft">{name}</figcaption>
           <div
             className="grid gap-8 [--spacing:calc(var(--texel)*2)]"
             role="img"
-            aria-label={`${name}: level 3 and the MVP`}
+            aria-label={`${name}: ${levels.level} 3, MVP`}
           >
             <Hud style={style} />
             <Hud style={style} isMvp />

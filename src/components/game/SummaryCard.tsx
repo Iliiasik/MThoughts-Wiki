@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { useState } from 'react';
+import { useTranslation } from '@/i18n/translation';
 import { CardText } from './CardText';
-import { CARDS, type Card, MOON } from './cards';
+import { CARDS, type CardDescription, describeCard } from './cards';
 import { HoverArea } from './HoverArea';
 import { Texture } from './Texture';
 import { INK, isBook, type Theme } from './themes';
@@ -9,7 +10,7 @@ import { INK, isBook, type Theme } from './themes';
 const ACHIEVEMENT = 24;
 const ACHIEVEMENT_STEP = 34;
 
-function CardFace({ theme, card }: { theme: Theme; card: Card }) {
+function CardFace({ theme, card }: { theme: Theme; card: CardDescription }) {
   const book = isBook(theme);
   return (
     <div className={clsx('absolute top-20 left-20 h-160 w-220', INK[theme])}>
@@ -17,12 +18,12 @@ function CardFace({ theme, card }: { theme: Theme; card: Card }) {
       {!book && <Texture name={`${theme}/days`} className="absolute top-94 left-6 h-14 w-64" />}
       {!book && <Texture name={`${theme}/stats_table`} className="absolute top-26 left-76 h-98 w-138" />}
       <CardText theme={theme} card={card} />
-      <HoverArea theme={theme} lines={card.rewards} left={book ? 21 : 6} top={book ? 9 : 26} width={64} height={64}>
+      <HoverArea theme={theme} texts={card.rewards} left={book ? 21 : 6} top={book ? 9 : 26} width={64} height={64}>
         <Texture name={card.head} className="size-64" />
       </HoverArea>
       <HoverArea
         theme={theme}
-        lines={[MOON]}
+        texts={[card.moon]}
         left={book ? 32 : 6}
         top={book ? 80 : 112}
         width={book ? 42 : 64}
@@ -30,11 +31,11 @@ function CardFace({ theme, card }: { theme: Theme; card: Card }) {
       >
         <Texture name={`${theme}/clock`} className={clsx('h-42', book ? 'w-42' : 'w-64')} />
       </HoverArea>
-      {card.achievements.map((lines, index) => (
+      {card.achievements.map((texts, index) => (
         <HoverArea
-          key={lines[0]}
+          key={texts[0]}
           theme={theme}
-          lines={lines}
+          texts={texts}
           left={(book ? 7 : 99) + index * ACHIEVEMENT_STEP}
           top={130}
           width={ACHIEVEMENT}
@@ -54,11 +55,17 @@ interface ArrowProps {
 }
 
 function Arrow({ theme, side, onClick }: ArrowProps) {
+  const { previousCard, nextCard } = useTranslation().locale.interface;
   return (
     <button
       type="button"
-      className="size-16 cursor-pointer brightness-85 hover:brightness-125"
-      aria-label={side === 'left' ? 'Previous card' : 'Next card'}
+      className={clsx(
+        'relative size-16 cursor-pointer brightness-85 hover:brightness-125 pointer-coarse:before:absolute pointer-coarse:before:-top-4 pointer-coarse:before:-bottom-12',
+        side === 'left'
+          ? 'pointer-coarse:before:-left-20 pointer-coarse:before:-right-1'
+          : 'pointer-coarse:before:-left-1 pointer-coarse:before:-right-20',
+      )}
+      aria-label={side === 'left' ? previousCard : nextCard}
       onClick={onClick}
     >
       <Texture name={`${theme}/button_${side}`} className="size-16" />
@@ -67,6 +74,7 @@ function Arrow({ theme, side, onClick }: ArrowProps) {
 }
 
 export function SummaryCard({ theme = 'classic' }: { theme?: Theme }) {
+  const { summary } = useTranslation().locale.game;
   const [page, setPage] = useState(0);
   const turn = (step: number) => setPage(Math.min(Math.max(page + step, 0), CARDS.length - 1));
 
@@ -74,7 +82,7 @@ export function SummaryCard({ theme = 'classic' }: { theme?: Theme }) {
     <figure className="@container -mx-10 my-16 tablet:mx-0" data-pagefind-ignore>
       <div className="summary-scale relative mx-auto h-218 w-260">
         <Texture name={`${theme}/frame`} className="absolute h-200 w-260" />
-        <CardFace theme={theme} card={CARDS[page]} />
+        <CardFace theme={theme} card={describeCard(CARDS[page], summary)} />
         <div className="absolute top-202 left-113 flex gap-2">
           <Arrow theme={theme} side="left" onClick={() => turn(-1)} />
           <Arrow theme={theme} side="right" onClick={() => turn(1)} />

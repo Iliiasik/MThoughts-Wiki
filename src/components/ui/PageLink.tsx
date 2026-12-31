@@ -1,10 +1,12 @@
 import { Link, type LinkProps } from 'react-router';
+import { addLanguage, type Language } from '@/i18n/languages';
+import { useTranslation } from '@/i18n/translation';
 import { loadDocument } from '@/lib/documents';
-import { PAGES } from '@/navigation';
+import { findPage } from '@/navigation';
 
-function preload(path: string): void {
-  const slug = path.split('#')[0].slice(1);
-  if (PAGES.some((page) => page.slug === slug)) void loadDocument(slug);
+function preload(path: string, language: Language): void {
+  const page = findPage(path.split('#')[0]);
+  if (page) void loadDocument(language, page.slug);
 }
 
 interface PageLinkProps extends LinkProps {
@@ -12,5 +14,6 @@ interface PageLinkProps extends LinkProps {
 }
 
 export function PageLink({ to, ...props }: PageLinkProps) {
-  return <Link to={to} onPointerEnter={() => preload(to)} {...props} />;
+  const { language } = useTranslation();
+  return <Link to={addLanguage(to, language)} onPointerEnter={() => preload(to, language)} {...props} />;
 }
