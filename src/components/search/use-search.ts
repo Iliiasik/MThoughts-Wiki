@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { findHits, type Hit } from '@/lib/pagefind';
 
-type SearchState = { status: 'idle' } | { status: 'failed' } | { status: 'found'; hits: Hit[] };
+type SearchState = { status: 'idle' | 'loading' | 'failed' } | { status: 'found'; hits: Hit[] };
 
 const IDLE: SearchState = { status: 'idle' };
+const LOADING: SearchState = { status: 'loading' };
 
 export function useSearch(query: string): SearchState {
-  const [state, setState] = useState<SearchState>(IDLE);
+  const [state, setState] = useState<SearchState>(LOADING);
 
   useEffect(() => {
-    if (!query) return;
+    if (!query) {
+      setState(LOADING);
+      return;
+    }
     let isCurrent = true;
     const show = (next: SearchState): void => {
       if (isCurrent) setState(next);

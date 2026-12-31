@@ -79,7 +79,6 @@ export function HomePage() {
           <nav
             className="grid gap-x-24 gap-y-16 pt-16 tablet:grid-cols-2 tablet:gap-y-20 tablet:pt-20"
             aria-label={pages}
-            data-clear-sky
           >
             {SECTIONS.map((section, index) => (
               <MenuSection key={section.id} section={section} index={index} />
@@ -88,7 +87,7 @@ export function HomePage() {
         </div>
       </div>
       <main id={CONTENT_ID} className="fade [--fade:450ms] leaving:fade-out page-width pt-32 pb-48">
-        <article className="mx-auto max-w-420" data-clear-sky>
+        <article className="mx-auto max-w-420">
           <Content components={components} />
         </article>
       </main>

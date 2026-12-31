@@ -1,7 +1,7 @@
 import { fitText, measureText } from '@/lib/pixel-font';
 import type { CardDescription } from './cards';
+import { NineSlice } from './NineSlice';
 import { PixelLayer, PixelText } from './PixelText';
-import { placeAt, slice } from './textures';
 import { hasShadow, isBook, type Theme } from './themes';
 
 const INFO = { width: 220, height: 160 };
@@ -28,22 +28,25 @@ function BookHeadline({ theme, text }: { theme: Theme; text: string }) {
   const left = center(PAGE.left, PAGE.width, box);
   const line = Math.min(PAGE.width, width + 8);
   return (
-    <>
-      <span
-        className="pixelated absolute border-x-[length:calc(var(--spacing)*8)] border-transparent"
-        style={{ ...placeAt(center(PAGE.left, PAGE.width, line), 55, line, 1), ...slice(`${theme}/underline`, '0 8') }}
+    <PixelLayer {...INFO}>
+      <NineSlice
+        name={`${theme}/underline`}
+        x={center(PAGE.left, PAGE.width, line)}
+        y={55}
+        width={line}
+        height={1}
+        sides={8}
+        ends={0}
       />
-      <PixelLayer {...INFO}>
-        {lines.map((text, index) => (
-          <PixelText
-            key={text}
-            text={text}
-            x={center(left, box, measureText(text))}
-            y={26 + (HEADLINE_LINES - lines.length + index) * HEADLINE_LINE}
-          />
-        ))}
-      </PixelLayer>
-    </>
+      {lines.map((text, index) => (
+        <PixelText
+          key={text}
+          text={text}
+          x={center(left, box, measureText(text))}
+          y={26 + (HEADLINE_LINES - lines.length + index) * HEADLINE_LINE}
+        />
+      ))}
+    </PixelLayer>
   );
 }
 
@@ -53,12 +56,10 @@ function PlateHeadline({ theme, text }: { theme: Theme; text: string }) {
   const box = Math.min(PLATE.width, width + PADDING * 2);
   const left = center(PLATE.left, PLATE.width, box);
   return (
-    <>
-      <span className="frame absolute" style={{ ...placeAt(left, 6, box, 14), ...slice(`${theme}/badge`) }} />
-      <PixelLayer {...INFO}>
-        <PixelText text={line} x={center(left, box, width)} y={8.5} hasShadow />
-      </PixelLayer>
-    </>
+    <PixelLayer {...INFO}>
+      <NineSlice name={`${theme}/badge`} x={left} y={6} width={box} height={14} />
+      <PixelText text={line} x={center(left, box, width)} y={8.5} hasShadow />
+    </PixelLayer>
   );
 }
 

@@ -5,7 +5,6 @@ import { describePath } from '@/lib/head';
 import { usePageTransition } from '@/lib/page-transition';
 import { CONTENT_ID } from '@/site';
 import { AnchorScroll } from './AnchorScroll';
-import { NightSky } from './NightSky';
 
 function useHead(path: string, { language, locale }: Translation): void {
   useEffect(() => {
@@ -32,7 +31,7 @@ export function RootLayout() {
       >
         {translation.locale.interface.skip}
       </a>
-      <NightSky />
+      <div className="pointer-events-none fixed inset-0 -z-1 bg-linear-to-b from-sky to-deep" />
       <div
         data-leaving={leaving}
         data-turn={turn || undefined}

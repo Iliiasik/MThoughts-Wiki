@@ -2,8 +2,9 @@ import clsx from 'clsx';
 import config from '@/data/config-1.21.1.json';
 import { type Locale, useTranslation } from '@/i18n/translation';
 import { isEastAsian, measureText } from '@/lib/pixel-font';
+import { NineSlice } from './NineSlice';
 import { PixelLayer, PixelText } from './PixelText';
-import { center, findTexture, slice, texels } from './textures';
+import { center, findTexture, texels } from './textures';
 import { hasShadow, INK, PAPER, type Theme } from './themes';
 
 const { weights, nightmareThreshold, sleepBlockThreshold } = config.comfort;
@@ -74,8 +75,8 @@ export function ComfortTooltip({ theme = 'classic', found }: ComfortTooltipProps
         className={clsx('tooltip-scale relative flex-none', INK[theme])}
         style={{ width: texels(width), height: texels(height) }}
       >
-        <span className="frame absolute inset-0" style={slice(`${theme}/tooltip`)} />
         <PixelLayer width={width} height={height} label={`${title} ${comfort}: ${night}`}>
+          <NineSlice name={`${theme}/tooltip`} width={width} height={height} />
           <PixelText text={title} x={INSET} y={INSET} scale={TITLE_SCALE} {...shadow} />
           {LEVELS.map((level, index) => (
             <image

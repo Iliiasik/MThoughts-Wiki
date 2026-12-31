@@ -23,10 +23,6 @@ export function findTexture(name: string): string {
   return src;
 }
 
-export function slice(name: string, borders = '2'): CSSProperties {
-  return { borderImage: `url("${findTexture(name)}") ${borders} fill` };
-}
-
 export function texels(count: number): string {
   return `calc(var(--spacing) * ${count})`;
 }

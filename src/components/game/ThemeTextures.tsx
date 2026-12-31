@@ -30,8 +30,7 @@ function ThemeTexture({ theme, name, purpose }: { theme: Theme; name: string; pu
         style={{ width: texels(width * scale) }}
       />
       <figcaption className="text-center text-soft">
-        <InlineCode>{name}</InlineCode>
-        <span className="block">{purpose}</span>
+        <InlineCode>{name}</InlineCode> <p>{purpose}</p>
       </figcaption>
     </figure>
   );

@@ -12,7 +12,7 @@ export function ContentsColumn({ headings, current }: ContentsColumnProps) {
   const { contents } = useTranslation().locale.interface;
   return (
     <ScrollColumn className="[grid-area:contents]">
-      <nav aria-label={contents} data-clear-sky>
+      <nav aria-label={contents}>
         <p className="mb-4 text-quiet">{contents}</p>
         <ContentsList headings={headings} current={current} />
       </nav>

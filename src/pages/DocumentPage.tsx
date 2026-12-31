@@ -19,7 +19,6 @@ export function DocumentPage({ page }: { page: Page }) {
         <main
           id={CONTENT_ID}
           className="turn-page mx-auto flex w-full max-w-420 flex-col py-(--gutter) desktop:col-[main]"
-          data-clear-sky
         >
           <div className="mb-36" data-pagefind-body>
             <PageTitle page={page} />

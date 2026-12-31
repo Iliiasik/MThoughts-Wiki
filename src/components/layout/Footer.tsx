@@ -15,7 +15,7 @@ export function Footer() {
   const [before, after] = trademark.split('{}');
   return (
     <footer className="divider-t text-center text-small text-balance text-quiet">
-      <div className="page-width pt-10 pb-14" data-clear-sky>
+      <div className="page-width pt-10 pb-14">
         <p>
           © 2025 Iliiasik, <FooterLink href={`${REPOSITORY}/blob/1.21.1/LICENSE`}>{license}</FooterLink>
         </p>

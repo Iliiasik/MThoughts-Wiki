@@ -5,7 +5,7 @@ import { ExternalLinks } from './ExternalLinks';
 
 export function HomeHeader() {
   return (
-    <header className="relative z-10 overflow-x-clip" data-clear-sky>
+    <header className="relative z-10 overflow-x-clip">
       <div className="page-width flex min-h-(--header) items-center desktop:h-(--header) justify-between gap-12 tablet:items-start">
         <h1 className="slide-in desktop:flex-none [--out:0_calc(-100%-var(--px)*4)] leaving:slide-out desktop:max-wide:max-w-[calc(195*round(down,var(--px)*1.5,var(--dot)))]">
           <Sprite name="wordmark" scale={2} alt="Midnight Thoughts" />

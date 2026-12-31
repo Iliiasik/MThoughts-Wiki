@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { useDisclosure } from '@/lib/disclosure';
 import { fitText, measureText } from '@/lib/pixel-font';
+import { NineSlice } from './NineSlice';
 import { PixelLayer, PixelText } from './PixelText';
-import { placeAt, slice, texels } from './textures';
+import { placeAt, texels } from './textures';
 import { hasShadow, INK, type Theme } from './themes';
 
 const INFO_INSET = 20;
@@ -20,8 +22,8 @@ function Tooltip({ theme, texts }: { theme: Theme; texts: string[] }) {
   const height = lines.length * LINE - 1 - edge + PADDING * 2;
   return (
     <span className={clsx('relative flex-none', INK[theme])} style={{ width: texels(width), height: texels(height) }}>
-      <span className="frame absolute inset-0" style={slice(`${theme}/tooltip`)} />
       <PixelLayer width={width} height={height}>
+        <NineSlice name={`${theme}/tooltip`} width={width} height={height} />
         {lines.map((line, index) => (
           <PixelText
             key={line}
@@ -48,16 +50,22 @@ interface HoverAreaProps {
 }
 
 export function HoverArea({ theme, texts, left, top, width, height, children }: HoverAreaProps) {
+  const { isOpen, toggle, container } = useDisclosure<HTMLButtonElement>();
   return (
     <button
       type="button"
-      className="group absolute cursor-help hover:z-1 focus-visible:z-1"
+      className={clsx('group absolute cursor-help hover:z-1 focus-visible:z-1', isOpen && 'touch:z-1')}
       style={placeAt(left, top, width, height)}
       aria-label={texts.join('. ')}
+      onClick={toggle}
+      {...container}
     >
       {children}
       <span
-        className="pointer-events-none absolute bottom-1/2 mb-2 hidden w-260 group-hover:flex group-focus-visible:flex"
+        className={clsx(
+          'pointer-events-none absolute bottom-1/2 mb-2 hidden w-260 group-hover:flex group-focus-visible:flex',
+          isOpen && 'touch:flex',
+        )}
         style={{ left: texels(-INFO_INSET - left) }}
       >
         <span style={{ flexBasis: texels(INFO_INSET + left + width / 2 + CURSOR_OFFSET) }} />

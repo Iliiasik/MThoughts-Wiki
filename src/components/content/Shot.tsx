@@ -1,6 +1,6 @@
 import { type CSSProperties, useRef } from 'react';
 import { useTranslation } from '@/i18n/translation';
-import { openDialog } from '@/lib/dialog';
+import { closeDialog, closeOnCancel, openDialog } from '@/lib/dialog';
 import { findShot } from '@/lib/images';
 import { Picture } from './Picture';
 
@@ -42,7 +42,8 @@ export function Shot({ name, alt }: ShotProps) {
         className="sheet viewer"
         style={{ '--image-width': w, '--image-height': h } as CSSProperties}
         aria-label={alt}
-        onClick={() => viewer.current?.close()}
+        onClick={({ currentTarget }) => closeDialog(currentTarget)}
+        onCancel={closeOnCancel}
       >
         <img
           ref={image}

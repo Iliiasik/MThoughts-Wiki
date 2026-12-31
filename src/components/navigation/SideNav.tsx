@@ -20,7 +20,7 @@ export function SideNav({ className }: { className?: string }) {
   }, [current]);
 
   return (
-    <nav className={clsx('flex flex-col gap-10', className)} aria-label={locale.interface.pages} data-clear-sky>
+    <nav className={clsx('flex flex-col gap-10', className)} aria-label={locale.interface.pages}>
       {SECTIONS.map(({ id, pages }) => (
         <section key={id} className="flex flex-col-reverse justify-end gap-2">
           <h2 className="text-quiet">{locale.sections[id]}</h2>

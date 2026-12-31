@@ -12,6 +12,7 @@
       const measureDot = () => document.documentElement.style.setProperty('--dot', `${1 / devicePixelRatio}px`);
       measureDot();
       addEventListener('resize', measureDot);
+      document.addEventListener('touchstart', () => {}, { passive: true });
     </script>
     <!--head-->
   </head>

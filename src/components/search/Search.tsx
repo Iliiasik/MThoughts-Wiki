@@ -1,7 +1,9 @@
 import clsx from 'clsx';
-import { type FocusEvent, type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 import { useTranslation } from '@/i18n/translation';
+import { useLeave } from '@/lib/disclosure';
 import { SearchResults } from './SearchResults';
+import { SearchSkeleton } from './SearchSkeleton';
 import { useSearch } from './use-search';
 
 const ARROW_STEPS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
@@ -19,16 +21,15 @@ export function Search({ className, isCompact = false }: SearchProps) {
   const results = useRef<HTMLDivElement>(null);
   const search = useSearch(query.trim());
   const isOpen = isActive && search.status !== 'idle';
+  const leave = useLeave<HTMLElement>(isActive, () => setActive(false));
 
   const findLinks = (): HTMLAnchorElement[] => [...(results.current?.querySelectorAll('a') ?? [])];
+  const hideKeyboard = (): void => input.current?.blur();
 
   function clear(): void {
+    hideKeyboard();
     setQuery('');
     setActive(false);
-  }
-
-  function closeOnLeave({ currentTarget, relatedTarget }: FocusEvent): void {
-    if (!currentTarget.contains(relatedTarget)) setActive(false);
   }
 
   function dismiss(event: KeyboardEvent): void {
@@ -52,7 +53,7 @@ export function Search({ className, isCompact = false }: SearchProps) {
   }
 
   return (
-    <search className={clsx('relative', className)} onBlur={closeOnLeave} onKeyDown={handleKey}>
+    <search className={clsx('relative', className)} onKeyDown={handleKey} {...leave}>
       <input
         ref={input}
         className="frame frame-field block w-full appearance-none px-4 text-white outline-none placeholder:text-soft"
@@ -76,7 +77,9 @@ export function Search({ className, isCompact = false }: SearchProps) {
             isCompact ? 'max-h-200 gap-1 p-1' : 'max-h-[calc(100dvh-var(--header)-var(--px)*16)] gap-3 p-3',
           )}
           role="status"
+          onTouchMove={hideKeyboard}
         >
+          {search.status === 'loading' && <SearchSkeleton isCompact={isCompact} />}
           {search.status === 'found' && <SearchResults hits={search.hits} isCompact={isCompact} onSelect={clear} />}
           {search.status === 'failed' && <p className="px-4">{text.searchFailed}</p>}
         </div>

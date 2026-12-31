@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+
+  @media (hover: none) {
+    &:active {
+      @slot;
+    }
+  }
+}
+
+@custom-variant touch (@media (hover: none));
+
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -116,14 +132,7 @@
 
   html {
     background: var(--color-deep);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      transition:
-        overflow var(--sheet) step-end allow-discrete,
-        padding-right var(--sheet) step-end;
-    }
+    -webkit-tap-highlight-color: transparent;
   }
 
   html:has(dialog[open]) {
@@ -131,8 +140,12 @@
     padding-right: var(--scrollbar);
   }
 
-  html:has(.drawer[open]) {
-    transition: none;
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.viewer[open]) {
+      transition:
+        overflow var(--sheet) step-end allow-discrete,
+        padding-right var(--sheet) step-end;
+    }
   }
 
   :lang(ja) {
@@ -153,9 +166,7 @@
   }
 
   body {
-    transition:
-      --bar 400ms ease-in-out var(--sheet),
-      --cover var(--sheet) ease-in-out;
+    transition: --bar 400ms ease-in-out;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     color: var(--color-main);
@@ -219,8 +230,14 @@
   }
 
   @supports not selector(::-webkit-scrollbar) {
-    * {
+    :root {
       scrollbar-color: #425688 var(--color-deep);
+    }
+  }
+
+  @variant touch {
+    :root {
+      scrollbar-color: #425688 transparent;
     }
   }
 
@@ -325,6 +342,20 @@
   }
 }
 
+@utility skeleton {
+  background: rgb(255 255 255 / 0.18);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton 700ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes skeleton {
+  to {
+    opacity: 0.35;
+  }
+}
+
 @utility block-grid {
   --column: minmax(min(100%, var(--letters) * 0.57em + var(--px) * 10), 1fr);
   display: grid;
@@ -388,44 +419,34 @@
 
 @utility sheet {
   outline: none;
-  translate: var(--to);
 
-  &[open] {
-    translate: 0 0;
+  &::backdrop {
+    background: var(--color-dim);
+    opacity: var(--shade);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate var(--sheet) var(--ease-arrive);
 
     @starting-style {
       translate: var(--from);
     }
-  }
-
-  &::backdrop {
-    background: var(--color-dim);
-    opacity: 0;
-  }
-
-  &[open]::backdrop {
-    opacity: var(--shade);
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      translate var(--sheet) var(--ease-depart),
-      display var(--sheet) allow-discrete,
-      overlay var(--sheet) allow-discrete;
-
-    &[open] {
-      transition-timing-function: var(--ease-arrive);
-    }
 
     &::backdrop {
-      transition:
-        opacity var(--sheet) ease-in-out,
-        display var(--sheet) allow-discrete,
-        overlay var(--sheet) allow-discrete;
+      transition: opacity var(--sheet) ease-in-out;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    &[data-closing] {
+      translate: var(--to);
+      transition-timing-function: var(--ease-depart);
+    }
+
+    &[data-closing]::backdrop {
+      opacity: 0;
     }
   }
 }
