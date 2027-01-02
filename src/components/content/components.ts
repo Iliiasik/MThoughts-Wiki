@@ -1,10 +1,10 @@
 import type { MDXComponents } from 'mdx/types';
-import { ComfortTooltip } from '@/components/game/ComfortTooltip';
-import { SleepingPlayersHud } from '@/components/game/SleepingPlayersHud';
-import { SummaryCard } from '@/components/game/SummaryCard';
-import { ThemePreview } from '@/components/game/ThemePreview';
-import { ThemeTextures } from '@/components/game/ThemeTextures';
-import { WellRestedHud } from '@/components/game/WellRestedHud';
+import { SleepingPlayersHud } from '@/components/game/hud/SleepingPlayersHud';
+import { WellRestedHud } from '@/components/game/hud/WellRestedHud';
+import { SummaryCard } from '@/components/game/summary/SummaryCard';
+import { ThemePreview } from '@/components/game/themes/ThemePreview';
+import { ThemeTextures } from '@/components/game/themes/ThemeTextures';
+import { ComfortTooltip } from '@/components/game/tooltip/ComfortTooltip';
 import { Blocks } from './Blocks';
 import { CodeBlock } from './CodeBlock';
 import { DownloadLinks } from './DownloadLinks';

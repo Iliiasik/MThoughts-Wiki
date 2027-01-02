@@ -11,10 +11,10 @@ export function DocumentHeader() {
       <div className="page-width page-grid flex h-[calc(var(--header)-var(--px))] items-center gap-10 desktop:grid desktop:gap-0">
         <PageLink className="flex-none [grid-area:side]" to="/">
           <span className="tablet:hidden">
-            <Sprite name="monogram" alt="Midnight Thoughts" />
+            <Sprite name="logo/monogram" alt="Midnight Thoughts" />
           </span>
           <span className="max-tablet:hidden">
-            <Sprite name="wordmark" scale={0.55} alt="Midnight Thoughts" />
+            <Sprite name="logo/wordmark" scale={0.55} alt="Midnight Thoughts" />
           </span>
         </PageLink>
         <Search className="flex-1 [grid-area:main] max-desktop:static desktop:max-wide:mr-22" />

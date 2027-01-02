@@ -27,7 +27,7 @@ export function RootLayout() {
   useHead(useLocation().pathname, translation);
 
   useEffect(() => {
-    preloadPages(language);
+    void preloadPages(language);
   }, [language]);
 
   return (

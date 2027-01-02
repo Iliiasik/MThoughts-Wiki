@@ -5,8 +5,8 @@ export interface Picture {
 
 export const PICTURE_SIZES = '(width >= 3400px) 1680px, (width >= 2200px) 1260px, (width >= 900px) 840px, 100vw';
 
-const sprites = import.meta.glob<string>('../assets/pixel/*.png', { eager: true, import: 'default' });
-const spriteSizes = import.meta.glob<{ width: number; height: number }>('../assets/pixel/*.png', {
+const sprites = import.meta.glob<string>('../assets/pixel/*/*.png', { eager: true, import: 'default' });
+const spriteSizes = import.meta.glob<{ width: number; height: number }>('../assets/pixel/*/*.png', {
   eager: true,
   import: 'default',
   query: { as: 'metadata:width;height' },

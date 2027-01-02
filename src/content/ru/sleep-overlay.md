@@ -7,14 +7,14 @@
 На картинке луна в текущей фазе.
 
 :::sprites
-::sprite{name="full_moon" label="Полнолуние"}
-::sprite{name="waning_gibbous" label="Убывающая луна"}
-::sprite{name="last_quarter" label="Последняя четверть"}
-::sprite{name="waning_crescent" label="Убывающий серп"}
-::sprite{name="new_moon" label="Новолуние"}
-::sprite{name="waxing_crescent" label="Растущий серп"}
-::sprite{name="first_quarter" label="Первая четверть"}
-::sprite{name="waxing_gibbous" label="Растущая луна"}
+::sprite{name="moon_phases/full_moon" label="Полнолуние"}
+::sprite{name="moon_phases/waning_gibbous" label="Убывающая луна"}
+::sprite{name="moon_phases/last_quarter" label="Последняя четверть"}
+::sprite{name="moon_phases/waning_crescent" label="Убывающий серп"}
+::sprite{name="moon_phases/new_moon" label="Новолуние"}
+::sprite{name="moon_phases/waxing_crescent" label="Растущий серп"}
+::sprite{name="moon_phases/first_quarter" label="Первая четверть"}
+::sprite{name="moon_phases/waxing_gibbous" label="Растущая луна"}
 :::
 
 За текстом плывёт звёздная пыль, она обходит луну и слайд. Вдали появляются и гаснут планеты и звёзды. Крупные встречаются реже и движутся медленнее.

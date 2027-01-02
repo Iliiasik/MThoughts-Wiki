@@ -1,5 +1,5 @@
 import mdx from '@mdx-js/rollup';
-import rehypeShiki from '@shikijs/rehype';
+import rehypeShiki, { type RehypeShikiOptions } from '@shikijs/rehype';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import rehypeSlug from 'rehype-slug';
@@ -12,7 +12,12 @@ import { rehypeHeadings } from './plugins/rehype-headings.ts';
 import { remarkCodeFile } from './plugins/remark-code-file.ts';
 import { remarkComponents } from './plugins/remark-components.ts';
 
-const codeTheme = createCssVariablesTheme({ name: 'midnight', variablePrefix: '--code-' });
+const codeHighlighting: RehypeShikiOptions = {
+  theme: createCssVariablesTheme({ name: 'midnight', variablePrefix: '--code-' }),
+  langs: ['js', 'json', 'java'],
+  defaultLanguage: 'text',
+  parseMetaString: (meta) => (meta === 'no-copy' ? { 'data-no-copy': true } : {}),
+};
 
 export default defineConfig({
   base: '/MThoughts-Wiki/',
@@ -21,20 +26,7 @@ export default defineConfig({
       enforce: 'pre',
       ...mdx({
         remarkPlugins: [remarkGfm, remarkDirective, remarkComponents, remarkCodeFile],
-        rehypePlugins: [
-          rehypeSlug,
-          rehypeHeadings,
-          [
-            rehypeShiki,
-            {
-              theme: codeTheme,
-              langs: ['js', 'json', 'java'],
-              defaultLanguage: 'text',
-              // noinspection JSUnusedGlobalSymbols
-              parseMetaString: (meta: string) => (meta === 'no-copy' ? { 'data-no-copy': true } : {}),
-            },
-          ],
-        ],
+        rehypePlugins: [rehypeSlug, rehypeHeadings, [rehypeShiki, codeHighlighting]],
       }),
     },
     react(),

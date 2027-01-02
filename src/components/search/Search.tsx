@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { useTranslation } from '@/i18n/translation';
 import { useLeave } from '@/lib/disclosure';
 import { SearchResults } from './SearchResults';
@@ -22,6 +22,13 @@ export function Search({ className, isCompact = false }: SearchProps) {
   const search = useSearch(query.trim());
   const isOpen = isActive && search.status !== 'idle';
   const leave = useLeave<HTMLElement>(isActive, () => setActive(false));
+
+  useEffect(() => {
+    const typedEarly = input.current?.value;
+    if (!typedEarly) return;
+    setQuery(typedEarly);
+    setActive(document.activeElement === input.current);
+  }, []);
 
   const findLinks = (): HTMLAnchorElement[] => [...(results.current?.querySelectorAll('a') ?? [])];
   const hideKeyboard = (): void => input.current?.blur();

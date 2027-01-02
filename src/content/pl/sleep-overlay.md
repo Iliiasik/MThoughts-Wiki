@@ -7,14 +7,14 @@ Nakładka zasłania ekran, gdy gracz leży w łóżku. Pokazuje obraz, linię te
 Obrazem jest księżyc w aktualnej fazie.
 
 :::sprites
-::sprite{name="full_moon" label="Pełnia"}
-::sprite{name="waning_gibbous" label="Ubywający garb"}
-::sprite{name="last_quarter" label="Ostatnia kwadra"}
-::sprite{name="waning_crescent" label="Ubywający sierp"}
-::sprite{name="new_moon" label="Nów"}
-::sprite{name="waxing_crescent" label="Przybywający sierp"}
-::sprite{name="first_quarter" label="Pierwsza kwadra"}
-::sprite{name="waxing_gibbous" label="Przybywający garb"}
+::sprite{name="moon_phases/full_moon" label="Pełnia"}
+::sprite{name="moon_phases/waning_gibbous" label="Ubywający garb"}
+::sprite{name="moon_phases/last_quarter" label="Ostatnia kwadra"}
+::sprite{name="moon_phases/waning_crescent" label="Ubywający sierp"}
+::sprite{name="moon_phases/new_moon" label="Nów"}
+::sprite{name="moon_phases/waxing_crescent" label="Przybywający sierp"}
+::sprite{name="moon_phases/first_quarter" label="Pierwsza kwadra"}
+::sprite{name="moon_phases/waxing_gibbous" label="Przybywający garb"}
 :::
 
 Za tekstem płynie gwiezdny pył, który omija księżyc i slajd. W oddali pojawiają się i gasną planety oraz gwiazdy. Większe są rzadsze i wolniejsze.

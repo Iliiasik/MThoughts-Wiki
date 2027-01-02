@@ -7,14 +7,14 @@
 이미지는 현재 위상의 달입니다.
 
 :::sprites
-::sprite{name="full_moon" label="보름달"}
-::sprite{name="waning_gibbous" label="기우는 달"}
-::sprite{name="last_quarter" label="하현달"}
-::sprite{name="waning_crescent" label="그믐달"}
-::sprite{name="new_moon" label="삭"}
-::sprite{name="waxing_crescent" label="초승달"}
-::sprite{name="first_quarter" label="상현달"}
-::sprite{name="waxing_gibbous" label="차오르는 달"}
+::sprite{name="moon_phases/full_moon" label="보름달"}
+::sprite{name="moon_phases/waning_gibbous" label="기우는 달"}
+::sprite{name="moon_phases/last_quarter" label="하현달"}
+::sprite{name="moon_phases/waning_crescent" label="그믐달"}
+::sprite{name="moon_phases/new_moon" label="삭"}
+::sprite{name="moon_phases/waxing_crescent" label="초승달"}
+::sprite{name="moon_phases/first_quarter" label="상현달"}
+::sprite{name="moon_phases/waxing_gibbous" label="차오르는 달"}
 :::
 
 글 뒤로 별 먼지가 떠다니며 달과 슬라이드를 피해 갑니다. 멀리 있는 행성과 별이 나타났다 사라집니다. 큰 것일수록 드물고 느립니다.

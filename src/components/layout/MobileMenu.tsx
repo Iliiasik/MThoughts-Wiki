@@ -6,7 +6,7 @@ import { closeDialog, closeOnCancel, openDialog } from '@/lib/dialog';
 import { ExternalLinks } from './ExternalLinks';
 
 function closeOutside({ target, currentTarget }: MouseEvent<HTMLDialogElement>): void {
-  if (target === currentTarget) closeDialog(currentTarget);
+  if (target === currentTarget) void closeDialog(currentTarget);
 }
 
 export function MobileMenu() {

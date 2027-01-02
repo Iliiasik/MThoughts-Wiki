@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "node scripts/build.ts",
     "preview": "vite preview",
-    "check": "biome check && tsc"
+    "check": "biome check && tsc",
+    "test": "playwright test"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -24,6 +25,7 @@
     "@fontsource/noto-sans-sc": "^6.0.1",
     "@fontsource/unifont": "^6.0.0",
     "@mdx-js/rollup": "^3.1.1",
+    "@playwright/test": "^1.66.1",
     "@shikijs/rehype": "^4.8.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/fontkit": "^2.0.9",

@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { NineSlice } from '@/components/game/drawing/NineSlice';
+import { PixelLayer, PixelText } from '@/components/game/drawing/PixelText';
+import { placeAt, texels } from '@/components/game/drawing/textures';
+import { hasShadow, INK, type Theme } from '@/components/game/themes/themes';
 import { useDisclosure } from '@/lib/disclosure';
 import { fitText, measureText } from '@/lib/pixel-font';
-import { NineSlice } from './NineSlice';
-import { PixelLayer, PixelText } from './PixelText';
-import { placeAt, texels } from './textures';
-import { hasShadow, INK, type Theme } from './themes';
 
 const INFO_INSET = 20;
 const CURSOR_OFFSET = 4;

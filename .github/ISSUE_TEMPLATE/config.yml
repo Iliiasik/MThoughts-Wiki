@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Midnight Thoughts mod
+    url: https://github.com/Iliiasik/MThoughts/issues
+    about: Bugs and suggestions about the mod itself

@@ -162,6 +162,9 @@
   }
 
   body {
+    isolation: isolate;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--color-deep);
     transition: --bar 400ms ease-in-out;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
@@ -261,7 +264,7 @@
     left: calc(var(--px) * -10);
     width: var(--size);
     height: var(--size);
-    background: url("../assets/pixel/bullet.png") 0 0 / 100% 100%;
+    background: url("../assets/pixel/icons/bullet.png") 0 0 / 100% 100%;
     image-rendering: pixelated;
   }
 }
@@ -474,9 +477,10 @@
   height: 100dvh;
   max-height: none;
   margin: 0 0 0 auto;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: linear-gradient(var(--color-sky), var(--color-deep));
+  background: linear-gradient(var(--color-sky), var(--color-deep)) var(--color-deep);
   border-left: var(--px) solid var(--color-line);
 }
 

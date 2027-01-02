@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { InlineCode } from '@/components/content/Prose';
+import { findTexture, measureTexture, texels } from '@/components/game/drawing/textures';
 import { useTranslation } from '@/i18n/translation';
-import { findTexture, measureTexture, texels } from './textures';
 import type { Theme } from './themes';
 
 const LARGE_WIDTH = 100;
@@ -16,12 +16,12 @@ function ThemeTexture({ theme, name, purpose }: { theme: Theme; name: string; pu
   return (
     <figure
       className={clsx(
-        'grid grid-rows-[1fr_auto] justify-items-center gap-[calc(var(--px)*5)]',
+        'grid grid-rows-[1fr_auto] justify-items-center gap-5',
         width > LARGE_WIDTH ? 'w-full' : 'w-1/2 tablet:w-1/3',
       )}
     >
       <img
-        className="pixelated h-auto self-center"
+        className="summary-scale pixelated h-auto self-center"
         src={findTexture(`${theme}/${name}`)}
         width={width}
         height={height}
@@ -40,7 +40,7 @@ export function ThemeTextures({ theme }: { theme: Theme }) {
   const { textures } = useTranslation().locale.game;
   return (
     <div className="@container">
-      <div className="summary-scale flex flex-wrap justify-center gap-y-[calc(var(--px)*16)]">
+      <div className="flex flex-wrap justify-center gap-y-16">
         {Object.entries(textures).map(([name, purpose]) => (
           <ThemeTexture key={name} theme={theme} name={name} purpose={purpose} />
         ))}

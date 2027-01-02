@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 import { useEffect, useRef, useState } from 'react';
+import { Texture } from '@/components/game/drawing/Texture';
+import { INK, isBook, type Theme } from '@/components/game/themes/themes';
 import { useTranslation } from '@/i18n/translation';
 import { CardText } from './CardText';
 import { CARDS, type CardDescription, describeCard } from './cards';
 import { HoverArea } from './HoverArea';
-import { Texture } from './Texture';
-import { INK, isBook, type Theme } from './themes';
 
 const ACHIEVEMENT = 24;
 const ACHIEVEMENT_STEP = 34;

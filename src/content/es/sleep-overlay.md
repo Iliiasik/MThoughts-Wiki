@@ -7,14 +7,14 @@ La superposición cubre la pantalla mientras el jugador está en la cama. Muestr
 La imagen es la luna en su fase actual.
 
 :::sprites
-::sprite{name="full_moon" label="Luna llena"}
-::sprite{name="waning_gibbous" label="Gibosa menguante"}
-::sprite{name="last_quarter" label="Cuarto menguante"}
-::sprite{name="waning_crescent" label="Luna menguante"}
-::sprite{name="new_moon" label="Luna nueva"}
-::sprite{name="waxing_crescent" label="Luna creciente"}
-::sprite{name="first_quarter" label="Cuarto creciente"}
-::sprite{name="waxing_gibbous" label="Gibosa creciente"}
+::sprite{name="moon_phases/full_moon" label="Luna llena"}
+::sprite{name="moon_phases/waning_gibbous" label="Gibosa menguante"}
+::sprite{name="moon_phases/last_quarter" label="Cuarto menguante"}
+::sprite{name="moon_phases/waning_crescent" label="Luna menguante"}
+::sprite{name="moon_phases/new_moon" label="Luna nueva"}
+::sprite{name="moon_phases/waxing_crescent" label="Luna creciente"}
+::sprite{name="moon_phases/first_quarter" label="Cuarto creciente"}
+::sprite{name="moon_phases/waxing_gibbous" label="Gibosa creciente"}
 :::
 
 Detrás del texto flota polvo de estrellas que esquiva la luna y la diapositiva. A lo lejos aparecen y se desvanecen planetas y estrellas. Los más grandes son más raros y más lentos.

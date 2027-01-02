@@ -5,7 +5,7 @@ type Glyphs = Record<string, Glyph>;
 
 const ELLIPSIS = '...';
 const FIRST_EAST_ASIAN = '\u2e80';
-const START = /M(\S+) ([-\d.]+)/g;
+const START = /M([-\d.]+) ([-\d.]+)/g;
 
 const sets = import.meta.glob<Glyphs>(['../data/glyphs/*.json', '!../data/glyphs/letters.json'], { import: 'default' });
 const glyphs = new Map(Object.entries(letters as unknown as Glyphs));

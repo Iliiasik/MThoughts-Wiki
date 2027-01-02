@@ -150,7 +150,7 @@ data/midnightthoughts/tags/blocks/comfort_furniture.json
 ::blocks{category="macabre"}
 :::
 
-:::tab{label="Враждебные блоки"}
+:::tab{label="Враждебные"}
 ::blocks{category="hostile"}
 :::
 

@@ -24,7 +24,7 @@ export function Shot({ name, alt }: ShotProps) {
     <figure className="my-16 first:mt-0">
       <button
         type="button"
-        className="block w-full cursor-zoom-in border-[length:var(--px)] border-line hover:border-rule"
+        className="block w-full cursor-zoom-in border-(length:--px) border-line hover:border-rule"
         aria-label={`${alt}, ${openImage}`}
         onPointerEnter={load}
         onClick={({ currentTarget }) => {
@@ -47,7 +47,7 @@ export function Shot({ name, alt }: ShotProps) {
       >
         <img
           ref={image}
-          className="h-full w-full bg-[length:100%_100%] [image-rendering:auto]"
+          className="h-full w-full bg-size-[100%_100%] [image-rendering:auto]"
           src={src}
           width={w}
           height={h}

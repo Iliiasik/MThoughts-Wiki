@@ -1,10 +1,10 @@
 import clsx from 'clsx';
+import { PixelLayer, PixelText } from '@/components/game/drawing/PixelText';
+import { Texture } from '@/components/game/drawing/Texture';
+import { center } from '@/components/game/drawing/textures';
+import { hasShadow, INK, type Theme } from '@/components/game/themes/themes';
 import { useTranslation } from '@/i18n/translation';
 import { measureText } from '@/lib/pixel-font';
-import { PixelLayer, PixelText } from './PixelText';
-import { Texture } from './Texture';
-import { center } from './textures';
-import { hasShadow, INK, type Theme } from './themes';
 
 const PLATE = { width: 78, height: 48 };
 const COUNT = '2 / 5';

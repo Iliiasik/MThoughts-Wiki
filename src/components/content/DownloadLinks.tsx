@@ -1,8 +1,12 @@
 import { Sprite } from '@/components/ui/Sprite';
 
 const PLATFORMS = [
-  { name: 'Modrinth', icon: 'modrinth', href: 'https://modrinth.com/mod/midnight-thoughts' },
-  { name: 'CurseForge', icon: 'curseforge', href: 'https://www.curseforge.com/minecraft/mc-mods/midnight-thoughts' },
+  { name: 'Modrinth', icon: 'icons/modrinth', href: 'https://modrinth.com/mod/midnight-thoughts' },
+  {
+    name: 'CurseForge',
+    icon: 'icons/curseforge',
+    href: 'https://www.curseforge.com/minecraft/mc-mods/midnight-thoughts',
+  },
 ];
 
 export function DownloadLinks() {

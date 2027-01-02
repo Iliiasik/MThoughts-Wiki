@@ -21,7 +21,7 @@ export function DropButton({ isOpen, className, children, ...props }: DropButton
       <span
         className={clsx('flex-none duration-250 ease-out motion-safe:transition-[scale]', isOpen && '-scale-y-100')}
       >
-        <Sprite name="arrow" scale={2} />
+        <Sprite name="icons/arrow" scale={2} />
       </span>
     </button>
   );

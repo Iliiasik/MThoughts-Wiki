@@ -19,7 +19,6 @@ export interface RenderedPage {
 const NOT_FOUND = '/404';
 const localPaths = ['/', ...PAGES.map(({ slug }) => `/${slug}`)];
 
-export const base = BASE_PATH;
 // noinspection JSUnusedGlobalSymbols
 export const paths = [
   NOT_FOUND,

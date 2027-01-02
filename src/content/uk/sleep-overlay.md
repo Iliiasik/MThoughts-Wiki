@@ -7,14 +7,14 @@
 На зображенні місяць у поточній фазі.
 
 :::sprites
-::sprite{name="full_moon" label="Повня"}
-::sprite{name="waning_gibbous" label="Спадний місяць"}
-::sprite{name="last_quarter" label="Остання чверть"}
-::sprite{name="waning_crescent" label="Спадний серп"}
-::sprite{name="new_moon" label="Молодик"}
-::sprite{name="waxing_crescent" label="Зростаючий серп"}
-::sprite{name="first_quarter" label="Перша чверть"}
-::sprite{name="waxing_gibbous" label="Зростаючий місяць"}
+::sprite{name="moon_phases/full_moon" label="Повня"}
+::sprite{name="moon_phases/waning_gibbous" label="Спадний місяць"}
+::sprite{name="moon_phases/last_quarter" label="Остання чверть"}
+::sprite{name="moon_phases/waning_crescent" label="Спадний серп"}
+::sprite{name="moon_phases/new_moon" label="Молодик"}
+::sprite{name="moon_phases/waxing_crescent" label="Зростаючий серп"}
+::sprite{name="moon_phases/first_quarter" label="Перша чверть"}
+::sprite{name="moon_phases/waxing_gibbous" label="Зростаючий місяць"}
 :::
 
 За текстом пливе зоряний пил, він оминає місяць і слайд. Удалині з'являються й гаснуть планети й зорі. Великі трапляються рідше й рухаються повільніше.

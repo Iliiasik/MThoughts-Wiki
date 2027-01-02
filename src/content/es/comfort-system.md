@@ -146,7 +146,7 @@ El comando [`/midnightthoughts comfort`](./commands.md#comodidad) muestra el res
 ::blocks{category="structure"}
 :::
 
-:::tab{label="Decoración macabra"}
+:::tab{label="Macabra"}
 ::blocks{category="macabre"}
 :::
 

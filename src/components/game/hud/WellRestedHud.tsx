@@ -1,5 +1,5 @@
+import { Texture } from '@/components/game/drawing/Texture';
 import { useTranslation } from '@/i18n/translation';
-import { Texture } from './Texture';
 
 const TIME_LEFT = 0.7;
 

@@ -15,7 +15,7 @@ export function DocumentPage({ page }: { page: Page }) {
 
   return (
     <>
-      <div className="overflow-x-clip border-line max-desktop:-mx-10 max-desktop:px-10 desktop:grid desktop:grid-cols-subgrid desktop:border-x-[length:var(--px)] desktop:[grid-area:1/left-start/auto/right-end]">
+      <div className="overflow-x-clip border-line max-desktop:-mx-10 max-desktop:px-10 desktop:grid desktop:grid-cols-subgrid desktop:border-x-(length:--px) desktop:[grid-area:1/left-start/auto/right-end]">
         <main
           id={CONTENT_ID}
           className="turn-page mx-auto flex w-full max-w-420 flex-col py-(--gutter) desktop:col-[main]"

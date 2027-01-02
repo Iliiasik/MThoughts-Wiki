@@ -81,7 +81,7 @@ export function Table(props: ComponentProps<'table'>) {
 export function HeaderCell(props: ComponentProps<'th'>) {
   return (
     <th
-      className="border-rule border-b-[length:var(--px)] px-4 py-4 text-left align-bottom font-normal break-keep text-quiet wide:px-6"
+      className="border-rule border-b-(length:--px) px-4 py-4 text-left align-bottom font-normal break-keep text-quiet wide:px-6"
       {...props}
     />
   );

@@ -7,14 +7,14 @@
 画像は現在の月相の月です。
 
 :::sprites
-::sprite{name="full_moon" label="満月"}
-::sprite{name="waning_gibbous" label="欠けていく月"}
-::sprite{name="last_quarter" label="下弦の月"}
-::sprite{name="waning_crescent" label="有明月"}
-::sprite{name="new_moon" label="新月"}
-::sprite{name="waxing_crescent" label="三日月"}
-::sprite{name="first_quarter" label="上弦の月"}
-::sprite{name="waxing_gibbous" label="十三夜月"}
+::sprite{name="moon_phases/full_moon" label="満月"}
+::sprite{name="moon_phases/waning_gibbous" label="欠けていく月"}
+::sprite{name="moon_phases/last_quarter" label="下弦の月"}
+::sprite{name="moon_phases/waning_crescent" label="有明月"}
+::sprite{name="moon_phases/new_moon" label="新月"}
+::sprite{name="moon_phases/waxing_crescent" label="三日月"}
+::sprite{name="moon_phases/first_quarter" label="上弦の月"}
+::sprite{name="moon_phases/waxing_gibbous" label="十三夜月"}
 :::
 
 文章の後ろを星くずが漂い、月とスライドを避けて流れます。遠くの惑星や星が現れては消えます。大きいものほど珍しく、ゆっくり動きます。

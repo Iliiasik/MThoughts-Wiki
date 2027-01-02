@@ -7,14 +7,14 @@ La surimpression couvre l'écran tant que le joueur est au lit. Elle montre une 
 L'image est la lune dans sa phase actuelle.
 
 :::sprites
-::sprite{name="full_moon" label="Pleine lune"}
-::sprite{name="waning_gibbous" label="Gibbeuse décroissante"}
-::sprite{name="last_quarter" label="Dernier quartier"}
-::sprite{name="waning_crescent" label="Dernier croissant"}
-::sprite{name="new_moon" label="Nouvelle lune"}
-::sprite{name="waxing_crescent" label="Premier croissant"}
-::sprite{name="first_quarter" label="Premier quartier"}
-::sprite{name="waxing_gibbous" label="Gibbeuse croissante"}
+::sprite{name="moon_phases/full_moon" label="Pleine lune"}
+::sprite{name="moon_phases/waning_gibbous" label="Gibbeuse décroissante"}
+::sprite{name="moon_phases/last_quarter" label="Dernier quartier"}
+::sprite{name="moon_phases/waning_crescent" label="Dernier croissant"}
+::sprite{name="moon_phases/new_moon" label="Nouvelle lune"}
+::sprite{name="moon_phases/waxing_crescent" label="Premier croissant"}
+::sprite{name="moon_phases/first_quarter" label="Premier quartier"}
+::sprite{name="moon_phases/waxing_gibbous" label="Gibbeuse croissante"}
 :::
 
 De la poussière d'étoiles dérive derrière le texte en évitant la lune et la diapositive. Au loin, des planètes et des étoiles apparaissent puis s'effacent. Les plus grandes sont plus rares et plus lentes.

@@ -1,4 +1,4 @@
-import { preloadTextures } from '@/components/game/textures';
+import { preloadTextures } from '@/components/game/drawing/textures';
 import type { Language } from '@/i18n/languages';
 import { HOME, loadDocument } from '@/lib/documents';
 import { preloadShots } from '@/lib/images';
@@ -10,8 +10,8 @@ function preloadAssets(): void {
   if (hasAssets) return;
   hasAssets = true;
   preloadTextures();
-  document.fonts.load('1em Monocraft');
-  preloadShots();
+  void document.fonts.load('1em Monocraft');
+  void preloadShots();
 }
 
 export async function preloadPages(language: Language): Promise<void> {

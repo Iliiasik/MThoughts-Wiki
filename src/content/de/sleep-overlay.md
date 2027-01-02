@@ -7,14 +7,14 @@ Das Overlay bedeckt den Bildschirm, solange der Spieler im Bett liegt. Es zeigt 
 Das Bild ist der Mond in seiner aktuellen Phase.
 
 :::sprites
-::sprite{name="full_moon" label="Vollmond"}
-::sprite{name="waning_gibbous" label="Abnehmender Mond"}
-::sprite{name="last_quarter" label="Letztes Viertel"}
-::sprite{name="waning_crescent" label="Abnehmende Sichel"}
-::sprite{name="new_moon" label="Neumond"}
-::sprite{name="waxing_crescent" label="Zunehmende Sichel"}
-::sprite{name="first_quarter" label="Erstes Viertel"}
-::sprite{name="waxing_gibbous" label="Zunehmender Mond"}
+::sprite{name="moon_phases/full_moon" label="Vollmond"}
+::sprite{name="moon_phases/waning_gibbous" label="Abnehmender Mond"}
+::sprite{name="moon_phases/last_quarter" label="Letztes Viertel"}
+::sprite{name="moon_phases/waning_crescent" label="Abnehmende Sichel"}
+::sprite{name="moon_phases/new_moon" label="Neumond"}
+::sprite{name="moon_phases/waxing_crescent" label="Zunehmende Sichel"}
+::sprite{name="moon_phases/first_quarter" label="Erstes Viertel"}
+::sprite{name="moon_phases/waxing_gibbous" label="Zunehmender Mond"}
 :::
 
 Hinter dem Text zieht Sternenstaub vorbei, der Mond und Folie ausweicht. In der Ferne tauchen Planeten und Sterne auf und verblassen wieder. Die größeren sind seltener und langsamer.

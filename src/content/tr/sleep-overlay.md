@@ -7,14 +7,14 @@ Katman, oyuncu yataktayken ekranı kaplar. Bir resim, slayt denen bir satır met
 Resim, o anki evresindeki aydır.
 
 :::sprites
-::sprite{name="full_moon" label="Dolunay"}
-::sprite{name="waning_gibbous" label="Küçülen şişkin ay"}
-::sprite{name="last_quarter" label="Son dördün"}
-::sprite{name="waning_crescent" label="Küçülen hilal"}
-::sprite{name="new_moon" label="Yeni ay"}
-::sprite{name="waxing_crescent" label="Büyüyen hilal"}
-::sprite{name="first_quarter" label="İlk dördün"}
-::sprite{name="waxing_gibbous" label="Büyüyen şişkin ay"}
+::sprite{name="moon_phases/full_moon" label="Dolunay"}
+::sprite{name="moon_phases/waning_gibbous" label="Küçülen şişkin ay"}
+::sprite{name="moon_phases/last_quarter" label="Son dördün"}
+::sprite{name="moon_phases/waning_crescent" label="Küçülen hilal"}
+::sprite{name="moon_phases/new_moon" label="Yeni ay"}
+::sprite{name="moon_phases/waxing_crescent" label="Büyüyen hilal"}
+::sprite{name="moon_phases/first_quarter" label="İlk dördün"}
+::sprite{name="moon_phases/waxing_gibbous" label="Büyüyen şişkin ay"}
 :::
 
 Metnin arkasında yıldız tozu süzülür, ayın ve slaytın üzerine gelmez. Uzaktaki gezegenler ve yıldızlar belirip kaybolur. Büyük olanlar daha seyrek ve daha yavaştır.

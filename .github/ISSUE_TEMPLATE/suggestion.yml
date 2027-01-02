@@ -1,0 +1,10 @@
+name: Suggestion
+description: An idea for the wiki
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What to add or change
+    validations:
+      required: true

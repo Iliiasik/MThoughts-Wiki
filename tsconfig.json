@@ -18,5 +18,5 @@
     "types": ["vite/client", "node", "mdx"],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "plugins", "scripts", "vite.config.ts"]
+  "include": ["src", "plugins", "scripts", "tests", "playwright.config.ts", "vite.config.ts"]
 }

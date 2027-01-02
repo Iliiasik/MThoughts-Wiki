@@ -1,8 +1,8 @@
+import { NineSlice } from '@/components/game/drawing/NineSlice';
+import { PixelLayer, PixelText } from '@/components/game/drawing/PixelText';
+import { hasShadow, isBook, type Theme } from '@/components/game/themes/themes';
 import { fitText, measureText } from '@/lib/pixel-font';
 import { type CardDescription, formatNumber } from './cards';
-import { NineSlice } from './NineSlice';
-import { PixelLayer, PixelText } from './PixelText';
-import { hasShadow, isBook, type Theme } from './themes';
 import { useCountUp } from './use-count-up';
 
 const INFO = { width: 220, height: 160 };

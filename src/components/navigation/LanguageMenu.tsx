@@ -27,7 +27,7 @@ export function LanguageMenu({ className }: { className?: string }) {
           {LANGUAGES.map((other) => (
             <li key={other.code}>
               <Link
-                className="block px-4 py-1 font-sans text-soft hover:bg-white/18 hover:text-white aria-[current=true]:text-accent pointer-coarse:py-4"
+                className="block px-4 py-1 font-sans text-soft hover:bg-white/18 hover:text-white aria-current:text-accent pointer-coarse:py-4"
                 to={addLanguage(translatedPath, other)}
                 lang={other.tag}
                 hrefLang={other.tag}

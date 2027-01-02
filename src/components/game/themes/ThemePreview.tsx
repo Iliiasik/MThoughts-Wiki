@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
+import { SleepingPlayersHud } from '@/components/game/hud/SleepingPlayersHud';
+import { SummaryCard } from '@/components/game/summary/SummaryCard';
+import { ComfortTooltip } from '@/components/game/tooltip/ComfortTooltip';
 import { useTranslation } from '@/i18n/translation';
-import { ComfortTooltip } from './ComfortTooltip';
-import { SleepingPlayersHud } from './SleepingPlayersHud';
-import { SummaryCard } from './SummaryCard';
 import type { Theme } from './themes';
 
 function Part({ name, children }: { name: string; children: ReactNode }) {

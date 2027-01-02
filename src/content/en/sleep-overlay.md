@@ -7,14 +7,14 @@ The overlay covers the screen while the player is in bed. It shows an image, a l
 The image is the moon in its current phase.
 
 :::sprites
-::sprite{name="full_moon" label="Full moon"}
-::sprite{name="waning_gibbous" label="Waning gibbous"}
-::sprite{name="last_quarter" label="Last quarter"}
-::sprite{name="waning_crescent" label="Waning crescent"}
-::sprite{name="new_moon" label="New moon"}
-::sprite{name="waxing_crescent" label="Waxing crescent"}
-::sprite{name="first_quarter" label="First quarter"}
-::sprite{name="waxing_gibbous" label="Waxing gibbous"}
+::sprite{name="moon_phases/full_moon" label="Full moon"}
+::sprite{name="moon_phases/waning_gibbous" label="Waning gibbous"}
+::sprite{name="moon_phases/last_quarter" label="Last quarter"}
+::sprite{name="moon_phases/waning_crescent" label="Waning crescent"}
+::sprite{name="moon_phases/new_moon" label="New moon"}
+::sprite{name="moon_phases/waxing_crescent" label="Waxing crescent"}
+::sprite{name="moon_phases/first_quarter" label="First quarter"}
+::sprite{name="moon_phases/waxing_gibbous" label="Waxing gibbous"}
 :::
 
 Stardust drifts behind the text and keeps clear of the moon and the slide. Distant planets and stars fade in and out. The larger ones are rarer and slower.

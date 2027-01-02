@@ -1,11 +1,11 @@
 import clsx from 'clsx';
+import { NineSlice } from '@/components/game/drawing/NineSlice';
+import { PixelLayer, PixelText } from '@/components/game/drawing/PixelText';
+import { center, findTexture, texels } from '@/components/game/drawing/textures';
+import { hasShadow, INK, PAPER, type Theme } from '@/components/game/themes/themes';
 import config from '@/data/config-1.21.1.json';
 import { type Locale, useTranslation } from '@/i18n/translation';
 import { isEastAsian, measureText } from '@/lib/pixel-font';
-import { NineSlice } from './NineSlice';
-import { PixelLayer, PixelText } from './PixelText';
-import { center, findTexture, texels } from './textures';
-import { hasShadow, INK, PAPER, type Theme } from './themes';
 
 const { weights, nightmareThreshold, sleepBlockThreshold } = config.comfort;
 const TITLE_SCALE = 1.5;

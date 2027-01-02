@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import {
   Children,
   isValidElement,
@@ -10,6 +11,7 @@ import {
 import { storeTabChoice, useTabChoice } from '@/lib/tab-choice';
 
 const ARROW_STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+const MAX_IN_ROW = 4;
 
 interface TabProps {
   label: string;
@@ -32,6 +34,7 @@ export function Tabs({ sync, children }: TabsProps) {
   const [ownChoice, setOwnChoice] = useState(labels[0]);
   const groupChoice = useTabChoice(sync ?? id);
   const choice = groupChoice && labels.includes(groupChoice) ? groupChoice : ownChoice;
+  const isGrid = labels.length > MAX_IN_ROW;
 
   function choose(label: string): void {
     setOwnChoice(label);
@@ -48,14 +51,21 @@ export function Tabs({ sync, children }: TabsProps) {
 
   return (
     <div className="my-16" data-tabs={sync}>
-      <div className="mb-10 flex flex-wrap gap-2" role="tablist" onKeyDown={moveFocus}>
+      <div
+        className={clsx('mb-10 gap-2', isGrid ? 'grid grid-cols-2 tablet:grid-cols-4' : 'flex flex-wrap')}
+        role="tablist"
+        onKeyDown={moveFocus}
+      >
         {labels.map((label, index) => (
           <button
             key={label}
             type="button"
             role="tab"
             id={`${id}-tab-${index}`}
-            className="frame frame-button aria-selected:frame-tab-selected cursor-pointer px-7 py-1 text-soft hover:text-white aria-selected:text-white"
+            className={clsx(
+              'frame frame-button aria-selected:frame-tab-selected cursor-pointer py-1 text-soft hover:text-white aria-selected:text-white',
+              isGrid ? 'px-1' : 'px-7',
+            )}
             aria-selected={label === choice}
             aria-controls={`${id}-panel-${index}`}
             tabIndex={label === choice ? 0 : -1}

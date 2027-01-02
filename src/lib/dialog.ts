@@ -19,5 +19,5 @@ export async function closeDialog(dialog: HTMLDialogElement): Promise<void> {
 
 export function closeOnCancel(event: SyntheticEvent<HTMLDialogElement>): void {
   event.preventDefault();
-  closeDialog(event.currentTarget);
+  void closeDialog(event.currentTarget);
 }

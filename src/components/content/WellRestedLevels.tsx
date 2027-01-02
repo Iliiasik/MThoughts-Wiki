@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Sprite } from '@/components/ui/Sprite';
+import { Texture } from '@/components/game/drawing/Texture';
 import config from '@/data/config-1.21.1.json';
 import { useTranslation } from '@/i18n/translation';
 import { Cell, HeaderCell, Paragraph, Row, Table } from './Prose';
@@ -7,6 +7,7 @@ import { Cell, HeaderCell, Paragraph, Row, Table } from './Prose';
 type Level = (typeof config.wellRested.levels)['level1'];
 
 const LEVELS = Object.entries(config.wellRested.levels);
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth'];
 
 function readPhases(level: Level, attribute: string): number[] {
   const found = level.attributes.find(({ id }) => id.endsWith(attribute));
@@ -35,7 +36,11 @@ function LevelTable({ columns, readCells }: { columns: string[]; readCells: (lev
         {LEVELS.map(([id, level], index) => (
           <Row key={id}>
             <Cell>
-              <Sprite name={id} scale={1.5} alt={`${levelName} ${index + 1}`} />
+              <Texture
+                name={`hud/moonlight/wr_${ORDINALS[index]}_level`}
+                className="size-9 [--spacing:round(var(--px)*1.5,var(--dot))]"
+                alt={`${levelName} ${index + 1}`}
+              />
             </Cell>
             {readCells(level).map((cell, column) => (
               <Cell key={columns[column]}>{cell}</Cell>

@@ -1,6 +1,6 @@
 import type { PrerenderedPage } from './prerender.ts';
 
-const ORIGIN = 'http://wiki.local';
+const ORIGIN = 'https://wiki.local';
 
 interface LinkedPage {
   ids: Set<string>;

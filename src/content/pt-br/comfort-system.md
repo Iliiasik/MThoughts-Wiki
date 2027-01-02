@@ -146,7 +146,7 @@ O comando [`/midnightthoughts comfort`](./commands.md#conforto) mostra o resulta
 ::blocks{category="structure"}
 :::
 
-:::tab{label="Decoração macabra"}
+:::tab{label="Macabra"}
 ::blocks{category="macabre"}
 :::
 

@@ -28,7 +28,7 @@ export function ContentsMenu({ headings, current }: ContentsMenuProps) {
           <ContentsList
             headings={headings}
             current={current}
-            rowClassName="px-4 has-aria-[current=true]:bg-white/8 hover:bg-white/18"
+            rowClassName="px-4 has-aria-current:bg-white/8 hover:bg-white/18"
             onSelect={close}
           />
         </div>

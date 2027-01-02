@@ -7,14 +7,14 @@
 图像是当前月相的月亮。
 
 :::sprites
-::sprite{name="full_moon" label="满月"}
-::sprite{name="waning_gibbous" label="亏凸月"}
-::sprite{name="last_quarter" label="下弦月"}
-::sprite{name="waning_crescent" label="残月"}
-::sprite{name="new_moon" label="新月"}
-::sprite{name="waxing_crescent" label="娥眉月"}
-::sprite{name="first_quarter" label="上弦月"}
-::sprite{name="waxing_gibbous" label="盈凸月"}
+::sprite{name="moon_phases/full_moon" label="满月"}
+::sprite{name="moon_phases/waning_gibbous" label="亏凸月"}
+::sprite{name="moon_phases/last_quarter" label="下弦月"}
+::sprite{name="moon_phases/waning_crescent" label="残月"}
+::sprite{name="moon_phases/new_moon" label="新月"}
+::sprite{name="moon_phases/waxing_crescent" label="娥眉月"}
+::sprite{name="moon_phases/first_quarter" label="上弦月"}
+::sprite{name="moon_phases/waxing_gibbous" label="盈凸月"}
 :::
 
 星尘在文字后面飘动，会避开月亮和幻灯片。远处的行星和恒星时隐时现，越大的越少见，移动也越慢。

@@ -38,7 +38,7 @@ function OptionRow({ option }: { option: Option }) {
   const { value, file } = readDefault(option);
   const names: Record<string, string> | undefined = format.choices && choices[format.choices];
   return (
-    <li className="grid gap-5 border-line border-b-[length:var(--px)] py-7 tablet:items-center tablet:grid-cols-[minmax(0,1fr)_calc(var(--px)*100)] tablet:gap-12">
+    <li className="grid gap-5 border-line border-b-(length:--px) py-7 tablet:items-center tablet:grid-cols-[minmax(0,1fr)_calc(var(--px)*100)] tablet:gap-12">
       <div>
         <p className="text-white">{name}</p>
         <p className="text-soft">

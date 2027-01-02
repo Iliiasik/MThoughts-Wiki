@@ -1,0 +1,22 @@
+name: Translation
+description: A mistake in a translation or a new language
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://iliiasik.github.io/MThoughts-Wiki/de/comfort-system
+  - type: textarea
+    id: text
+    attributes:
+      label: What to change
+      description: The current text and your version.
+    validations:
+      required: true

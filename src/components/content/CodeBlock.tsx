@@ -14,7 +14,7 @@ function CopyableCode({ children, ...props }: ComponentProps<'pre'>) {
   const code = useRef<HTMLPreElement>(null);
 
   return (
-    <div className="group mb-12 grid max-h-320 overflow-auto border-[length:var(--px)] border-edge bg-dim">
+    <div className="group mb-12 grid max-h-320 overflow-auto border-(length:--px) border-edge bg-dim">
       <pre
         {...props}
         ref={code}

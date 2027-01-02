@@ -4,7 +4,6 @@ import { pathToFileURL } from 'node:url';
 import type { RenderedPage } from '@/app/entry-server';
 
 interface ServerEntry {
-  base: string;
   paths: string[];
   render(path: string): Promise<RenderedPage>;
 }
@@ -15,15 +14,16 @@ export interface PrerenderedPage {
 }
 
 export async function prerender(directory: string, serverEntry: string): Promise<PrerenderedPage[]> {
-  const { base, paths, render }: ServerEntry = await import(pathToFileURL(resolve(serverEntry)).href);
+  const { paths, render }: ServerEntry = await import(pathToFileURL(resolve(serverEntry)).href);
   const template = await readFile(join(directory, 'index.html'), 'utf8');
   return Promise.all(
     paths.map(async (path) => {
-      const html = fillTemplate(template, await render(path));
+      const page = await render(path);
+      const html = fillTemplate(template, page);
       const file = join(directory, path.endsWith('/') ? `${path}index.html` : `${path}.html`);
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, html);
-      return { address: `${base}${path}`, html };
+      return { address: new URL(page.url).pathname, html };
     }),
   );
 }

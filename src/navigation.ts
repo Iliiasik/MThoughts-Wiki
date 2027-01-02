@@ -2,7 +2,6 @@ import type { Locale, PageSlug } from '@/i18n/translation';
 
 export interface Page {
   slug: PageSlug;
-  icon?: string;
 }
 
 export interface Section {
@@ -14,21 +13,16 @@ export const SECTIONS: Section[] = [
   {
     id: 'gameplay',
     pages: [
-      { slug: 'comfort-system', icon: 'comfort' },
-      { slug: 'well-rested', icon: 'flame' },
-      { slug: 'sleep-overlay', icon: 'waxing_crescent' },
+      { slug: 'comfort-system' },
+      { slug: 'well-rested' },
+      { slug: 'sleep-overlay' },
       { slug: 'player-statistics' },
-      { slug: 'summary-screen', icon: 'clock' },
+      { slug: 'summary-screen' },
     ],
   },
   {
     id: 'customization',
-    pages: [
-      { slug: 'themes' },
-      { slug: 'custom-facts' },
-      { slug: 'custom-achievements', icon: 'achievement' },
-      { slug: 'languages' },
-    ],
+    pages: [{ slug: 'themes' }, { slug: 'custom-facts' }, { slug: 'custom-achievements' }, { slug: 'languages' }],
   },
   {
     id: 'administration',

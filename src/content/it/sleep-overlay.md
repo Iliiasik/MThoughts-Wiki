@@ -7,14 +7,14 @@ La sovrapposizione copre lo schermo mentre il giocatore è a letto. Mostra un'im
 L'immagine è la luna nella sua fase attuale.
 
 :::sprites
-::sprite{name="full_moon" label="Luna piena"}
-::sprite{name="waning_gibbous" label="Gibbosa calante"}
-::sprite{name="last_quarter" label="Ultimo quarto"}
-::sprite{name="waning_crescent" label="Falce calante"}
-::sprite{name="new_moon" label="Luna nuova"}
-::sprite{name="waxing_crescent" label="Falce crescente"}
-::sprite{name="first_quarter" label="Primo quarto"}
-::sprite{name="waxing_gibbous" label="Gibbosa crescente"}
+::sprite{name="moon_phases/full_moon" label="Luna piena"}
+::sprite{name="moon_phases/waning_gibbous" label="Gibbosa calante"}
+::sprite{name="moon_phases/last_quarter" label="Ultimo quarto"}
+::sprite{name="moon_phases/waning_crescent" label="Falce calante"}
+::sprite{name="moon_phases/new_moon" label="Luna nuova"}
+::sprite{name="moon_phases/waxing_crescent" label="Falce crescente"}
+::sprite{name="moon_phases/first_quarter" label="Primo quarto"}
+::sprite{name="moon_phases/waxing_gibbous" label="Gibbosa crescente"}
 :::
 
 Dietro il testo scorre polvere di stelle, che evita la luna e la slide. In lontananza compaiono e svaniscono pianeti e stelle. I più grandi sono più rari e più lenti.

@@ -7,14 +7,14 @@ A sobreposição cobre a tela enquanto o jogador está na cama. Ela mostra uma i
 A imagem é a lua na fase atual.
 
 :::sprites
-::sprite{name="full_moon" label="Lua cheia"}
-::sprite{name="waning_gibbous" label="Gibosa minguante"}
-::sprite{name="last_quarter" label="Quarto minguante"}
-::sprite{name="waning_crescent" label="Lua minguante"}
-::sprite{name="new_moon" label="Lua nova"}
-::sprite{name="waxing_crescent" label="Lua crescente"}
-::sprite{name="first_quarter" label="Quarto crescente"}
-::sprite{name="waxing_gibbous" label="Gibosa crescente"}
+::sprite{name="moon_phases/full_moon" label="Lua cheia"}
+::sprite{name="moon_phases/waning_gibbous" label="Gibosa minguante"}
+::sprite{name="moon_phases/last_quarter" label="Quarto minguante"}
+::sprite{name="moon_phases/waning_crescent" label="Lua minguante"}
+::sprite{name="moon_phases/new_moon" label="Lua nova"}
+::sprite{name="moon_phases/waxing_crescent" label="Lua crescente"}
+::sprite{name="moon_phases/first_quarter" label="Quarto crescente"}
+::sprite{name="moon_phases/waxing_gibbous" label="Gibosa crescente"}
 :::
 
 Poeira estelar flutua atrás do texto e desvia da lua e do slide. Planetas e estrelas distantes surgem e somem. Os maiores são mais raros e mais lentos.

@@ -15,10 +15,7 @@ export function ContentsList({ headings, current, rowClassName, onSelect }: Cont
       {headings.map(({ id, text, depth }) => (
         <li key={id} className={rowClassName}>
           <Link
-            className={clsx(
-              'block py-2 text-soft hover:text-white aria-[current=true]:text-accent',
-              depth === 3 && 'pl-8',
-            )}
+            className={clsx('block py-2 text-soft hover:text-white aria-current:text-accent', depth === 3 && 'pl-8')}
             to={`#${id}`}
             aria-current={id === current ? 'true' : undefined}
             onClick={onSelect}
